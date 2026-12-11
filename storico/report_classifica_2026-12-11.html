@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Confronto classifica</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f7f8fb;
+      --panel: #ffffff;
+      --ink: #18202a;
+      --muted: #5c6875;
+      --line: #d8dee8;
+      --accent: #2d6cdf;
+      --accent-soft: #eaf2ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.45;
+    }
+    main {
+      width: min(1180px, calc(100% - 32px));
+      margin: 24px auto 44px;
+    }
+    header {
+      margin-bottom: 18px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 30px;
+      line-height: 1.15;
+    }
+    .meta {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 18px 0;
+      flex-wrap: wrap;
+    }
+    .search {
+      width: min(520px, 100%);
+      min-height: 42px;
+      padding: 9px 12px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--panel);
+      color: var(--ink);
+      font: inherit;
+    }
+    .search:focus {
+      border-color: var(--accent);
+      outline: 2px solid rgba(45, 108, 223, 0.16);
+    }
+    .counter {
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .toggle {
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--panel);
+      color: var(--ink);
+      font-size: 14px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .toggle input {
+      width: 16px;
+      height: 16px;
+      margin: 0;
+      accent-color: var(--accent);
+    }
+    .section-button {
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--panel);
+      color: var(--ink);
+      font: inherit;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .section-button:hover, .section-button:focus {
+      border-color: var(--accent);
+      outline: 2px solid rgba(45, 108, 223, 0.16);
+    }
+    .actions, .summary-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0;
+    }
+    .actions a, .summary-card {
+      min-height: 38px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--panel);
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .actions a:hover, .actions a:focus, .summary-card:hover, .summary-card:focus {
+      border-color: var(--accent);
+      outline: 2px solid rgba(45, 108, 223, 0.16);
+    }
+    .summary-card strong {
+      min-width: 28px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #10233f;
+      text-align: center;
+    }
+    .diff-section {
+      margin: 10px 0;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      box-shadow: 0 8px 24px rgba(24, 32, 42, 0.06);
+      overflow: hidden;
+    }
+    summary {
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 16px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    summary strong {
+      flex: 0 0 auto;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    ul {
+      margin: 0;
+      padding: 0 16px 16px 34px;
+    }
+    li {
+      margin: 8px 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .empty {
+      color: var(--muted);
+    }
+    li[hidden], .diff-section[hidden] {
+      display: none;
+    }
+    @media (max-width: 700px) {
+      main {
+        width: calc(100% - 20px);
+        margin-top: 14px;
+      }
+      h1 { font-size: 23px; }
+      summary {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 4px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Confronto classifica</h1>
+      <p class="meta">Generato il 11/12/2026 03:28</p>
+      <p class="meta">Precedente: classifica_film_2026-12-10.csv - Attuale: classifica_film_2026-12-11.csv</p>
+    </header>
+    <nav class="actions" aria-label="Collegamenti report">
+      <a href="../index.html">Home</a>
+      <a href="classifica_film_2026-12-10.csv">CSV precedente</a>
+      <a href="classifica_film_2026-12-11.csv">CSV attuale</a>
+    </nav>
+    <div class="toolbar">
+      <input class="search" id="diff-search" type="search" placeholder="Cerca nei cambi" autocomplete="off">
+      <label class="toggle">
+        <input id="toggle-unchanged" type="checkbox">
+        <span>Mostra invariati</span>
+      </label>
+      <button class="section-button" id="toggle-sections" type="button" aria-expanded="true">Chiudi sezioni</button>
+      <span class="counter" id="diff-counter"></span>
+    </div>
+    <nav class="summary-grid" aria-label="Sezioni">
+      <a class="summary-card" href="#section-0">
+        <span>Nuovi film</span>
+        <strong>3</strong>
+      </a><a class="summary-card" href="#section-1">
+        <span>Film usciti</span>
+        <strong>30</strong>
+      </a><a class="summary-card" href="#section-2">
+        <span>Saliti in classifica</span>
+        <strong>25</strong>
+      </a><a class="summary-card" href="#section-3">
+        <span>Scesi in classifica</span>
+        <strong>0</strong>
+      </a><a class="summary-card" href="#section-4">
+        <span>Variazioni punteggio</span>
+        <strong>3</strong>
+      </a><a class="summary-card" href="#section-5">
+        <span>Cambi cinema</span>
+        <strong>9</strong>
+      </a><a class="summary-card" href="#section-6">
+        <span>Cambi orari</span>
+        <strong>10</strong>
+      </a><a class="summary-card" href="#section-7">
+        <span>Invariati</span>
+        <strong>0</strong>
+      </a>
+    </nav>
+    <section>
+      <details class="diff-section" id="section-0" data-section-title="nuovi film" open>
+        <summary>
+          <span>Nuovi film</span>
+          <strong data-count-label>3 voci</strong>
+        </summary>
+        <ul>
+          <li data-filter-text="#3 il grande caldo (3,90)">#3 IL GRANDE CALDO (3,90)</li>
+<li data-filter-text="#9 la congiura degli innocenti (3,67)">#9 LA CONGIURA DEGLI INNOCENTI (3,67)</li>
+<li data-filter-text="#20 nessun dolore (3,07)">#20 NESSUN DOLORE (3,07)</li>
+        </ul>
+      </details><details class="diff-section" id="section-1" data-section-title="film usciti" open>
+        <summary>
+          <span>Film usciti</span>
+          <strong data-count-label>30 voci</strong>
+        </summary>
+        <ul>
+          <li data-filter-text="#1 8 ½ (4,55)">#1 8 ½ (4,55)</li>
+<li data-filter-text="#2 la finestra sul cortile (4,36)">#2 LA FINESTRA SUL CORTILE (4,36)</li>
+<li data-filter-text="#5 fatherland (4,01)">#5 FATHERLAND (4,01)</li>
+<li data-filter-text="#6 shrek (3,94)">#6 SHREK (3,94)</li>
+<li data-filter-text="#7 i figli della scimmia (3,90)">#7 I FIGLI DELLA SCIMMIA (3,90)</li>
+<li data-filter-text="#9 il corsetto (3,88)">#9 IL CORSETTO (3,88)</li>
+<li data-filter-text="#12 i racconti del giardino incantato (3,81)">#12 I RACCONTI DEL GIARDINO INCANTATO (3,81)</li>
+<li data-filter-text="#13 la gradiva (3,78)">#13 LA GRADIVA (3,78)</li>
+<li data-filter-text="#18 rocky (3,56)">#18 ROCKY (3,56)</li>
+<li data-filter-text="#19 il canto della foresta (3,55)">#19 IL CANTO DELLA FORESTA (3,55)</li>
+<li data-filter-text="#21 dune (3,52)">#21 DUNE (3,52)</li>
+<li data-filter-text="#22 il grande giaffa (3,50)">#22 IL GRANDE GIAFFA (3,50)</li>
+<li data-filter-text="#23 radio praga - le onde della libertà (3,49)">#23 RADIO PRAGA - LE ONDE DELLA LIBERTÀ (3,49)</li>
+<li data-filter-text="#25 il fuoco che ti porti dentro (3,45)">#25 IL FUOCO CHE TI PORTI DENTRO (3,45)</li>
+<li data-filter-text="#26 spider-man - brand new day (3,45)">#26 SPIDER-MAN - BRAND NEW DAY (3,45)</li>
+<li data-filter-text="#28 buddy (3,40)">#28 BUDDY (3,40)</li>
+<li data-filter-text="#29 la gabbianella e il gatto (3,38)">#29 LA GABBIANELLA E IL GATTO (3,38)</li>
+<li data-filter-text="#31 tre regole infallibili (3,35)">#31 TRE REGOLE INFALLIBILI (3,35)</li>
+<li data-filter-text="#33 lei che brilla nella battaglia (3,32)">#33 LEI CHE BRILLA NELLA BATTAGLIA (3,32)</li>
+<li data-filter-text="#35 butterfly jam (3,25)">#35 BUTTERFLY JAM (3,25)</li>
+<li data-filter-text="#38 mustang (3,15)">#38 MUSTANG (3,15)</li>
+<li data-filter-text="#39 hunger games - l&#x27;alba sulla mietitura (3,14)">#39 HUNGER GAMES - L&#x27;ALBA SULLA MIETITURA (3,14)</li>
+<li data-filter-text="#40 la notte delle fragole (3,13)">#40 LA NOTTE DELLE FRAGOLE (3,13)</li>
+<li data-filter-text="#43 ti presento i fotter (2,85)">#43 TI PRESENTO I FOTTER (2,85)</li>
+<li data-filter-text="#44 il destino dell&#x27;ape (2,75)">#44 IL DESTINO DELL&#x27;APE (2,75)</li>
+<li data-filter-text="#46 novembre 1963 - l&#x27;assassinio di j. f. kennedy (2,13)">#46 NOVEMBRE 1963 - L&#x27;ASSASSINIO DI J. F. KENNEDY (2,13)</li>
+<li data-filter-text="#47 detective conan - l&#x27;angelo ribelle dell&#x27;autostrada (0,00)">#47 DETECTIVE CONAN - L&#x27;ANGELO RIBELLE DELL&#x27;AUTOSTRADA (0,00)</li>
+<li data-filter-text="#49 i swear - è più forte di me (0,00)">#49 I SWEAR - È PIÙ FORTE DI ME (0,00)</li>
+<li data-filter-text="#54 ombre (0,00)">#54 OMBRE (0,00)</li>
+<li data-filter-text="#55 un&#x27;altra notte violenta e silenziosa (0,00)">#55 UN&#x27;ALTRA NOTTE VIOLENTA E SILENZIOSA (0,00)</li>
+        </ul>
+      </details><details class="diff-section" id="section-2" data-section-title="saliti in classifica" open>
+        <summary>
+          <span>Saliti in classifica</span>
+          <strong data-count-label>25 voci</strong>
+        </summary>
+        <ul>
+          <li data-filter-text="l&#x27;essere amato: #3 -&gt; #1 (4,29)">L&#x27;ESSERE AMATO: #3 -&gt; #1 (4,29)</li>
+<li data-filter-text="look back: #4 -&gt; #2 (4,06)">LOOK BACK: #4 -&gt; #2 (4,06)</li>
+<li data-filter-text="wild horse nine: #8 -&gt; #4 (3,90)">WILD HORSE NINE: #8 -&gt; #4 (3,90)</li>
+<li data-filter-text="minotaur: #10 -&gt; #5 (3,88)">MINOTAUR: #10 -&gt; #5 (3,88)</li>
+<li data-filter-text="fjord: #11 -&gt; #6 (3,81)">FJORD: #11 -&gt; #6 (3,81)</li>
+<li data-filter-text="wildwood - i segreti del bosco proibito: #14 -&gt; #7 (3,78)">WILDWOOD - I SEGRETI DEL BOSCO PROIBITO: #14 -&gt; #7 (3,78)</li>
+<li data-filter-text="club kid: #15 -&gt; #8 (3,68)">CLUB KID: #15 -&gt; #8 (3,68)</li>
+<li data-filter-text="kiki - consegne a domicilio: #16 -&gt; #10 (3,63)">KIKI - CONSEGNE A DOMICILIO: #16 -&gt; #10 (3,63)</li>
+<li data-filter-text="succederà questa notte: #20 -&gt; #11 (3,63)">SUCCEDERÀ QUESTA NOTTE: #20 -&gt; #11 (3,63)</li>
+<li data-filter-text="la ballata del re delle api: #17 -&gt; #12 (3,57)">LA BALLATA DEL RE DELLE API: #17 -&gt; #12 (3,57)</li>
+<li data-filter-text="dio ride: #24 -&gt; #13 (3,47)">DIO RIDE: #24 -&gt; #13 (3,47)</li>
+<li data-filter-text="è andata così: #27 -&gt; #14 (3,45)">È ANDATA COSÌ: #27 -&gt; #14 (3,45)</li>
+<li data-filter-text="l&#x27;estranea: #30 -&gt; #15 (3,35)">L&#x27;ESTRANEA: #30 -&gt; #15 (3,35)</li>
+<li data-filter-text="il gatto col cappello: #32 -&gt; #16 (3,34)">IL GATTO COL CAPPELLO: #32 -&gt; #16 (3,34)</li>
+<li data-filter-text="scrooge e gli spiriti del natale: #34 -&gt; #17 (3,30)">SCROOGE E GLI SPIRITI DEL NATALE: #34 -&gt; #17 (3,30)</li>
+<li data-filter-text="se domani non torno: #36 -&gt; #18 (3,24)">SE DOMANI NON TORNO: #36 -&gt; #18 (3,24)</li>
+<li data-filter-text="storie parallele: #37 -&gt; #19 (3,16)">STORIE PARALLELE: #37 -&gt; #19 (3,16)</li>
+<li data-filter-text="hexe - il regno delle streghe: #41 -&gt; #21 (3,01)">HEXE - IL REGNO DELLE STREGHE: #41 -&gt; #21 (3,01)</li>
+<li data-filter-text="behemoth! una vita. da ricomporre.: #42 -&gt; #22 (3,00)">BEHEMOTH! UNA VITA. DA RICOMPORRE.: #42 -&gt; #22 (3,00)</li>
+<li data-filter-text="il caso marie-claire: #50 -&gt; #23 (2,72)">IL CASO MARIE-CLAIRE: #50 -&gt; #23 (2,72)</li>
+<li data-filter-text="il rumore delle cose nuove: #45 -&gt; #24 (2,57)">IL RUMORE DELLE COSE NUOVE: #45 -&gt; #24 (2,57)</li>
+<li data-filter-text="discover rome: #48 -&gt; #25 (0,00)">DISCOVER ROME: #48 -&gt; #25 (0,00)</li>
+<li data-filter-text="il fuoco: #51 -&gt; #26 (0,00)">IL FUOCO: #51 -&gt; #26 (0,00)</li>
+<li data-filter-text="il mio nemico immaginario: #52 -&gt; #27 (0,00)">IL MIO NEMICO IMMAGINARIO: #52 -&gt; #27 (0,00)</li>
+<li data-filter-text="il re dei re - la più grande storia mai raccontata: #53 -&gt; #28 (0,00)">IL RE DEI RE - LA PIÙ GRANDE STORIA MAI RACCONTATA: #53 -&gt; #28 (0,00)</li>
+        </ul>
+      </details><details class="diff-section" id="section-3" data-section-title="scesi in classifica" open>
+        <summary>
+          <span>Scesi in classifica</span>
+          <strong data-count-label>0 voci</strong>
+        </summary>
+        <ul>
+          <li class="empty">Nessuno</li>
+        </ul>
+      </details><details class="diff-section" id="section-4" data-section-title="variazioni punteggio" open>
+        <summary>
+          <span>Variazioni punteggio</span>
+          <strong data-count-label>3 voci</strong>
+        </summary>
+        <ul>
+          <li data-filter-text="club kid: 3,69 -&gt; 3,68">CLUB KID: 3,69 -&gt; 3,68</li>
+<li data-filter-text="succederà questa notte: 3,54 -&gt; 3,63">SUCCEDERÀ QUESTA NOTTE: 3,54 -&gt; 3,63</li>
+<li data-filter-text="il caso marie-claire: 0,00 -&gt; 2,72">IL CASO MARIE-CLAIRE: 0,00 -&gt; 2,72</li>
+        </ul>
+      </details><details class="diff-section" id="section-5" data-section-title="cambi cinema" open>
+        <summary>
+          <span>Cambi cinema</span>
+          <strong data-count-label>9 voci</strong>
+        </summary>
+        <ul>
+          <li data-filter-text="club kid: cinema barberini | cinema giulio cesare | cinema madison | cinema troisi -&gt; cinema barberini | cinema giulio cesare | cinema madison">CLUB KID: CINEMA Barberini | CINEMA Giulio Cesare | CINEMA Madison | CINEMA Troisi -&gt; CINEMA Barberini | CINEMA Giulio Cesare | CINEMA Madison</li>
+<li data-filter-text="kiki - consegne a domicilio: cinema madison -&gt; cinema madison | nuovo cinema aquila">KIKI - CONSEGNE A DOMICILIO: CINEMA Madison -&gt; CINEMA Madison | Nuovo Cinema Aquila</li>
+<li data-filter-text="succederà questa notte: cinema alhambra | cinema andromeda | cinema antares | cinema atlantic | cinema barberini | cinema cineland | cinema eden | eurcine multisala | cinema fce majestic | cinema giulio cesare | cinema jolly | cinema madison | cinema mignon | cinema multisala lux | multisala odeon | cinema nuovo sacher | quattro fontane | the screen cinemas roma ottavia | the space moderno | the space parco de medici | cinema trianon | uci cinemas parco leonardo | uci cinemas porta di roma | uci cinemas roma est | uci luce maximo -&gt; cinema alhambra | cinema andromeda | cinema antares | cinema atlantic | cinema barberini | cinema cineland | cinema eden | eurcine multisala | cinema fce majestic | cinema giulio cesare | cinema jolly | cinema madison | cinema mignon | cinema multisala lux | multisala odeon | cinema nuovo sacher | quattro fontane | the screen cinemas roma ottavia | the space moderno | the space parco de medici | cinema trianon | uci cinemas porta di roma | uci cinemas roma est | uci luce maximo">SUCCEDERÀ QUESTA NOTTE: CINEMA Alhambra | CINEMA Andromeda | CINEMA Antares | CINEMA Atlantic | CINEMA Barberini | CINEMA Cineland | CINEMA Eden | Eurcine Multisala | CINEMA FCE Majestic | CINEMA Giulio Cesare | CINEMA Jolly | CINEMA Madison | CINEMA Mignon | CINEMA Multisala Lux | Multisala Odeon | CINEMA Nuovo Sacher | Quattro Fontane | The Screen Cinemas Roma Ottavia | The Space Moderno | The Space Parco de Medici | CINEMA Trianon | Uci Cinemas Parco Leonardo | Uci Cinemas Porta di Roma | Uci Cinemas Roma Est | Uci Luce Maximo -&gt; CINEMA Alhambra | CINEMA Andromeda | CINEMA Antares | CINEMA Atlantic | CINEMA Barberini | CINEMA Cineland | CINEMA Eden | Eurcine Multisala | CINEMA FCE Majestic | CINEMA Giulio Cesare | CINEMA Jolly | CINEMA Madison | CINEMA Mignon | CINEMA Multisala Lux | Multisala Odeon | CINEMA Nuovo Sacher | Quattro Fontane | The Screen Cinemas Roma Ottavia | The Space Moderno | The Space Parco de Medici | CINEMA Trianon | Uci Cinemas Porta di Roma | Uci Cinemas Roma Est | Uci Luce Maximo</li>
+<li data-filter-text="è andata così: cinema atlantic | cinema broadway | cinema cineland | eurcine multisala | cinema farnese | cinema giulio cesare | cinema intrastevere | cinema madison | cinema multisala lux | cinema savoy | cinema troisi -&gt; cinema atlantic | cinema broadway | cinema cineland | eurcine multisala | cinema farnese | cinema giulio cesare | cinema intrastevere | cinema madison | cinema multisala lux | cinema savoy">È ANDATA COSÌ: CINEMA Atlantic | CINEMA Broadway | CINEMA Cineland | Eurcine Multisala | CINEMA Farnese | CINEMA Giulio Cesare | CINEMA Intrastevere | CINEMA Madison | CINEMA Multisala Lux | CINEMA Savoy | CINEMA Troisi -&gt; CINEMA Atlantic | CINEMA Broadway | CINEMA Cineland | Eurcine Multisala | CINEMA Farnese | CINEMA Giulio Cesare | CINEMA Intrastevere | CINEMA Madison | CINEMA Multisala Lux | CINEMA Savoy</li>
+<li data-filter-text="l&#x27;estranea: cinema madison | cinema tiziano -&gt; cinema madison">L&#x27;ESTRANEA: CINEMA Madison | CINEMA Tiziano -&gt; CINEMA Madison</li>
+<li data-filter-text="scrooge e gli spiriti del natale: cinema andromeda | cinema atlantic | cinema broadway | cinema cineland | cinema madison | cinema multisala lux | the screen cinemas roma ottavia | the space parco de medici | cinema trianon | uci cinemas parco leonardo | uci cinemas porta di roma | uci cinemas roma est | uci luce maximo -&gt; cinema andromeda | cinema atlantic | cinema broadway | cinema cineland | cinema madison | cinema multisala lux | the screen cinemas roma ottavia | the space parco de medici | cinema trianon | uci cinemas porta di roma | uci cinemas roma est | uci luce maximo">SCROOGE E GLI SPIRITI DEL NATALE: CINEMA Andromeda | CINEMA Atlantic | CINEMA Broadway | CINEMA Cineland | CINEMA Madison | CINEMA Multisala Lux | The Screen Cinemas Roma Ottavia | The Space Parco de Medici | CINEMA Trianon | Uci Cinemas Parco Leonardo | Uci Cinemas Porta di Roma | Uci Cinemas Roma Est | Uci Luce Maximo -&gt; CINEMA Andromeda | CINEMA Atlantic | CINEMA Broadway | CINEMA Cineland | CINEMA Madison | CINEMA Multisala Lux | The Screen Cinemas Roma Ottavia | The Space Parco de Medici | CINEMA Trianon | Uci Cinemas Porta di Roma | Uci Cinemas Roma Est | Uci Luce Maximo</li>
+<li data-filter-text="hexe - il regno delle streghe: cinema andromeda | cinema atlantic | cinema broadway | cinema cineland | cinema doria | cinema jolly | cinema madison | cinema multisala lux | multisala odeon | the screen cinemas roma ottavia | the space parco de medici | cinema trianon | uci cinemas parco leonardo | uci cinemas porta di roma | uci cinemas roma est | uci luce maximo -&gt; cinema andromeda | cinema atlantic | cinema broadway | cinema cineland | cinema doria | cinema jolly | cinema madison | cinema multisala lux | multisala odeon | the screen cinemas roma ottavia | the space parco de medici | cinema trianon | uci cinemas porta di roma | uci cinemas roma est | uci luce maximo">HEXE - IL REGNO DELLE STREGHE: CINEMA Andromeda | CINEMA Atlantic | CINEMA Broadway | CINEMA Cineland | CINEMA Doria | CINEMA Jolly | CINEMA Madison | CINEMA Multisala Lux | Multisala Odeon | The Screen Cinemas Roma Ottavia | The Space Parco de Medici | CINEMA Trianon | Uci Cinemas Parco Leonardo | Uci Cinemas Porta di Roma | Uci Cinemas Roma Est | Uci Luce Maximo -&gt; CINEMA Andromeda | CINEMA Atlantic | CINEMA Broadway | CINEMA Cineland | CINEMA Doria | CINEMA Jolly | CINEMA Madison | CINEMA Multisala Lux | Multisala Odeon | The Screen Cinemas Roma Ottavia | The Space Parco de Medici | CINEMA Trianon | Uci Cinemas Porta di Roma | Uci Cinemas Roma Est | Uci Luce Maximo</li>
+<li data-filter-text="il mio nemico immaginario: cinema atlantic | cinema cineland | cinema jolly | cinema madison | the screen cinemas roma ottavia | the space parco de medici | uci cinemas parco leonardo | uci cinemas porta di roma | uci cinemas roma est -&gt; cinema atlantic | cinema cineland | cinema jolly | cinema madison | the screen cinemas roma ottavia | the space parco de medici | uci cinemas porta di roma | uci cinemas roma est">IL MIO NEMICO IMMAGINARIO: CINEMA Atlantic | CINEMA Cineland | CINEMA Jolly | CINEMA Madison | The Screen Cinemas Roma Ottavia | The Space Parco de Medici | Uci Cinemas Parco Leonardo | Uci Cinemas Porta di Roma | Uci Cinemas Roma Est -&gt; CINEMA Atlantic | CINEMA Cineland | CINEMA Jolly | CINEMA Madison | The Screen Cinemas Roma Ottavia | The Space Parco de Medici | Uci Cinemas Porta di Roma | Uci Cinemas Roma Est</li>
+<li data-filter-text="il re dei re - la più grande storia mai raccontata: cinema andromeda | cinema cineland | cinema madison | multisala odeon | the screen cinemas roma ottavia | the space parco de medici | uci cinemas parco leonardo | uci cinemas porta di roma | uci cinemas roma est | uci luce maximo -&gt; cinema andromeda | cinema cineland | cinema madison | multisala odeon | the screen cinemas roma ottavia | the space parco de medici | uci cinemas porta di roma | uci cinemas roma est | uci luce maximo">IL RE DEI RE - LA PIÙ GRANDE STORIA MAI RACCONTATA: CINEMA Andromeda | CINEMA Cineland | CINEMA Madison | Multisala Odeon | The Screen Cinemas Roma Ottavia | The Space Parco de Medici | Uci Cinemas Parco Leonardo | Uci Cinemas Porta di Roma | Uci Cinemas Roma Est | Uci Luce Maximo -&gt; CINEMA Andromeda | CINEMA Cineland | CINEMA Madison | Multisala Odeon | The Screen Cinemas Roma Ottavia | The Space Parco de Medici | Uci Cinemas Porta di Roma | Uci Cinemas Roma Est | Uci Luce Maximo</li>
+        </ul>
+      </details><details class="diff-section" id="section-6" data-section-title="cambi orari" open>
+        <summary>
+          <span>Cambi orari</span>
+          <strong data-count-label>10 voci</strong>
+        </summary>
+        <ul>
+          <li data-filter-text="club kid: vo: 16:45, 19:10, 21:30 | vo: 21:00 | 17:10, 19:20, 21:35 | vo: 18:30, 22:45 -&gt; vo: 16:45, 19:10, 21:30 | vo: 21:00 | 17:10, 19:20, 21:35">CLUB KID: VO: 16:45, 19:10, 21:30 | VO: 21:00 | 17:10, 19:20, 21:35 | VO: 18:30, 22:45 -&gt; VO: 16:45, 19:10, 21:30 | VO: 21:00 | 17:10, 19:20, 21:35</li>
+<li data-filter-text="kiki - consegne a domicilio: 15:30 -&gt; 15:30 | 17:10">KIKI - CONSEGNE A DOMICILIO: 15:30 -&gt; 15:30 | 17:10</li>
+<li data-filter-text="succederà questa notte: 16:15, 18:15, 20:15 | 16:30, 18:45, 21:20 | 16:00, 18:00, 20:00 | 17:30, 21:30 | 15:00, 17:00, 19:00, 21:00 | 15:45, 18:00, 20:10 | 15:00, 17:10, 19:20, 21:30 | 15:30, 17:30, 19:30, 21:30 | 15:10 | 15:30, 17:30, 19:30, 21:30 | 15:30, 17:30, 19:30, 21:50 | 15:30, 17:30, 19:30, 21:35 | 15:30, 17:30, 19:30, 21:30 | 16:00, 18:10, 20:20, 22:30 | 16:00, 18:10, 20:20, 22:30 | 15:00, 17:10, 19:20, 21:30 | 15:30, 17:30, 19:30, 21:30 | 17:10, 19:20, 21:30 | 16:35, 18:35, 22:00 | 14:30, 15:30, 17:00, 20:00, 22:00 | 16:00, 18:00, 20:00 | 16:30, 19:10 | 11:10, 14:00, 16:30, 19:10, 21:10 | 14:05, 16:20, 19:10, 21:10 | 13:50, 16:20, 18:45, 21:10 -&gt; 16:15, 18:15, 20:15 | 16:30, 18:45, 21:20 | 16:00, 18:00, 20:00 | 17:30, 21:30 | 15:00, 17:00, 19:00, 21:00 | 15:45, 18:00, 20:10 | 15:00, 17:10, 19:20, 21:30 | 15:30, 17:30, 19:30, 21:30 | 15:10 | 15:30, 17:30, 19:30, 21:30 | 15:30, 17:30, 19:30, 21:50 | 15:30, 17:30, 19:30, 21:35 | 15:30, 17:30, 19:30, 21:30 | 16:00, 18:10, 20:20, 22:30 | 16:00, 18:10, 20:20, 22:30 | 15:00, 17:10, 19:20, 21:30 | 15:30, 17:30, 19:30, 21:30 | 17:10, 19:20, 21:30 | 16:35, 18:35, 22:00 | 14:30, 15:30, 17:00, 20:00, 22:00 | 16:00, 18:00, 20:00 | 11:10, 14:00, 16:30, 19:10, 21:10 | 14:05, 16:20, 19:10, 21:10 | 13:50, 16:20, 18:45, 21:10">SUCCEDERÀ QUESTA NOTTE: 16:15, 18:15, 20:15 | 16:30, 18:45, 21:20 | 16:00, 18:00, 20:00 | 17:30, 21:30 | 15:00, 17:00, 19:00, 21:00 | 15:45, 18:00, 20:10 | 15:00, 17:10, 19:20, 21:30 | 15:30, 17:30, 19:30, 21:30 | 15:10 | 15:30, 17:30, 19:30, 21:30 | 15:30, 17:30, 19:30, 21:50 | 15:30, 17:30, 19:30, 21:35 | 15:30, 17:30, 19:30, 21:30 | 16:00, 18:10, 20:20, 22:30 | 16:00, 18:10, 20:20, 22:30 | 15:00, 17:10, 19:20, 21:30 | 15:30, 17:30, 19:30, 21:30 | 17:10, 19:20, 21:30 | 16:35, 18:35, 22:00 | 14:30, 15:30, 17:00, 20:00, 22:00 | 16:00, 18:00, 20:00 | 16:30, 19:10 | 11:10, 14:00, 16:30, 19:10, 21:10 | 14:05, 16:20, 19:10, 21:10 | 13:50, 16:20, 18:45, 21:10 -&gt; 16:15, 18:15, 20:15 | 16:30, 18:45, 21:20 | 16:00, 18:00, 20:00 | 17:30, 21:30 | 15:00, 17:00, 19:00, 21:00 | 15:45, 18:00, 20:10 | 15:00, 17:10, 19:20, 21:30 | 15:30, 17:30, 19:30, 21:30 | 15:10 | 15:30, 17:30, 19:30, 21:30 | 15:30, 17:30, 19:30, 21:50 | 15:30, 17:30, 19:30, 21:35 | 15:30, 17:30, 19:30, 21:30 | 16:00, 18:10, 20:20, 22:30 | 16:00, 18:10, 20:20, 22:30 | 15:00, 17:10, 19:20, 21:30 | 15:30, 17:30, 19:30, 21:30 | 17:10, 19:20, 21:30 | 16:35, 18:35, 22:00 | 14:30, 15:30, 17:00, 20:00, 22:00 | 16:00, 18:00, 20:00 | 11:10, 14:00, 16:30, 19:10, 21:10 | 14:05, 16:20, 19:10, 21:10 | 13:50, 16:20, 18:45, 21:10</li>
+<li data-filter-text="dio ride: 16:15 | 18:30 | 19:15 | 16:30, 18:45, 21:00 | 16:15, 18:45, 21:30 | 17:30, 21:30 | 15:20, 19:25, 21:35 | 20:10 | 18:00 | 18:30 | 17:50 -&gt; 16:15 | 18:30 | 19:15 | 16:30, 18:45, 21:00 | 16:15, 18:45, 21:30 | 17:30, 21:30 | 15:20, 19:25, 21:35 | 20:10 | 18:00, 21:00 | 18:30 | 17:50">DIO RIDE: 16:15 | 18:30 | 19:15 | 16:30, 18:45, 21:00 | 16:15, 18:45, 21:30 | 17:30, 21:30 | 15:20, 19:25, 21:35 | 20:10 | 18:00 | 18:30 | 17:50 -&gt; 16:15 | 18:30 | 19:15 | 16:30, 18:45, 21:00 | 16:15, 18:45, 21:30 | 17:30, 21:30 | 15:20, 19:25, 21:35 | 20:10 | 18:00, 21:00 | 18:30 | 17:50</li>
+<li data-filter-text="è andata così: 19:15 | 19:15 | 16:00 | 16:00, 18:30, 21:15 | 21:45 | 16:30, 19:20 | 15:30, 17:45 | 17:15, 21:35 | 15:30, 17:50 | 16:30, 18:45, 21:00 | 14:00 -&gt; 19:15 | 19:15 | 16:00 | 16:00, 18:30, 21:15 | 21:45 | 16:30, 19:20 | 15:30, 17:45 | 17:15, 21:35 | 15:30, 17:50 | 16:30, 18:45, 21:00">È ANDATA COSÌ: 19:15 | 19:15 | 16:00 | 16:00, 18:30, 21:15 | 21:45 | 16:30, 19:20 | 15:30, 17:45 | 17:15, 21:35 | 15:30, 17:50 | 16:30, 18:45, 21:00 | 14:00 -&gt; 19:15 | 19:15 | 16:00 | 16:00, 18:30, 21:15 | 21:45 | 16:30, 19:20 | 15:30, 17:45 | 17:15, 21:35 | 15:30, 17:50 | 16:30, 18:45, 21:00</li>
+<li data-filter-text="l&#x27;estranea: 19:25 | 20:30 -&gt; 19:25">L&#x27;ESTRANEA: 19:25 | 20:30 -&gt; 19:25</li>
+<li data-filter-text="scrooge e gli spiriti del natale: 19:10, 21:30 | 15:00, 21:30 | 19:00 | 18:00 | 15:15, 17:25, 21:35 | 19:00 | 21:40 | 15:45, 18:10, 21:10, 22:10 | 15:30, 21:45 | 16:50, 21:40, 22:50 | 13:20, 16:40, 19:50, 21:40, 23:30 | 16:40, 19:50, 21:40 | 14:30, 19:40, 22:20, 23:45 -&gt; 19:10, 21:30 | 15:00, 21:30 | 19:00 | 18:00 | 15:15, 17:25, 21:35 | 19:00 | 21:40 | 15:45, 18:10, 21:10, 22:10 | 15:30, 21:45 | 13:20, 16:40, 19:50, 21:40, 23:30 | 16:40, 19:50, 21:40 | 14:30, 19:40, 22:20, 23:45">SCROOGE E GLI SPIRITI DEL NATALE: 19:10, 21:30 | 15:00, 21:30 | 19:00 | 18:00 | 15:15, 17:25, 21:35 | 19:00 | 21:40 | 15:45, 18:10, 21:10, 22:10 | 15:30, 21:45 | 16:50, 21:40, 22:50 | 13:20, 16:40, 19:50, 21:40, 23:30 | 16:40, 19:50, 21:40 | 14:30, 19:40, 22:20, 23:45 -&gt; 19:10, 21:30 | 15:00, 21:30 | 19:00 | 18:00 | 15:15, 17:25, 21:35 | 19:00 | 21:40 | 15:45, 18:10, 21:10, 22:10 | 15:30, 21:45 | 13:20, 16:40, 19:50, 21:40, 23:30 | 16:40, 19:50, 21:40 | 14:30, 19:40, 22:20, 23:45</li>
+<li data-filter-text="hexe - il regno delle streghe: 17:00 | 15:00, 17:20 | 15:00, 17:10 | 16:45 | 17:30 | 15:30, 17:40 | 15:25, 17:30 | 17:00 | 17:00 | 17:20 | 14:50, 18:25 | 16:15, 17:30 | 16:10 | 11:20, 14:20, 16:50 | 14:10, 16:50, 18:15 | 14:10, 17:40 -&gt; 17:00 | 15:00, 17:20 | 15:00, 17:10 | 16:45 | 17:30 | 15:30, 17:40 | 15:25, 17:30 | 17:00 | 17:00 | 17:20 | 14:50, 18:25 | 16:15, 17:30 | 11:20, 14:20, 16:50 | 14:10, 16:50, 18:15 | 14:10, 17:40">HEXE - IL REGNO DELLE STREGHE: 17:00 | 15:00, 17:20 | 15:00, 17:10 | 16:45 | 17:30 | 15:30, 17:40 | 15:25, 17:30 | 17:00 | 17:00 | 17:20 | 14:50, 18:25 | 16:15, 17:30 | 16:10 | 11:20, 14:20, 16:50 | 14:10, 16:50, 18:15 | 14:10, 17:40 -&gt; 17:00 | 15:00, 17:20 | 15:00, 17:10 | 16:45 | 17:30 | 15:30, 17:40 | 15:25, 17:30 | 17:00 | 17:00 | 17:20 | 14:50, 18:25 | 16:15, 17:30 | 11:20, 14:20, 16:50 | 14:10, 16:50, 18:15 | 14:10, 17:40</li>
+<li data-filter-text="il mio nemico immaginario: 19:30 | 16:00, 18:10, 20:20 | 15:30, 19:50 | 15:20, 17:30 | 17:20, 19:00 | 14:05, 16:35, 19:05, 21:15 | 16:20, 18:50 | 16:20, 18:50 | 16:30, 18:50 -&gt; 19:30 | 16:00, 18:10, 20:20 | 15:30, 19:50 | 15:20, 17:30 | 17:20, 19:00 | 14:05, 16:35, 19:05, 21:15 | 16:20, 18:50 | 16:40, 18:50">IL MIO NEMICO IMMAGINARIO: 19:30 | 16:00, 18:10, 20:20 | 15:30, 19:50 | 15:20, 17:30 | 17:20, 19:00 | 14:05, 16:35, 19:05, 21:15 | 16:20, 18:50 | 16:20, 18:50 | 16:30, 18:50 -&gt; 19:30 | 16:00, 18:10, 20:20 | 15:30, 19:50 | 15:20, 17:30 | 17:20, 19:00 | 14:05, 16:35, 19:05, 21:15 | 16:20, 18:50 | 16:40, 18:50</li>
+<li data-filter-text="il re dei re - la più grande storia mai raccontata: 17:00 | 16:30 | 15:15 | 16:00 | 17:20 | 15:40 | 16:40 | 14:20, 17:10 | 14:30, 17:10 | 16:45 -&gt; 17:00 | 16:30 | 15:15 | 16:00 | 17:20 | 15:40 | 14:20, 17:10 | 14:30, 17:10 | 16:45">IL RE DEI RE - LA PIÙ GRANDE STORIA MAI RACCONTATA: 17:00 | 16:30 | 15:15 | 16:00 | 17:20 | 15:40 | 16:40 | 14:20, 17:10 | 14:30, 17:10 | 16:45 -&gt; 17:00 | 16:30 | 15:15 | 16:00 | 17:20 | 15:40 | 14:20, 17:10 | 14:30, 17:10 | 16:45</li>
+        </ul>
+      </details><details class="diff-section" id="section-7" data-section-title="invariati" data-unchanged-section="true">
+        <summary>
+          <span>Invariati</span>
+          <strong data-count-label>0 voci</strong>
+        </summary>
+        <ul>
+          <li class="empty">Nessuno</li>
+        </ul>
+      </details>
+    </section>
+  </main>
+  <script>
+    const searchInput = document.getElementById("diff-search");
+    const toggleUnchanged = document.getElementById("toggle-unchanged");
+    const toggleSections = document.getElementById("toggle-sections");
+    const counter = document.getElementById("diff-counter");
+    const sections = Array.from(document.querySelectorAll(".diff-section"));
+
+    function countLabel(count) {
+      return count === 1 ? "1 voce" : `${count} voci`;
+    }
+
+    function visibleSectionsList() {
+      return sections.filter((section) => !section.hidden);
+    }
+
+    function updateSectionToggleLabel() {
+      const visibleSections = visibleSectionsList();
+      const allOpen = visibleSections.length > 0 && visibleSections.every((section) => section.open);
+      toggleSections.textContent = allOpen ? "Chiudi sezioni" : "Espandi sezioni";
+      toggleSections.setAttribute("aria-expanded", allOpen ? "true" : "false");
+    }
+
+    function updateFilter() {
+      const query = searchInput.value.trim().toLocaleLowerCase("it-IT");
+      let visibleRows = 0;
+      let totalRows = 0;
+      let visibleSections = 0;
+
+      for (const section of sections) {
+        const isUnchanged = section.dataset.unchangedSection === "true";
+        const showUnchanged = toggleUnchanged.checked || searchInput.value.trim();
+        if (isUnchanged && !showUnchanged) {
+          section.hidden = true;
+          continue;
+        }
+        const sectionTitle = section.dataset.sectionTitle || "";
+        const rows = Array.from(section.querySelectorAll("li:not(.empty)"));
+        const sectionMatches = !query || sectionTitle.includes(query);
+        let sectionVisibleRows = 0;
+        totalRows += rows.length;
+
+        for (const row of rows) {
+          const rowText = row.dataset.filterText || row.textContent.toLocaleLowerCase("it-IT");
+          const matches = sectionMatches || rowText.includes(query);
+          row.hidden = !matches;
+          if (matches) {
+            sectionVisibleRows += 1;
+            visibleRows += 1;
+          }
+        }
+
+        const hasRows = rows.length > 0;
+        section.hidden = hasRows ? sectionVisibleRows === 0 : !sectionMatches;
+        if (!section.hidden) visibleSections += 1;
+        const count = query ? sectionVisibleRows : rows.length;
+        const label = section.querySelector("[data-count-label]");
+        if (label) label.textContent = countLabel(count);
+      }
+
+      counter.textContent = `${visibleRows} di ${totalRows} voci in ${visibleSections} sezioni`;
+      updateSectionToggleLabel();
+    }
+
+    searchInput.addEventListener("input", updateFilter);
+    toggleUnchanged.addEventListener("change", updateFilter);
+    toggleSections.addEventListener("click", () => {
+      const visibleSections = visibleSectionsList();
+      const shouldOpen = visibleSections.some((section) => !section.open);
+      for (const section of visibleSections) section.open = shouldOpen;
+      updateSectionToggleLabel();
+    });
+    for (const section of sections) section.addEventListener("toggle", updateSectionToggleLabel);
+    updateFilter();
+  </script>
+</body>
+</html>
