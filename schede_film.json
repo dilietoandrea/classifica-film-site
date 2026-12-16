@@ -1,14 +1,457 @@
 [
   {
     "scheda": 1,
-    "titolo": "DUNE - PARTE TRE",
+    "titolo": "AVENGERS - DOOMSDAY",
     "valutazioni": {
       "MYMONETRO": "N.D.",
-      "MYMOVIES.IT": "3.50",
+      "MYMOVIES.IT": "2.50",
       "CRITICA": "N.D.",
       "PUBBLICO": "N.D."
     },
     "consigliato": "N.D.",
+    "genere": [
+      "Azione",
+      "Fantascienza"
+    ],
+    "paesi": [
+      "USA"
+    ],
+    "anno": "2026",
+    "durata_minuti": 150,
+    "trama": "Dietro l'ambizione spettacolare si nasconde un film che fatica a ritrovare la grandezza del passato",
+    "regia": [
+      "Anthony Russo",
+      "Joe Russo"
+    ],
+    "cast": [
+      "Robert Downey Jr.",
+      "Pedro Pascal",
+      "Chris Hemsworth",
+      "Vanessa Kirby"
+    ],
+    "uscita": "16 dicembre 2026",
+    "distribuzione": "Walt Disney",
+    "vm": "N.D.",
+    "consigli_visione": "N.D.",
+    "cinema_orari": {
+      "CINEMA Adriano": {
+        "orari": [
+          "15:00",
+          "16:00",
+          "17:00",
+          "18:00",
+          "19:15",
+          "20:30",
+          "21:30"
+        ],
+        "orari_vo": [
+          "20:50"
+        ],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5263/"
+      },
+      "CINEMA Andromeda": {
+        "orari": [
+          "16:00",
+          "17:30",
+          "18:15",
+          "19:00",
+          "21:00",
+          "21:20"
+        ],
+        "orari_vo": [
+          "20:15"
+        ],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5264/"
+      },
+      "CINEMA Antares": {
+        "orari": [
+          "17:30",
+          "20:30"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5259/"
+      },
+      "CINEMA Atlantic": {
+        "orari": [
+          "15:00",
+          "16:00",
+          "17:20",
+          "18:15",
+          "20:30",
+          "21:30",
+          "22:20"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5261/"
+      },
+      "CINEMA Barberini": {
+        "orari": [
+          "11:00",
+          "14:00",
+          "16:45",
+          "19:00",
+          "22:15"
+        ],
+        "orari_vo": [
+          "11:00",
+          "11:30",
+          "12:00",
+          "14:30",
+          "15:30",
+          "17:45",
+          "18:45",
+          "21:00",
+          "21:30",
+          "22:00"
+        ],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5258/"
+      },
+      "CINEMA Broadway": {
+        "orari": [
+          "15:00",
+          "18:00",
+          "21:00"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5262/"
+      },
+      "CINEMA Cineland": {
+        "orari": [
+          "16:30",
+          "17:30",
+          "18:15",
+          "20:30"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5292/"
+      },
+      "CINEMA Doria": {
+        "orari": [
+          "15:30",
+          "18:45",
+          "20:30",
+          "22:00"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5253/"
+      },
+      "Eurcine Multisala": {
+        "orari": [
+          "15:30",
+          "18:30",
+          "21:30"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/4966/"
+      },
+      "CINEMA FCE Majestic": {
+        "orari": [
+          "14:25",
+          "20:50"
+        ],
+        "orari_vo": [
+          "18:00"
+        ],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/24682/"
+      },
+      "CINEMA Giulio Cesare": {
+        "orari": [
+          "15:30"
+        ],
+        "orari_vo": [
+          "18:30",
+          "21:30"
+        ],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5249/"
+      },
+      "CINEMA Jolly": {
+        "orari": [
+          "15:30",
+          "17:30",
+          "18:20",
+          "20:30",
+          "21:15"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5244/"
+      },
+      "CINEMA Madison": {
+        "orari": [
+          "15:15",
+          "18:00",
+          "21:00"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/4916/"
+      },
+      "CINEMA Multisala Lux": {
+        "orari": [
+          "12:45",
+          "15:30",
+          "16:00",
+          "17:15",
+          "18:45",
+          "19:15",
+          "20:30",
+          "22:00",
+          "22:30"
+        ],
+        "orari_vo": [
+          "13:45",
+          "15:45",
+          "17:00",
+          "18:45",
+          "20:15",
+          "21:45"
+        ],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/4914/"
+      },
+      "Multisala Odeon": {
+        "orari": [
+          "16:00",
+          "19:15",
+          "20:30",
+          "22:30"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/4911/"
+      },
+      "CINEMA Savoy": {
+        "orari": [
+          "16:00",
+          "18:45",
+          "21:30"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/4905/"
+      },
+      "The Screen Cinemas Roma Ottavia": {
+        "orari": [
+          "14:30",
+          "16:30",
+          "18:00",
+          "20:00",
+          "21:30"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5876/"
+      },
+      "The Space Moderno": {
+        "orari": [
+          "14:00",
+          "14:40",
+          "16:20",
+          "17:20",
+          "18:20",
+          "20:00",
+          "20:30",
+          "21:00",
+          "22:00",
+          "23:40"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5271/"
+      },
+      "The Space Parco de Medici": {
+        "orari": [
+          "10:40",
+          "11:00",
+          "11:20",
+          "11:40",
+          "12:35",
+          "13:05",
+          "13:20",
+          "13:40",
+          "13:55",
+          "14:05",
+          "14:15",
+          "14:20",
+          "14:40",
+          "15:00",
+          "15:20",
+          "15:45",
+          "16:15",
+          "16:30",
+          "16:45",
+          "17:00",
+          "17:05",
+          "17:20",
+          "17:35",
+          "18:05",
+          "18:20",
+          "18:40",
+          "19:00",
+          "19:15",
+          "19:25",
+          "19:55",
+          "20:05",
+          "20:25",
+          "17:45"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5270/"
+      },
+      "CINEMA Trianon": {
+        "orari": [
+          "15:30",
+          "17:30",
+          "18:45",
+          "20:30",
+          "22:00"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5236/"
+      },
+      "Uci Cinemas Parco Leonardo": {
+        "orari": [
+          "10:10",
+          "10:40",
+          "12:20",
+          "13:00",
+          "13:30",
+          "14:30",
+          "15:00",
+          "15:30",
+          "16:10",
+          "16:50",
+          "17:20",
+          "17:50",
+          "18:20",
+          "18:30",
+          "19:20",
+          "19:40",
+          "20:00",
+          "20:40",
+          "20:50",
+          "21:20",
+          "21:40",
+          "22:00",
+          "22:20",
+          "23:10",
+          "23:30",
+          "23:50"
+        ],
+        "orari_vo": [
+          "11:40",
+          "11:00",
+          "14:50",
+          "18:40",
+          "22:40"
+        ],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/6882/"
+      },
+      "Uci Cinemas Porta di Roma": {
+        "orari": [
+          "10:40",
+          "12:30",
+          "13:00",
+          "13:30",
+          "14:10",
+          "14:30",
+          "15:30",
+          "16:10",
+          "16:20",
+          "16:30",
+          "16:50",
+          "17:20",
+          "18:00",
+          "18:20",
+          "19:20",
+          "19:40",
+          "20:00",
+          "20:20",
+          "20:40",
+          "21:20",
+          "21:40",
+          "22:00",
+          "22:20",
+          "22:40",
+          "23:10",
+          "23:20",
+          "23:30",
+          "23:50"
+        ],
+        "orari_vo": [
+          "11:40",
+          "11:00",
+          "14:50",
+          "18:40"
+        ],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/20642/"
+      },
+      "Uci Cinemas Roma Est": {
+        "orari": [
+          "10:40",
+          "12:20",
+          "13:30",
+          "14:30",
+          "15:00",
+          "15:30",
+          "16:10",
+          "16:40",
+          "17:00",
+          "17:20",
+          "18:00",
+          "18:20",
+          "18:30",
+          "19:20",
+          "20:00",
+          "20:30",
+          "20:40",
+          "21:20",
+          "21:40",
+          "22:00",
+          "22:20",
+          "22:40",
+          "23:10",
+          "23:50"
+        ],
+        "orari_vo": [
+          "11:40",
+          "11:00",
+          "14:50",
+          "18:40"
+        ],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/20401/"
+      },
+      "Uci Luce Maximo": {
+        "orari": [
+          "09:00",
+          "09:40",
+          "10:40",
+          "12:30",
+          "13:00",
+          "13:30",
+          "14:30",
+          "16:10",
+          "16:50",
+          "17:20",
+          "18:00",
+          "18:20",
+          "20:00",
+          "20:40",
+          "21:20",
+          "21:40",
+          "22:20",
+          "23:50"
+        ],
+        "orari_vo": [
+          "10:20"
+        ],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/24052/"
+      }
+    }
+  },
+  {
+    "scheda": 2,
+    "titolo": "DUNE - PARTE TRE",
+    "valutazioni": {
+      "MYMONETRO": "3.25",
+      "MYMOVIES.IT": "3.50",
+      "CRITICA": "3.00",
+      "PUBBLICO": "N.D."
+    },
+    "consigliato": "SI",
     "genere": [
       "Azione",
       "Drammatico",
@@ -215,8 +658,9 @@
       },
       "The Space Moderno": {
         "orari": [
-          "20:30",
-          "21:10"
+          "14:50",
+          "18:10",
+          "21:30"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5271/"
@@ -273,7 +717,6 @@
       },
       "Uci Cinemas Porta di Roma": {
         "orari": [
-          "09:50",
           "10:20",
           "13:10",
           "14:00",
@@ -283,8 +726,7 @@
           "19:00",
           "20:10",
           "21:00",
-          "22:30",
-          "23:20"
+          "22:30"
         ],
         "orari_vo": [
           "11:20"
@@ -293,7 +735,6 @@
       },
       "Uci Cinemas Roma Est": {
         "orari": [
-          "09:20",
           "10:20",
           "13:10",
           "14:00",
@@ -328,603 +769,7 @@
     }
   },
   {
-    "scheda": 2,
-    "titolo": "AVENGERS - DOOMSDAY",
-    "valutazioni": {
-      "MYMONETRO": "N.D.",
-      "MYMOVIES.IT": "N.D.",
-      "CRITICA": "N.D.",
-      "PUBBLICO": "N.D."
-    },
-    "consigliato": "N.D.",
-    "genere": [
-      "Azione",
-      "Fantascienza"
-    ],
-    "paesi": [
-      "USA"
-    ],
-    "anno": "2026",
-    "durata_minuti": 150,
-    "trama": "Il ritorno dei supereroi vendicatori della Marvel",
-    "regia": [
-      "Anthony Russo",
-      "Joe Russo"
-    ],
-    "cast": [
-      "Robert Downey Jr.",
-      "Pedro Pascal",
-      "Chris Hemsworth",
-      "Vanessa Kirby"
-    ],
-    "uscita": "16 dicembre 2026",
-    "distribuzione": "Walt Disney",
-    "vm": "N.D.",
-    "consigli_visione": "N.D.",
-    "cinema_orari": {
-      "CINEMA Adriano": {
-        "orari": [
-          "15:00",
-          "16:00",
-          "18:00",
-          "19:15",
-          "21:30"
-        ],
-        "orari_vo": [
-          "20:50"
-        ],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5263/"
-      },
-      "CINEMA Andromeda": {
-        "orari": [
-          "16:00",
-          "17:30",
-          "18:15",
-          "19:00",
-          "21:00",
-          "21:20"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5264/"
-      },
-      "CINEMA Barberini": {
-        "orari": [
-          "11:00",
-          "14:00",
-          "16:45",
-          "19:00",
-          "22:15"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5258/"
-      },
-      "CINEMA Broadway": {
-        "orari": [
-          "15:00",
-          "18:00",
-          "21:00"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5262/"
-      },
-      "Eurcine Multisala": {
-        "orari": [
-          "15:30",
-          "18:30",
-          "21:30"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/4966/"
-      },
-      "CINEMA FCE Majestic": {
-        "orari": [
-          "14:25",
-          "20:50"
-        ],
-        "orari_vo": [
-          "18:00"
-        ],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/24682/"
-      },
-      "CINEMA Giulio Cesare": {
-        "orari": [
-          "15:30"
-        ],
-        "orari_vo": [
-          "18:30",
-          "21:30"
-        ],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5249/"
-      },
-      "CINEMA Jolly": {
-        "orari": [
-          "15:30",
-          "17:30",
-          "18:20",
-          "20:30",
-          "21:15"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5244/"
-      },
-      "CINEMA Madison": {
-        "orari": [
-          "15:15",
-          "18:00",
-          "21:00"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/4916/"
-      },
-      "CINEMA Multisala Lux": {
-        "orari": [
-          "09:30",
-          "12:45",
-          "15:30",
-          "16:00",
-          "17:15",
-          "18:45",
-          "19:15",
-          "20:30",
-          "22:00",
-          "22:30"
-        ],
-        "orari_vo": [
-          "10:30",
-          "13:45",
-          "15:45",
-          "17:00",
-          "18:45",
-          "20:15",
-          "21:45"
-        ],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/4914/"
-      },
-      "Multisala Odeon": {
-        "orari": [
-          "16:00",
-          "19:15",
-          "20:30",
-          "22:30"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/4911/"
-      },
-      "The Screen Cinemas Roma Ottavia": {
-        "orari": [
-          "14:30",
-          "16:30",
-          "18:00",
-          "20:00",
-          "21:30"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5876/"
-      },
-      "The Space Moderno": {
-        "orari": [
-          "00:05",
-          "00:15",
-          "00:30",
-          "00:35"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5271/"
-      },
-      "The Space Parco de Medici": {
-        "orari": [
-          "10:40",
-          "11:00",
-          "11:20",
-          "11:40",
-          "12:35",
-          "13:05",
-          "13:20",
-          "13:40",
-          "13:55",
-          "14:05",
-          "14:15",
-          "14:20",
-          "14:40",
-          "15:00",
-          "15:20",
-          "15:45",
-          "16:15",
-          "16:30",
-          "16:45",
-          "17:00",
-          "17:05",
-          "17:20",
-          "17:35",
-          "18:05",
-          "18:20",
-          "18:40",
-          "19:00",
-          "19:15",
-          "19:25",
-          "19:55",
-          "20:05",
-          "20:25",
-          "17:45"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5270/"
-      },
-      "CINEMA Trianon": {
-        "orari": [
-          "15:30",
-          "17:30",
-          "18:45",
-          "20:30",
-          "22:00"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5236/"
-      },
-      "Uci Cinemas Parco Leonardo": {
-        "orari": [
-          "10:10",
-          "10:40",
-          "11:40",
-          "12:20",
-          "13:00",
-          "14:30",
-          "15:00",
-          "15:30",
-          "16:10",
-          "16:50",
-          "17:50",
-          "18:20",
-          "18:30",
-          "19:20",
-          "19:40",
-          "20:00",
-          "20:40",
-          "20:50",
-          "21:40",
-          "22:00",
-          "22:20",
-          "23:10",
-          "23:30",
-          "23:50"
-        ],
-        "orari_vo": [
-          "09:10",
-          "11:00",
-          "14:50",
-          "18:40",
-          "22:40"
-        ],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/6882/"
-      },
-      "Uci Cinemas Porta di Roma": {
-        "orari": [
-          "09:40",
-          "10:40",
-          "13:00",
-          "13:30",
-          "14:10",
-          "14:30",
-          "15:30",
-          "16:20",
-          "16:30",
-          "16:50",
-          "17:20",
-          "18:00",
-          "18:20",
-          "19:20",
-          "19:40",
-          "20:20",
-          "20:40",
-          "21:20",
-          "21:40",
-          "22:00",
-          "22:20",
-          "22:40",
-          "23:10",
-          "23:20",
-          "23:30"
-        ],
-        "orari_vo": [
-          "11:40",
-          "11:00",
-          "14:50",
-          "18:40"
-        ],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/20642/"
-      },
-      "Uci Cinemas Roma Est": {
-        "orari": [
-          "10:40",
-          "14:30",
-          "15:00",
-          "15:30",
-          "16:40",
-          "17:00",
-          "18:00",
-          "18:20",
-          "18:30",
-          "19:20",
-          "20:30",
-          "20:40",
-          "21:40",
-          "22:00",
-          "22:20",
-          "22:40",
-          "23:10"
-        ],
-        "orari_vo": [
-          "11:40",
-          "11:00",
-          "14:50",
-          "18:40"
-        ],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/20401/"
-      },
-      "Uci Luce Maximo": {
-        "orari": [
-          "10:40",
-          "13:00",
-          "14:30",
-          "16:50",
-          "18:00",
-          "18:20",
-          "20:40",
-          "21:40",
-          "22:20"
-        ],
-        "orari_vo": [
-          "10:20"
-        ],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/24052/"
-      }
-    }
-  },
-  {
     "scheda": 3,
-    "titolo": "I SWEAR - È PIÙ FORTE DI ME",
-    "valutazioni": {
-      "MYMONETRO": "3.78",
-      "MYMOVIES.IT": "3.50",
-      "CRITICA": "3.50",
-      "PUBBLICO": "4.33"
-    },
-    "consigliato": "SI",
-    "genere": [
-      "Drammatico"
-    ],
-    "paesi": [
-      "Gran Bretagna"
-    ],
-    "anno": "2025",
-    "durata_minuti": 120,
-    "trama": "Una commovente storia di rivalsa, con tocchi di umorismo british. Splendida interpretazione di Robert Aramayo",
-    "regia": [
-      "Kirk Jones"
-    ],
-    "cast": [
-      "Robert Aramayo",
-      "Maxine Peake",
-      "Shirley Henderson",
-      "Peter Mullan"
-    ],
-    "uscita": "9 dicembre 2026",
-    "distribuzione": "Fandango",
-    "vm": "N.D.",
-    "consigli_visione": "N.D.",
-    "cinema_orari": {
-      "CINEMA Giulio Cesare": {
-        "orari": [
-          "16:30",
-          "19:00"
-        ],
-        "orari_vo": [
-          "21:30"
-        ],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5249/"
-      },
-      "CINEMA Greenwich": {
-        "orari": [
-          "16:30"
-        ],
-        "orari_vo": [
-          "18:45",
-          "21:15"
-        ],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5247/"
-      },
-      "CINEMA Multisala Lux": {
-        "orari": [
-          "15:30",
-          "17:50",
-          "20:10",
-          "22:30"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/4914/"
-      },
-      "Multisala Odeon": {
-        "orari": [
-          "19:30",
-          "21:50"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/4911/"
-      },
-      "Quattro Fontane": {
-        "orari": [
-          "16:00"
-        ],
-        "orari_vo": [
-          "18:30",
-          "21:00"
-        ],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/4907/"
-      },
-      "CINEMA Tibur": {
-        "orari": [
-          "15:45",
-          "18:00",
-          "20:15"
-        ],
-        "orari_vo": [
-          "22:30"
-        ],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5606/"
-      },
-      "Uci Cinemas Parco Leonardo": {
-        "orari": [
-          "14:10"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/6882/"
-      },
-      "Uci Cinemas Porta di Roma": {
-        "orari": [
-          "16:20"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/20642/"
-      },
-      "Uci Cinemas Roma Est": {
-        "orari": [
-          "13:40"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/20401/"
-      }
-    }
-  },
-  {
-    "scheda": 4,
-    "titolo": "YOU CAN SEE EVERYTHING",
-    "valutazioni": {
-      "MYMONETRO": "4.15",
-      "MYMOVIES.IT": "4.00",
-      "CRITICA": "4.30",
-      "PUBBLICO": "N.D."
-    },
-    "consigliato": "ASSOLUTAMENTE SI",
-    "genere": [
-      "Documentario"
-    ],
-    "paesi": [
-      "USA"
-    ],
-    "anno": "2026",
-    "durata_minuti": 174,
-    "trama": "Un vertiginoso gioco di specchi tra realtà e finzione. In cui chi filma manipola ed è manipolato. E lo spettatore non è mai al riparo",
-    "regia": [
-      "Nathan Fielder",
-      "Lance Oppenheim"
-    ],
-    "cast": [
-      "Nathan Fielder",
-      "Elizabeth Holmes",
-      "Amanda Seyfried"
-    ],
-    "uscita": "13 dicembre 2026",
-    "distribuzione": "I Wonder Pictures",
-    "vm": "N.D.",
-    "consigli_visione": "N.D.",
-    "cinema_orari": {
-      "The Space Moderno": {
-        "orari": [],
-        "orari_vo": [
-          "16:50",
-          "20:45"
-        ],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5271/"
-      }
-    }
-  },
-  {
-    "scheda": 5,
-    "titolo": "IL CASO MARIE-CLAIRE",
-    "valutazioni": {
-      "MYMONETRO": "2.72",
-      "MYMOVIES.IT": "2.50",
-      "CRITICA": "2.94",
-      "PUBBLICO": "N.D."
-    },
-    "consigliato": "SI",
-    "genere": [
-      "Drammatico"
-    ],
-    "paesi": [
-      "Francia"
-    ],
-    "anno": "2026",
-    "durata_minuti": 102,
-    "trama": "Un courtroom drama dalla scrittura un po' troppo rigida. Ma utile per ricordarsi di un episodio fondamentale per la storia dei diritti femminili",
-    "regia": [
-      "Lauriane Escaffre",
-      "Yvo Muller"
-    ],
-    "cast": [
-      "Charlotte Gainsbourg",
-      "Cécile De France",
-      "Grégory Gadebois",
-      "Saul Benchetrit"
-    ],
-    "uscita": "10 dicembre 2026",
-    "distribuzione": "Bim Distribuzione",
-    "vm": "N.D.",
-    "consigli_visione": "N.D.",
-    "cinema_orari": {
-      "CINEMA Eden": {
-        "orari": [
-          "15:10",
-          "17:10",
-          "19:20",
-          "21:30"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5255/"
-      },
-      "CINEMA Giulio Cesare": {
-        "orari": [
-          "16:00",
-          "18:15"
-        ],
-        "orari_vo": [
-          "21:30"
-        ],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5249/"
-      },
-      "CINEMA Greenwich": {
-        "orari": [
-          "15:30",
-          "17:25"
-        ],
-        "orari_vo": [
-          "19:20"
-        ],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5247/"
-      },
-      "CINEMA Mignon": {
-        "orari": [
-          "15:30",
-          "17:30",
-          "19:30",
-          "21:30"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/4912/"
-      },
-      "Nuovo Cinema Aquila": {
-        "orari": [
-          "15:10"
-        ],
-        "orari_vo": [
-          "21:10"
-        ],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/20764/"
-      }
-    }
-  },
-  {
-    "scheda": 6,
     "titolo": "CLUB KID",
     "valutazioni": {
       "MYMONETRO": "3.67",
@@ -981,77 +826,13 @@
     }
   },
   {
-    "scheda": 7,
-    "titolo": "IL CORSETTO",
-    "valutazioni": {
-      "MYMONETRO": "3.85",
-      "MYMOVIES.IT": "4.00",
-      "CRITICA": "3.69",
-      "PUBBLICO": "N.D."
-    },
-    "consigliato": "SI",
-    "genere": [
-      "Animazione"
-    ],
-    "paesi": [
-      "Francia",
-      "Belgio"
-    ],
-    "anno": "2026",
-    "durata_minuti": 90,
-    "trama": "Un delizioso romanzo di formazione che sovverte gli stereotipi",
-    "regia": [
-      "Louis Clichy"
-    ],
-    "cast": [
-      "Alexandre Astier",
-      "Rod Paradot",
-      "Brune Moulin",
-      "Dimitris Golas"
-    ],
-    "uscita": "10 dicembre 2026",
-    "distribuzione": "Movies Inspired",
-    "vm": "N.D.",
-    "consigli_visione": "N.D.",
-    "cinema_orari": {
-      "Eurcine Multisala": {
-        "orari": [
-          "16:30"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/4966/"
-      },
-      "CINEMA Farnese": {
-        "orari": [
-          "16:00"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/6891/"
-      },
-      "Uci Cinemas Parco Leonardo": {
-        "orari": [
-          "15:20"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/6882/"
-      },
-      "Uci Cinemas Porta di Roma": {
-        "orari": [
-          "13:40"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/20642/"
-      }
-    }
-  },
-  {
-    "scheda": 8,
+    "scheda": 4,
     "titolo": "SUCCEDERÀ QUESTA NOTTE",
     "valutazioni": {
-      "MYMONETRO": "3.56",
+      "MYMONETRO": "3.57",
       "MYMOVIES.IT": "4.00",
       "CRITICA": "3.91",
-      "PUBBLICO": "2.78"
+      "PUBBLICO": "2.80"
     },
     "consigliato": "SI",
     "genere": [
@@ -1080,8 +861,7 @@
       "CINEMA Andromeda": {
         "orari": [
           "16:30",
-          "18:45",
-          "21:15"
+          "18:45"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5264/"
@@ -1234,9 +1014,8 @@
       },
       "The Space Moderno": {
         "orari": [
-          "15:05",
-          "18:25",
-          "21:00"
+          "14:30",
+          "17:50"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5271/"
@@ -1287,13 +1066,13 @@
     }
   },
   {
-    "scheda": 9,
+    "scheda": 5,
     "titolo": "LA NOTTE DELLE FRAGOLE",
     "valutazioni": {
-      "MYMONETRO": "3.13",
+      "MYMONETRO": "2.84",
       "MYMOVIES.IT": "3.00",
       "CRITICA": "2.56",
-      "PUBBLICO": "3.82"
+      "PUBBLICO": "2.96"
     },
     "consigliato": "SI",
     "genere": [
@@ -1392,8 +1171,7 @@
       },
       "The Space Parco de Medici": {
         "orari": [
-          "11:45",
-          "00:40"
+          "11:45"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5270/"
@@ -1411,7 +1189,266 @@
     }
   },
   {
-    "scheda": 10,
+    "scheda": 6,
+    "titolo": "HUNGER GAMES - L'ALBA SULLA MIETITURA",
+    "valutazioni": {
+      "MYMONETRO": "3.14",
+      "MYMOVIES.IT": "3.00",
+      "CRITICA": "2.29",
+      "PUBBLICO": "4.14"
+    },
+    "consigliato": "SI",
+    "genere": [
+      "Azione",
+      "Avventura",
+      "Fantasy"
+    ],
+    "paesi": [
+      "USA"
+    ],
+    "anno": "2026",
+    "durata_minuti": 158,
+    "trama": "Il ritorno della saga ribalta le certezze dello spettatore e trova un'inquietante risonanza con l'attuale movimento studentesco",
+    "regia": [
+      "Francis Lawrence"
+    ],
+    "cast": [
+      "Mckenna Grace",
+      "Jennifer Lawrence",
+      "Joseph Zada",
+      "Josh Hutcherson"
+    ],
+    "uscita": "19 novembre 2026",
+    "distribuzione": "Notorious Pictures",
+    "vm": "N.D.",
+    "consigli_visione": "N.D.",
+    "cinema_orari": {
+      "CINEMA Adriano": {
+        "orari": [
+          "16:00",
+          "20:30"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5263/"
+      },
+      "CINEMA Atlantic": {
+        "orari": [
+          "21:00"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5261/"
+      },
+      "CINEMA Cineland": {
+        "orari": [
+          "20:50"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5292/"
+      }
+    }
+  },
+  {
+    "scheda": 7,
+    "titolo": "I SWEAR - È PIÙ FORTE DI ME",
+    "valutazioni": {
+      "MYMONETRO": "3.78",
+      "MYMOVIES.IT": "3.50",
+      "CRITICA": "3.50",
+      "PUBBLICO": "4.33"
+    },
+    "consigliato": "SI",
+    "genere": [
+      "Drammatico"
+    ],
+    "paesi": [
+      "Gran Bretagna"
+    ],
+    "anno": "2025",
+    "durata_minuti": 120,
+    "trama": "Una commovente storia di rivalsa, con tocchi di umorismo british. Splendida interpretazione di Robert Aramayo",
+    "regia": [
+      "Kirk Jones"
+    ],
+    "cast": [
+      "Robert Aramayo",
+      "Maxine Peake",
+      "Shirley Henderson",
+      "Peter Mullan"
+    ],
+    "uscita": "9 dicembre 2026",
+    "distribuzione": "Fandango",
+    "vm": "N.D.",
+    "consigli_visione": "N.D.",
+    "cinema_orari": {
+      "CINEMA Giulio Cesare": {
+        "orari": [
+          "16:30",
+          "19:00"
+        ],
+        "orari_vo": [
+          "21:30"
+        ],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5249/"
+      },
+      "CINEMA Greenwich": {
+        "orari": [
+          "16:30"
+        ],
+        "orari_vo": [
+          "18:45",
+          "21:15"
+        ],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5247/"
+      },
+      "CINEMA Multisala Lux": {
+        "orari": [
+          "15:30",
+          "17:50",
+          "20:10",
+          "22:30"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/4914/"
+      },
+      "Multisala Odeon": {
+        "orari": [
+          "19:30",
+          "21:50"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/4911/"
+      },
+      "Quattro Fontane": {
+        "orari": [
+          "16:00"
+        ],
+        "orari_vo": [
+          "18:30",
+          "21:00"
+        ],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/4907/"
+      },
+      "CINEMA Tibur": {
+        "orari": [
+          "15:45",
+          "18:00",
+          "20:15"
+        ],
+        "orari_vo": [
+          "22:30"
+        ],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5606/"
+      },
+      "Uci Cinemas Parco Leonardo": {
+        "orari": [
+          "14:10"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/6882/"
+      },
+      "Uci Cinemas Porta di Roma": {
+        "orari": [
+          "16:20"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/20642/"
+      },
+      "Uci Cinemas Roma Est": {
+        "orari": [
+          "13:40"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/20401/"
+      }
+    }
+  },
+  {
+    "scheda": 8,
+    "titolo": "IL CASO MARIE-CLAIRE",
+    "valutazioni": {
+      "MYMONETRO": "2.72",
+      "MYMOVIES.IT": "2.50",
+      "CRITICA": "2.94",
+      "PUBBLICO": "N.D."
+    },
+    "consigliato": "SI",
+    "genere": [
+      "Drammatico"
+    ],
+    "paesi": [
+      "Francia"
+    ],
+    "anno": "2026",
+    "durata_minuti": 102,
+    "trama": "Un courtroom drama dalla scrittura un po' troppo rigida. Ma utile per ricordarsi di un episodio fondamentale per la storia dei diritti femminili",
+    "regia": [
+      "Lauriane Escaffre",
+      "Yvo Muller"
+    ],
+    "cast": [
+      "Charlotte Gainsbourg",
+      "Cécile De France",
+      "Grégory Gadebois",
+      "Saul Benchetrit"
+    ],
+    "uscita": "10 dicembre 2026",
+    "distribuzione": "Bim Distribuzione",
+    "vm": "N.D.",
+    "consigli_visione": "N.D.",
+    "cinema_orari": {
+      "CINEMA Eden": {
+        "orari": [
+          "15:10",
+          "17:10",
+          "19:20",
+          "21:30"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5255/"
+      },
+      "CINEMA Giulio Cesare": {
+        "orari": [
+          "16:00",
+          "18:15"
+        ],
+        "orari_vo": [
+          "21:30"
+        ],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5249/"
+      },
+      "CINEMA Greenwich": {
+        "orari": [
+          "15:30",
+          "17:25"
+        ],
+        "orari_vo": [
+          "19:20"
+        ],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5247/"
+      },
+      "CINEMA Mignon": {
+        "orari": [
+          "15:30",
+          "17:30",
+          "19:30",
+          "21:30"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/4912/"
+      },
+      "Nuovo Cinema Aquila": {
+        "orari": [
+          "15:10"
+        ],
+        "orari_vo": [
+          "21:10"
+        ],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/20764/"
+      }
+    }
+  },
+  {
+    "scheda": 9,
     "titolo": "L'ULTIMO TIZIANO",
     "valutazioni": {
       "MYMONETRO": "N.D.",
@@ -1480,13 +1517,13 @@
     }
   },
   {
-    "scheda": 11,
+    "scheda": 10,
     "titolo": "SE DOMANI NON TORNO",
     "valutazioni": {
-      "MYMONETRO": "3.24",
+      "MYMONETRO": "3.31",
       "MYMOVIES.IT": "3.00",
       "CRITICA": "2.82",
-      "PUBBLICO": "3.89"
+      "PUBBLICO": "4.11"
     },
     "consigliato": "SI",
     "genere": [
@@ -1512,6 +1549,14 @@
     "vm": "N.D.",
     "consigli_visione": "N.D.",
     "cinema_orari": {
+      "CINEMA Atlantic": {
+        "orari": [
+          "10:00",
+          "10:30"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5261/"
+      },
       "CINEMA Madison": {
         "orari": [
           "15:15",
@@ -1519,20 +1564,6 @@
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/4916/"
-      },
-      "Teatro Don Bosco": {
-        "orari": [
-          "16:00"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5234/"
-      },
-      "The Space Moderno": {
-        "orari": [
-          "15:45"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5271/"
       },
       "The Space Parco de Medici": {
         "orari": [
@@ -1544,594 +1575,13 @@
     }
   },
   {
-    "scheda": 12,
-    "titolo": "HUNGER GAMES - L'ALBA SULLA MIETITURA",
-    "valutazioni": {
-      "MYMONETRO": "3.14",
-      "MYMOVIES.IT": "3.00",
-      "CRITICA": "2.29",
-      "PUBBLICO": "4.14"
-    },
-    "consigliato": "SI",
-    "genere": [
-      "Azione",
-      "Avventura",
-      "Fantasy"
-    ],
-    "paesi": [
-      "USA"
-    ],
-    "anno": "2026",
-    "durata_minuti": 158,
-    "trama": "Il ritorno della saga ribalta le certezze dello spettatore e trova un'inquietante risonanza con l'attuale movimento studentesco",
-    "regia": [
-      "Francis Lawrence"
-    ],
-    "cast": [
-      "Mckenna Grace",
-      "Jennifer Lawrence",
-      "Joseph Zada",
-      "Josh Hutcherson"
-    ],
-    "uscita": "19 novembre 2026",
-    "distribuzione": "Notorious Pictures",
-    "vm": "N.D.",
-    "consigli_visione": "N.D.",
-    "cinema_orari": {
-      "CINEMA Adriano": {
-        "orari": [
-          "16:00",
-          "20:30"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5263/"
-      },
-      "CINEMA Atlantic": {
-        "orari": [
-          "21:00"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5261/"
-      },
-      "CINEMA Cineland": {
-        "orari": [
-          "20:50"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5292/"
-      },
-      "The Space Moderno": {
-        "orari": [
-          "21:45"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5271/"
-      }
-    }
-  },
-  {
-    "scheda": 13,
-    "titolo": "PUELLA MAGI MADOKA MAGICA THE MOVIE - IL RISVEGLIO DI WALPURGISNACHT",
-    "valutazioni": {
-      "MYMONETRO": "N.D.",
-      "MYMOVIES.IT": "3.50",
-      "CRITICA": "N.D.",
-      "PUBBLICO": "N.D."
-    },
-    "consigliato": "N.D.",
-    "genere": [
-      "Animazione"
-    ],
-    "paesi": [
-      "Giappone"
-    ],
-    "anno": "2026",
-    "durata_minuti": 120,
-    "trama": "Un sequel atteso tredici anni: confuso nella scrittura, visivamente magnifico, per i soli devoti",
-    "regia": [
-      "Akiyuki Shinbo",
-      "Yukihiro Miyamoto"
-    ],
-    "cast": [
-      "Kana Asumi",
-      "Emiri Katou",
-      "Kitamura Eri",
-      "Tomoyo Kurosawa"
-    ],
-    "uscita": "10 dicembre 2026",
-    "distribuzione": "Dynit",
-    "vm": "N.D.",
-    "consigli_visione": "N.D.",
-    "cinema_orari": {
-      "CINEMA Multisala Lux": {
-        "orari": [
-          "18:00"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/4914/"
-      },
-      "The Space Parco de Medici": {
-        "orari": [
-          "16:30"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5270/"
-      },
-      "Uci Cinemas Parco Leonardo": {
-        "orari": [
-          "17:30"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/6882/"
-      },
-      "Uci Cinemas Porta di Roma": {
-        "orari": [
-          "13:50"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/20642/"
-      },
-      "Uci Cinemas Roma Est": {
-        "orari": [
-          "11:50"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/20401/"
-      },
-      "Uci Luce Maximo": {
-        "orari": [
-          "11:30"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/24052/"
-      }
-    }
-  },
-  {
-    "scheda": 14,
-    "titolo": "EXIT 8",
-    "valutazioni": {
-      "MYMONETRO": "3.40",
-      "MYMOVIES.IT": "3.50",
-      "CRITICA": "3.29",
-      "PUBBLICO": "N.D."
-    },
-    "consigliato": "SI",
-    "genere": [
-      "Thriller"
-    ],
-    "paesi": [
-      "Giappone"
-    ],
-    "anno": "2025",
-    "durata_minuti": 95,
-    "trama": "Un videogioco di culto diviene un eccellente horror, che aiuta a riflettere sui mali della contemporaneità",
-    "regia": [
-      "Genki Kawamura"
-    ],
-    "cast": [
-      "Yamato Kôchi",
-      "Kazunari Ninomiya",
-      "Naru Asanuma",
-      "Kotone Hanase"
-    ],
-    "uscita": "10 dicembre 2026",
-    "distribuzione": "Adler Entertainment",
-    "vm": "N.D.",
-    "consigli_visione": "N.D.",
-    "cinema_orari": {
-      "CINEMA Adriano": {
-        "orari": [
-          "15:30"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5263/"
-      },
-      "CINEMA Multisala Lux": {
-        "orari": [
-          "22:30"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/4914/"
-      },
-      "The Space Moderno": {
-        "orari": [
-          "16:40",
-          "19:20"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5271/"
-      },
-      "CINEMA Troisi": {
-        "orari": [],
-        "orari_vo": [
-          "00:30"
-        ],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5243/"
-      },
-      "Uci Cinemas Parco Leonardo": {
-        "orari": [
-          "15:30"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/6882/"
-      },
-      "Uci Cinemas Porta di Roma": {
-        "orari": [
-          "16:00"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/20642/"
-      },
-      "Uci Luce Maximo": {
-        "orari": [
-          "15:00"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/24052/"
-      }
-    }
-  },
-  {
-    "scheda": 15,
-    "titolo": "IL MIO NEMICO IMMAGINARIO",
-    "valutazioni": {
-      "MYMONETRO": "N.D.",
-      "MYMOVIES.IT": "2.00",
-      "CRITICA": "N.D.",
-      "PUBBLICO": "N.D."
-    },
-    "consigliato": "N.D.",
-    "genere": [
-      "Commedia"
-    ],
-    "paesi": [
-      "Italia"
-    ],
-    "anno": "2026",
-    "durata_minuti": 97,
-    "trama": "Un film per famiglie con una sceneggiatura originale, ma che non riesce a trovare il giusto equilibrio immaginifico tra il mondo degli adulti e quello dei bambini",
-    "regia": [
-      "Antonia Liskova"
-    ],
-    "cast": [
-      "Giulia Bevilacqua",
-      "Loretta Goggi",
-      "Fabio Volo",
-      "Luigi Cortese"
-    ],
-    "uscita": "10 dicembre 2026",
-    "distribuzione": "Filmclub Distribuzione",
-    "vm": "N.D.",
-    "consigli_visione": "N.D.",
-    "cinema_orari": {
-      "CINEMA Adriano": {
-        "orari": [
-          "15:00"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5263/"
-      },
-      "CINEMA Cineland": {
-        "orari": [
-          "16:00",
-          "18:10",
-          "20:20"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5292/"
-      },
-      "The Screen Cinemas Roma Ottavia": {
-        "orari": [
-          "17:20"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5876/"
-      },
-      "Uci Cinemas Parco Leonardo": {
-        "orari": [
-          "12:30"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/6882/"
-      },
-      "Uci Cinemas Porta di Roma": {
-        "orari": [
-          "12:50"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/20642/"
-      }
-    }
-  },
-  {
-    "scheda": 16,
-    "titolo": "IL GRANDE GIAFFA",
-    "valutazioni": {
-      "MYMONETRO": "3.50",
-      "MYMOVIES.IT": "3.00",
-      "CRITICA": "2.50",
-      "PUBBLICO": "5.00"
-    },
-    "consigliato": "SI",
-    "genere": [
-      "Drammatico"
-    ],
-    "paesi": [
-      "Italia"
-    ],
-    "anno": "2026",
-    "durata_minuti": 100,
-    "trama": "Marco Santi affronta il tema del bisogno di riconoscimento sociale con una sceneggiatura e un protagonista in grado di arrivare alla platea più ampia",
-    "regia": [
-      "Marco Santi"
-    ],
-    "cast": [
-      "Barbara Chichiarelli",
-      "Carlotta Gamba",
-      "Edoardo Pesce",
-      "Roberto Zibetti"
-    ],
-    "uscita": "10 dicembre 2026",
-    "distribuzione": "Eagle Pictures",
-    "vm": "N.D.",
-    "consigli_visione": "N.D.",
-    "cinema_orari": {
-      "Uci Cinemas Parco Leonardo": {
-        "orari": [
-          "11:30"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/6882/"
-      }
-    }
-  },
-  {
-    "scheda": 17,
-    "titolo": "BEHEMOTH! UNA VITA. DA RICOMPORRE.",
-    "valutazioni": {
-      "MYMONETRO": "2.89",
-      "MYMOVIES.IT": "3.00",
-      "CRITICA": "3.00",
-      "PUBBLICO": "2.67"
-    },
-    "consigliato": "SI",
-    "genere": [
-      "Drammatico"
-    ],
-    "paesi": [
-      "USA"
-    ],
-    "anno": "2026",
-    "durata_minuti": 124,
-    "trama": "Un vorticoso dramma in cui la musica fa da contrappunto agli eventi (anche tragici) di Pedro Pascal",
-    "regia": [
-      "Tony Gilroy"
-    ],
-    "cast": [
-      "Pedro Pascal",
-      "Olivia Wilde",
-      "Eva Victor",
-      "Will Arnett"
-    ],
-    "uscita": "3 dicembre 2026",
-    "distribuzione": "Walt Disney",
-    "vm": "N.D.",
-    "consigli_visione": "N.D.",
-    "cinema_orari": {
-      "CINEMA Broadway": {
-        "orari": [
-          "15:00",
-          "21:10"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5262/"
-      },
-      "CINEMA Eden": {
-        "orari": [
-          "21:10"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5255/"
-      }
-    }
-  },
-  {
-    "scheda": 18,
-    "titolo": "NOVEMBRE 1963 - L'ASSASSINIO DI J. F. KENNEDY",
-    "valutazioni": {
-      "MYMONETRO": "2.13",
-      "MYMOVIES.IT": "2.00",
-      "CRITICA": "2.25",
-      "PUBBLICO": "N.D."
-    },
-    "consigliato": "NI",
-    "genere": [
-      "Biografico",
-      "Storico"
-    ],
-    "paesi": [
-      "USA",
-      "Canada",
-      "Germania"
-    ],
-    "anno": "2026",
-    "durata_minuti": 120,
-    "trama": "Un cast di vecchie glorie al servizio dell'ennesima rivisitazione del misterioso caso sulla morte di JFK",
-    "regia": [
-      "Roland Joffé"
-    ],
-    "cast": [
-      "John Travolta",
-      "Robert Carlyle",
-      "Dermot Mulroney",
-      "Mandy Patinkin"
-    ],
-    "uscita": "3 dicembre 2026",
-    "distribuzione": "Eagle Pictures",
-    "vm": "N.D.",
-    "consigli_visione": "N.D.",
-    "cinema_orari": {
-      "CINEMA Andromeda": {
-        "orari": [
-          "21:30"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5264/"
-      },
-      "CINEMA Cineland": {
-        "orari": [
-          "19:00"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5292/"
-      }
-    }
-  },
-  {
-    "scheda": 19,
-    "titolo": "BUDDY",
-    "valutazioni": {
-      "MYMONETRO": "3.16",
-      "MYMOVIES.IT": "4.00",
-      "CRITICA": "2.80",
-      "PUBBLICO": "2.67"
-    },
-    "consigliato": "SI",
-    "genere": [
-      "Horror"
-    ],
-    "paesi": [
-      "USA"
-    ],
-    "anno": "2026",
-    "durata_minuti": 95,
-    "trama": "Un horror originale ed avvincente. Con un unicorno possessivo, che non dimenticheremo facilmente",
-    "regia": [
-      "Chris 'Casper' Kelly"
-    ],
-    "cast": [
-      "Delaney Quinn",
-      "Caleb Williams",
-      "Eric Bauza",
-      "Patton Oswalt"
-    ],
-    "uscita": "2 dicembre 2026",
-    "distribuzione": "Be Water",
-    "vm": "V.M. 14",
-    "consigli_visione": "N.D.",
-    "cinema_orari": {
-      "CINEMA Cineland": {
-        "orari": [
-          "21:40"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5292/"
-      },
-      "The Screen Cinemas Roma Ottavia": {
-        "orari": [
-          "19:35"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5876/"
-      },
-      "The Space Parco de Medici": {
-        "orari": [
-          "00:40"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5270/"
-      }
-    }
-  },
-  {
-    "scheda": 20,
-    "titolo": "È ANDATA COSÌ",
-    "valutazioni": {
-      "MYMONETRO": "3.47",
-      "MYMOVIES.IT": "4.50",
-      "CRITICA": "3.19",
-      "PUBBLICO": "2.71"
-    },
-    "consigliato": "SI",
-    "genere": [
-      "Commedia"
-    ],
-    "paesi": [
-      "Italia"
-    ],
-    "anno": "2026",
-    "durata_minuti": 120,
-    "trama": "Una scatenata e surreale commedia sentimentale che raccoglie il meglio dell'eredità della commedia all'italiana",
-    "regia": [
-      "Gianni Zanasi"
-    ],
-    "cast": [
-      "Michele Riondino",
-      "Valerio Mastandrea",
-      "Valentina Lodovini",
-      "Leonardo Lidi"
-    ],
-    "uscita": "26 novembre 2026",
-    "distribuzione": "Vision Distribution",
-    "vm": "N.D.",
-    "consigli_visione": "N.D.",
-    "cinema_orari": {
-      "CINEMA Cineland": {
-        "orari": [
-          "16:00"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5292/"
-      },
-      "Eurcine Multisala": {
-        "orari": [
-          "18:30"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/4966/"
-      },
-      "CINEMA Giulio Cesare": {
-        "orari": [
-          "15:45"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5249/"
-      },
-      "CINEMA Madison": {
-        "orari": [
-          "17:15",
-          "21:35"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/4916/"
-      },
-      "CINEMA Savoy": {
-        "orari": [
-          "16:30",
-          "18:45",
-          "21:00"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/4905/"
-      },
-      "CINEMA Troisi": {
-        "orari": [
-          "14:00"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5243/"
-      }
-    }
-  },
-  {
-    "scheda": 21,
+    "scheda": 11,
     "titolo": "SCROOGE E GLI SPIRITI DEL NATALE",
     "valutazioni": {
-      "MYMONETRO": "3.30",
+      "MYMONETRO": "3.35",
       "MYMOVIES.IT": "3.00",
       "CRITICA": "3.00",
-      "PUBBLICO": "3.90"
+      "PUBBLICO": "4.04"
     },
     "consigliato": "SI",
     "genere": [
@@ -2208,13 +1658,6 @@
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5876/"
       },
-      "The Space Moderno": {
-        "orari": [
-          "17:40"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5271/"
-      },
       "The Space Parco de Medici": {
         "orari": [
           "12:50"
@@ -2232,7 +1675,7 @@
     }
   },
   {
-    "scheda": 22,
+    "scheda": 12,
     "titolo": "TI PRESENTO I FOTTER",
     "valutazioni": {
       "MYMONETRO": "2.79",
@@ -2302,157 +1745,321 @@
     }
   },
   {
-    "scheda": 23,
-    "titolo": "WILD HORSE NINE",
+    "scheda": 13,
+    "titolo": "IL CORSETTO",
     "valutazioni": {
-      "MYMONETRO": "3.90",
+      "MYMONETRO": "3.85",
       "MYMOVIES.IT": "4.00",
-      "CRITICA": "4.04",
-      "PUBBLICO": "3.66"
+      "CRITICA": "3.69",
+      "PUBBLICO": "N.D."
     },
-    "consigliato": "ASSOLUTAMENTE SI",
+    "consigliato": "SI",
     "genere": [
-      "Commedia",
-      "Drammatico"
+      "Animazione"
     ],
     "paesi": [
-      "Regno Unito",
-      "USA"
+      "Francia",
+      "Belgio"
     ],
     "anno": "2026",
-    "durata_minuti": 118,
-    "trama": "Esilarante e raggelante. Il film più politico di un cineasta che non smette di superarsi",
+    "durata_minuti": 90,
+    "trama": "Un delizioso romanzo di formazione che sovverte gli stereotipi",
     "regia": [
-      "Martin McDonagh"
+      "Louis Clichy"
     ],
     "cast": [
-      "John Malkovich",
-      "Sam Rockwell",
-      "Steve Buscemi",
-      "Bastián Bodenhöfer"
+      "Alexandre Astier",
+      "Rod Paradot",
+      "Brune Moulin",
+      "Dimitris Golas"
     ],
-    "uscita": "5 novembre 2026",
-    "distribuzione": "Walt Disney",
+    "uscita": "10 dicembre 2026",
+    "distribuzione": "Movies Inspired",
     "vm": "N.D.",
     "consigli_visione": "N.D.",
     "cinema_orari": {
-      "CINEMA Adriano": {
+      "Eurcine Multisala": {
         "orari": [
-          "15:00",
-          "21:00"
+          "16:30"
         ],
         "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5263/"
+        "cinema_url": "https://www.mymovies.it/cinema/roma/4966/"
       },
       "CINEMA Farnese": {
-        "orari": [],
-        "orari_vo": [
-          "21:30"
+        "orari": [
+          "16:00"
         ],
+        "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/6891/"
+      },
+      "Uci Cinemas Parco Leonardo": {
+        "orari": [
+          "15:20"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/6882/"
+      },
+      "Uci Cinemas Porta di Roma": {
+        "orari": [
+          "13:40"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/20642/"
+      }
+    }
+  },
+  {
+    "scheda": 14,
+    "titolo": "È ANDATA COSÌ",
+    "valutazioni": {
+      "MYMONETRO": "3.53",
+      "MYMOVIES.IT": "4.50",
+      "CRITICA": "3.19",
+      "PUBBLICO": "2.89"
+    },
+    "consigliato": "SI",
+    "genere": [
+      "Commedia"
+    ],
+    "paesi": [
+      "Italia"
+    ],
+    "anno": "2026",
+    "durata_minuti": 120,
+    "trama": "Una scatenata e surreale commedia sentimentale che raccoglie il meglio dell'eredità della commedia all'italiana",
+    "regia": [
+      "Gianni Zanasi"
+    ],
+    "cast": [
+      "Michele Riondino",
+      "Valerio Mastandrea",
+      "Valentina Lodovini",
+      "Leonardo Lidi"
+    ],
+    "uscita": "26 novembre 2026",
+    "distribuzione": "Vision Distribution",
+    "vm": "N.D.",
+    "consigli_visione": "N.D.",
+    "cinema_orari": {
+      "CINEMA Cineland": {
+        "orari": [
+          "16:00"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5292/"
+      },
+      "Eurcine Multisala": {
+        "orari": [
+          "18:30"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/4966/"
       },
       "CINEMA Giulio Cesare": {
         "orari": [
-          "17:10"
+          "15:45"
         ],
-        "orari_vo": [
-          "19:20"
-        ],
+        "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5249/"
-      },
-      "CINEMA Greenwich": {
-        "orari": [],
-        "orari_vo": [
-          "18:45",
-          "21:15"
-        ],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5247/"
       },
       "CINEMA Madison": {
         "orari": [
-          "15:15",
-          "19:25",
+          "17:15",
           "21:35"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/4916/"
       },
-      "CINEMA Mignon": {
+      "CINEMA Savoy": {
         "orari": [
-          "16:00",
+          "16:30",
+          "18:45",
           "21:00"
         ],
         "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/4912/"
+        "cinema_url": "https://www.mymovies.it/cinema/roma/4905/"
       },
-      "CINEMA Tibur": {
-        "orari": [],
-        "orari_vo": [
-          "22:00"
-        ],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5606/"
-      },
-      "CINEMA Tiziano": {
+      "CINEMA Troisi": {
         "orari": [
-          "17:00"
+          "14:00"
         ],
         "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5235/"
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5243/"
       }
     }
   },
   {
-    "scheda": 24,
-    "titolo": "SHREK",
+    "scheda": 15,
+    "titolo": "EXIT 8",
     "valutazioni": {
-      "MYMONETRO": "3.94",
-      "MYMOVIES.IT": "4.00",
-      "CRITICA": "N.D.",
-      "PUBBLICO": "3.88"
+      "MYMONETRO": "3.37",
+      "MYMOVIES.IT": "3.50",
+      "CRITICA": "3.29",
+      "PUBBLICO": "3.33"
     },
-    "consigliato": "ASSOLUTAMENTE SI",
+    "consigliato": "SI",
     "genere": [
-      "Animazione"
+      "Thriller"
     ],
     "paesi": [
-      "USA"
+      "Giappone"
     ],
-    "anno": "2001",
-    "durata_minuti": 90,
-    "trama": "Il film di animazione che ha dato un colpo di spugna ironico e dissacratore a tutto l'immaginario fiabesco di marca disneyana",
+    "anno": "2025",
+    "durata_minuti": 95,
+    "trama": "Un videogioco di culto diviene un eccellente horror, che aiuta a riflettere sui mali della contemporaneità",
     "regia": [
-      "Vicky Jenson",
-      "Andrew Adamson"
+      "Genki Kawamura"
     ],
     "cast": [
-      "Mike Myers",
-      "Eddie Murphy",
-      "Cameron Diaz",
-      "John Lithgow"
+      "Yamato Kôchi",
+      "Kazunari Ninomiya",
+      "Naru Asanuma",
+      "Kotone Hanase"
     ],
-    "uscita": "3 dicembre 2026",
-    "distribuzione": "Universal Pictures",
+    "uscita": "10 dicembre 2026",
+    "distribuzione": "Adler Entertainment",
     "vm": "N.D.",
-    "consigli_visione": "Film per tutti",
+    "consigli_visione": "N.D.",
     "cinema_orari": {
-      "CINEMA Broadway": {
+      "CINEMA Adriano": {
         "orari": [
-          "17:15"
+          "15:30"
         ],
         "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5262/"
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5263/"
       },
-      "The Space Parco de Medici": {
+      "CINEMA Multisala Lux": {
         "orari": [
-          "11:35"
+          "22:30"
         ],
         "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5270/"
+        "cinema_url": "https://www.mymovies.it/cinema/roma/4914/"
+      },
+      "Palazzo San Lorenzo": {
+        "orari": [],
+        "orari_vo": [
+          "21:00"
+        ],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/21490/"
+      },
+      "CINEMA Troisi": {
+        "orari": [],
+        "orari_vo": [
+          "00:30"
+        ],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5243/"
+      },
+      "Uci Cinemas Parco Leonardo": {
+        "orari": [
+          "15:30"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/6882/"
+      },
+      "Uci Cinemas Porta di Roma": {
+        "orari": [
+          "16:00"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/20642/"
+      },
+      "Uci Cinemas Roma Est": {
+        "orari": [
+          "14:20"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/20401/"
+      },
+      "Uci Luce Maximo": {
+        "orari": [
+          "15:00"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/24052/"
       }
     }
   },
   {
-    "scheda": 25,
+    "scheda": 16,
+    "titolo": "IL MIO NEMICO IMMAGINARIO",
+    "valutazioni": {
+      "MYMONETRO": "2.00",
+      "MYMOVIES.IT": "2.00",
+      "CRITICA": "2.00",
+      "PUBBLICO": "N.D."
+    },
+    "consigliato": "NI",
+    "genere": [
+      "Commedia"
+    ],
+    "paesi": [
+      "Italia"
+    ],
+    "anno": "2026",
+    "durata_minuti": 97,
+    "trama": "Un film per famiglie con una sceneggiatura originale, ma che non riesce a trovare il giusto equilibrio immaginifico tra il mondo degli adulti e quello dei bambini",
+    "regia": [
+      "Antonia Liskova"
+    ],
+    "cast": [
+      "Giulia Bevilacqua",
+      "Loretta Goggi",
+      "Fabio Volo",
+      "Luigi Cortese"
+    ],
+    "uscita": "10 dicembre 2026",
+    "distribuzione": "Filmclub Distribuzione",
+    "vm": "N.D.",
+    "consigli_visione": "N.D.",
+    "cinema_orari": {
+      "CINEMA Adriano": {
+        "orari": [
+          "15:00"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5263/"
+      },
+      "CINEMA Cineland": {
+        "orari": [
+          "16:00",
+          "18:10",
+          "20:20"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5292/"
+      },
+      "The Screen Cinemas Roma Ottavia": {
+        "orari": [
+          "17:20"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5876/"
+      },
+      "Uci Cinemas Parco Leonardo": {
+        "orari": [
+          "12:30"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/6882/"
+      },
+      "Uci Cinemas Porta di Roma": {
+        "orari": [
+          "12:50"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/20642/"
+      },
+      "Uci Cinemas Roma Est": {
+        "orari": [
+          "11:10"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/20401/"
+      }
+    }
+  },
+  {
+    "scheda": 17,
     "titolo": "L'ESSERE AMATO",
     "valutazioni": {
       "MYMONETRO": "4.14",
@@ -2509,62 +2116,13 @@
     }
   },
   {
-    "scheda": 26,
-    "titolo": "IL RUMORE DELLE COSE NUOVE",
-    "valutazioni": {
-      "MYMONETRO": "2.57",
-      "MYMOVIES.IT": "2.00",
-      "CRITICA": "2.09",
-      "PUBBLICO": "3.63"
-    },
-    "consigliato": "NI",
-    "genere": [
-      "Commedia"
-    ],
-    "paesi": [
-      "Italia"
-    ],
-    "anno": "2026",
-    "durata_minuti": 113,
-    "trama": "Un congegno narrativo che sacrifica realismo e spontaneità al tentativo di stupire",
-    "regia": [
-      "Paolo Genovese"
-    ],
-    "cast": [
-      "Emanuela Fanelli",
-      "Edoardo Pesce",
-      "Claudia Pandolfi",
-      "Lino Musella"
-    ],
-    "uscita": "12 novembre 2026",
-    "distribuzione": "01 Distribution",
-    "vm": "N.D.",
-    "consigli_visione": "N.D.",
-    "cinema_orari": {
-      "CINEMA Adriano": {
-        "orari": [
-          "18:00"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5263/"
-      },
-      "CINEMA Madison": {
-        "orari": [
-          "19:25"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/4916/"
-      }
-    }
-  },
-  {
-    "scheda": 27,
+    "scheda": 18,
     "titolo": "FJORD",
     "valutazioni": {
-      "MYMONETRO": "3.78",
+      "MYMONETRO": "3.63",
       "MYMOVIES.IT": "3.50",
       "CRITICA": "3.80",
-      "PUBBLICO": "4.03"
+      "PUBBLICO": "3.59"
     },
     "consigliato": "SI",
     "genere": [
@@ -2662,7 +2220,135 @@
     }
   },
   {
-    "scheda": 28,
+    "scheda": 19,
+    "titolo": "PUELLA MAGI MADOKA MAGICA THE MOVIE - IL RISVEGLIO DI WALPURGISNACHT",
+    "valutazioni": {
+      "MYMONETRO": "N.D.",
+      "MYMOVIES.IT": "3.50",
+      "CRITICA": "N.D.",
+      "PUBBLICO": "N.D."
+    },
+    "consigliato": "N.D.",
+    "genere": [
+      "Animazione"
+    ],
+    "paesi": [
+      "Giappone"
+    ],
+    "anno": "2026",
+    "durata_minuti": 120,
+    "trama": "Un sequel atteso tredici anni: confuso nella scrittura, visivamente magnifico, per i soli devoti",
+    "regia": [
+      "Akiyuki Shinbo",
+      "Yukihiro Miyamoto"
+    ],
+    "cast": [
+      "Kana Asumi",
+      "Emiri Katou",
+      "Kitamura Eri",
+      "Tomoyo Kurosawa"
+    ],
+    "uscita": "10 dicembre 2026",
+    "distribuzione": "Dynit",
+    "vm": "N.D.",
+    "consigli_visione": "N.D.",
+    "cinema_orari": {
+      "CINEMA Multisala Lux": {
+        "orari": [
+          "18:00"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/4914/"
+      },
+      "The Space Parco de Medici": {
+        "orari": [
+          "16:30"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5270/"
+      },
+      "Uci Cinemas Parco Leonardo": {
+        "orari": [
+          "17:30"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/6882/"
+      },
+      "Uci Cinemas Porta di Roma": {
+        "orari": [
+          "13:50"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/20642/"
+      },
+      "Uci Cinemas Roma Est": {
+        "orari": [
+          "11:50"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/20401/"
+      },
+      "Uci Luce Maximo": {
+        "orari": [
+          "11:30"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/24052/"
+      }
+    }
+  },
+  {
+    "scheda": 20,
+    "titolo": "SHREK",
+    "valutazioni": {
+      "MYMONETRO": "3.94",
+      "MYMOVIES.IT": "4.00",
+      "CRITICA": "N.D.",
+      "PUBBLICO": "3.88"
+    },
+    "consigliato": "ASSOLUTAMENTE SI",
+    "genere": [
+      "Animazione"
+    ],
+    "paesi": [
+      "USA"
+    ],
+    "anno": "2001",
+    "durata_minuti": 90,
+    "trama": "Il film di animazione che ha dato un colpo di spugna ironico e dissacratore a tutto l'immaginario fiabesco di marca disneyana",
+    "regia": [
+      "Vicky Jenson",
+      "Andrew Adamson"
+    ],
+    "cast": [
+      "Mike Myers",
+      "Eddie Murphy",
+      "Cameron Diaz",
+      "John Lithgow"
+    ],
+    "uscita": "3 dicembre 2026",
+    "distribuzione": "Universal Pictures",
+    "vm": "N.D.",
+    "consigli_visione": "Film per tutti",
+    "cinema_orari": {
+      "CINEMA Broadway": {
+        "orari": [
+          "17:15"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5262/"
+      },
+      "The Space Parco de Medici": {
+        "orari": [
+          "11:35"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5270/"
+      }
+    }
+  },
+  {
+    "scheda": 21,
     "titolo": "KIKI - CONSEGNE A DOMICILIO",
     "valutazioni": {
       "MYMONETRO": "3.63",
@@ -2704,13 +2390,13 @@
     }
   },
   {
-    "scheda": 29,
+    "scheda": 22,
     "titolo": "LA BALLATA DEL RE DELLE API",
     "valutazioni": {
-      "MYMONETRO": "3.57",
+      "MYMONETRO": "3.63",
       "MYMOVIES.IT": "4.00",
       "CRITICA": "3.50",
-      "PUBBLICO": "3.20"
+      "PUBBLICO": "3.38"
     },
     "consigliato": "SI",
     "genere": [
@@ -2765,13 +2451,13 @@
     }
   },
   {
-    "scheda": 30,
+    "scheda": 23,
     "titolo": "IL FUOCO CHE TI PORTI DENTRO",
     "valutazioni": {
-      "MYMONETRO": "3.43",
+      "MYMONETRO": "3.49",
       "MYMOVIES.IT": "4.00",
       "CRITICA": "3.26",
-      "PUBBLICO": "3.02"
+      "PUBBLICO": "3.20"
     },
     "consigliato": "SI",
     "genere": [
@@ -2831,107 +2517,7 @@
     }
   },
   {
-    "scheda": 31,
-    "titolo": "LOOK BACK",
-    "valutazioni": {
-      "MYMONETRO": "4.07",
-      "MYMOVIES.IT": "4.00",
-      "CRITICA": "3.82",
-      "PUBBLICO": "4.40"
-    },
-    "consigliato": "ASSOLUTAMENTE SI",
-    "genere": [
-      "Drammatico"
-    ],
-    "paesi": [
-      "Giappone"
-    ],
-    "anno": "2026",
-    "durata_minuti": 100,
-    "trama": "Una storia su come le storie salvino la vita e possano essere un motore inesauribile di pura gioia",
-    "regia": [
-      "Kore'eda Hirokazu"
-    ],
-    "cast": [
-      "Ryô Ikeda",
-      "Miyu Sasaki",
-      "Maho Yamada",
-      "Natsuki Deguchi"
-    ],
-    "uscita": "12 novembre 2026",
-    "distribuzione": "Lucky Red",
-    "vm": "N.D.",
-    "consigli_visione": "N.D.",
-    "cinema_orari": {
-      "CINEMA Madison": {
-        "orari": [
-          "15:10"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/4916/"
-      },
-      "Nuovo Cinema Aquila": {
-        "orari": [],
-        "orari_vo": [
-          "19:10"
-        ],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/20764/"
-      }
-    }
-  },
-  {
-    "scheda": 32,
-    "titolo": "LA GRADIVA",
-    "valutazioni": {
-      "MYMONETRO": "3.78",
-      "MYMOVIES.IT": "3.50",
-      "CRITICA": "4.16",
-      "PUBBLICO": "3.67"
-    },
-    "consigliato": "SI",
-    "genere": [
-      "Drammatico"
-    ],
-    "paesi": [
-      "Francia",
-      "Italia"
-    ],
-    "anno": "2026",
-    "durata_minuti": 145,
-    "trama": "La regista Marine Altan riesce a creare un ritratto fresco, inquieto e realistico di una generazione allo sbando",
-    "regia": [
-      "Marine Atlan"
-    ],
-    "cast": [
-      "Colas Quignard",
-      "Suzanne Gerin",
-      "Mitia Capellier",
-      "Antonia Buresi"
-    ],
-    "uscita": "12 novembre 2026",
-    "distribuzione": "Fandango",
-    "vm": "N.D.",
-    "consigli_visione": "N.D.",
-    "cinema_orari": {
-      "CINEMA Intrastevere": {
-        "orari": [],
-        "orari_vo": [
-          "19:15",
-          "22:00"
-        ],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5245/"
-      },
-      "CINEMA Nuovo Olimpia": {
-        "orari": [],
-        "orari_vo": [
-          "16:00"
-        ],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/4910/"
-      }
-    }
-  },
-  {
-    "scheda": 33,
+    "scheda": 24,
     "titolo": "STORIE PARALLELE",
     "valutazioni": {
       "MYMONETRO": "3.16",
@@ -3001,7 +2587,57 @@
     }
   },
   {
-    "scheda": 34,
+    "scheda": 25,
+    "titolo": "BEHEMOTH! UNA VITA. DA RICOMPORRE.",
+    "valutazioni": {
+      "MYMONETRO": "2.89",
+      "MYMOVIES.IT": "3.00",
+      "CRITICA": "3.00",
+      "PUBBLICO": "2.67"
+    },
+    "consigliato": "SI",
+    "genere": [
+      "Drammatico"
+    ],
+    "paesi": [
+      "USA"
+    ],
+    "anno": "2026",
+    "durata_minuti": 124,
+    "trama": "Un vorticoso dramma in cui la musica fa da contrappunto agli eventi (anche tragici) di Pedro Pascal",
+    "regia": [
+      "Tony Gilroy"
+    ],
+    "cast": [
+      "Pedro Pascal",
+      "Olivia Wilde",
+      "Eva Victor",
+      "Will Arnett"
+    ],
+    "uscita": "3 dicembre 2026",
+    "distribuzione": "Walt Disney",
+    "vm": "N.D.",
+    "consigli_visione": "N.D.",
+    "cinema_orari": {
+      "CINEMA Broadway": {
+        "orari": [
+          "15:00",
+          "21:10"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5262/"
+      },
+      "CINEMA Eden": {
+        "orari": [
+          "21:10"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5255/"
+      }
+    }
+  },
+  {
+    "scheda": 26,
     "titolo": "IL RE DEI RE - LA PIÙ GRANDE STORIA MAI RACCONTATA",
     "valutazioni": {
       "MYMONETRO": "N.D.",
@@ -3064,7 +2700,59 @@
     }
   },
   {
-    "scheda": 35,
+    "scheda": 27,
+    "titolo": "NOVEMBRE 1963 - L'ASSASSINIO DI J. F. KENNEDY",
+    "valutazioni": {
+      "MYMONETRO": "2.13",
+      "MYMOVIES.IT": "2.00",
+      "CRITICA": "2.25",
+      "PUBBLICO": "N.D."
+    },
+    "consigliato": "NI",
+    "genere": [
+      "Biografico",
+      "Storico"
+    ],
+    "paesi": [
+      "USA",
+      "Canada",
+      "Germania"
+    ],
+    "anno": "2026",
+    "durata_minuti": 120,
+    "trama": "Un cast di vecchie glorie al servizio dell'ennesima rivisitazione del misterioso caso sulla morte di JFK",
+    "regia": [
+      "Roland Joffé"
+    ],
+    "cast": [
+      "John Travolta",
+      "Robert Carlyle",
+      "Dermot Mulroney",
+      "Mandy Patinkin"
+    ],
+    "uscita": "3 dicembre 2026",
+    "distribuzione": "Eagle Pictures",
+    "vm": "N.D.",
+    "consigli_visione": "N.D.",
+    "cinema_orari": {
+      "CINEMA Andromeda": {
+        "orari": [
+          "21:30"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5264/"
+      },
+      "CINEMA Cineland": {
+        "orari": [
+          "19:00"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5292/"
+      }
+    }
+  },
+  {
+    "scheda": 28,
     "titolo": "HEXE - IL REGNO DELLE STREGHE",
     "valutazioni": {
       "MYMONETRO": "3.10",
@@ -3152,7 +2840,98 @@
     }
   },
   {
-    "scheda": 36,
+    "scheda": 29,
+    "titolo": "BUDDY",
+    "valutazioni": {
+      "MYMONETRO": "3.16",
+      "MYMOVIES.IT": "4.00",
+      "CRITICA": "2.80",
+      "PUBBLICO": "2.67"
+    },
+    "consigliato": "SI",
+    "genere": [
+      "Horror"
+    ],
+    "paesi": [
+      "USA"
+    ],
+    "anno": "2026",
+    "durata_minuti": 95,
+    "trama": "Un horror originale ed avvincente. Con un unicorno possessivo, che non dimenticheremo facilmente",
+    "regia": [
+      "Chris 'Casper' Kelly"
+    ],
+    "cast": [
+      "Delaney Quinn",
+      "Caleb Williams",
+      "Eric Bauza",
+      "Patton Oswalt"
+    ],
+    "uscita": "2 dicembre 2026",
+    "distribuzione": "Be Water",
+    "vm": "V.M. 14",
+    "consigli_visione": "N.D.",
+    "cinema_orari": {
+      "CINEMA Cineland": {
+        "orari": [
+          "21:40"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5292/"
+      },
+      "The Screen Cinemas Roma Ottavia": {
+        "orari": [
+          "19:35"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5876/"
+      }
+    }
+  },
+  {
+    "scheda": 30,
+    "titolo": "IL GRANDE GIAFFA",
+    "valutazioni": {
+      "MYMONETRO": "3.50",
+      "MYMOVIES.IT": "3.00",
+      "CRITICA": "2.50",
+      "PUBBLICO": "5.00"
+    },
+    "consigliato": "SI",
+    "genere": [
+      "Drammatico"
+    ],
+    "paesi": [
+      "Italia"
+    ],
+    "anno": "2026",
+    "durata_minuti": 100,
+    "trama": "Marco Santi affronta il tema del bisogno di riconoscimento sociale con una sceneggiatura e un protagonista in grado di arrivare alla platea più ampia",
+    "regia": [
+      "Marco Santi"
+    ],
+    "cast": [
+      "Barbara Chichiarelli",
+      "Carlotta Gamba",
+      "Edoardo Pesce",
+      "Roberto Zibetti"
+    ],
+    "uscita": "10 dicembre 2026",
+    "distribuzione": "Eagle Pictures",
+    "vm": "N.D.",
+    "consigli_visione": "N.D.",
+    "cinema_orari": {
+      "Uci Cinemas Parco Leonardo": {
+        "orari": [
+          "11:30"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/6882/"
+      }
+    }
+  },
+  {
+    "scheda": 31,
     "titolo": "ALICE NEL PAESE DEI COLONI",
     "valutazioni": {
       "MYMONETRO": "N.D.",
@@ -3192,13 +2971,113 @@
     }
   },
   {
-    "scheda": 37,
+    "scheda": 32,
+    "titolo": "WILD HORSE NINE",
+    "valutazioni": {
+      "MYMONETRO": "3.91",
+      "MYMOVIES.IT": "4.00",
+      "CRITICA": "4.04",
+      "PUBBLICO": "3.70"
+    },
+    "consigliato": "ASSOLUTAMENTE SI",
+    "genere": [
+      "Commedia",
+      "Drammatico"
+    ],
+    "paesi": [
+      "Regno Unito",
+      "USA"
+    ],
+    "anno": "2026",
+    "durata_minuti": 118,
+    "trama": "Esilarante e raggelante. Il film più politico di un cineasta che non smette di superarsi",
+    "regia": [
+      "Martin McDonagh"
+    ],
+    "cast": [
+      "John Malkovich",
+      "Sam Rockwell",
+      "Steve Buscemi",
+      "Bastián Bodenhöfer"
+    ],
+    "uscita": "5 novembre 2026",
+    "distribuzione": "Walt Disney",
+    "vm": "N.D.",
+    "consigli_visione": "N.D.",
+    "cinema_orari": {
+      "CINEMA Adriano": {
+        "orari": [
+          "15:00",
+          "21:00"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5263/"
+      },
+      "CINEMA Farnese": {
+        "orari": [],
+        "orari_vo": [
+          "21:30"
+        ],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/6891/"
+      },
+      "CINEMA Giulio Cesare": {
+        "orari": [
+          "17:10"
+        ],
+        "orari_vo": [
+          "19:20"
+        ],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5249/"
+      },
+      "CINEMA Greenwich": {
+        "orari": [],
+        "orari_vo": [
+          "18:45",
+          "21:15"
+        ],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5247/"
+      },
+      "CINEMA Madison": {
+        "orari": [
+          "15:15",
+          "19:25",
+          "21:35"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/4916/"
+      },
+      "CINEMA Mignon": {
+        "orari": [
+          "16:00",
+          "21:00"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/4912/"
+      },
+      "CINEMA Tibur": {
+        "orari": [],
+        "orari_vo": [
+          "22:00"
+        ],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5606/"
+      },
+      "CINEMA Tiziano": {
+        "orari": [
+          "17:00"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5235/"
+      }
+    }
+  },
+  {
+    "scheda": 33,
     "titolo": "DIO RIDE",
     "valutazioni": {
-      "MYMONETRO": "3.47",
+      "MYMONETRO": "3.45",
       "MYMOVIES.IT": "3.50",
       "CRITICA": "2.97",
-      "PUBBLICO": "3.95"
+      "PUBBLICO": "3.89"
     },
     "consigliato": "SI",
     "genere": [
@@ -3224,6 +3103,13 @@
     "vm": "N.D.",
     "consigli_visione": "N.D.",
     "cinema_orari": {
+      "Delle Provincie": {
+        "orari": [
+          "18:15"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/6367/"
+      },
       "Eurcine Multisala": {
         "orari": [
           "16:30",
@@ -3250,13 +3136,6 @@
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/4916/"
       },
-      "Teatro Don Bosco": {
-        "orari": [
-          "18:00"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5234/"
-      },
       "CINEMA Tiziano": {
         "orari": [
           "15:00"
@@ -3267,7 +3146,7 @@
     }
   },
   {
-    "scheda": 38,
+    "scheda": 34,
     "titolo": "VERTIGO - LA DONNA CHE VISSE DUE VOLTE",
     "valutazioni": {
       "MYMONETRO": "4.68",
@@ -3309,13 +3188,13 @@
     }
   },
   {
-    "scheda": 39,
+    "scheda": 35,
     "titolo": "L'ESTRANEA",
     "valutazioni": {
-      "MYMONETRO": "3.35",
+      "MYMONETRO": "3.33",
       "MYMOVIES.IT": "3.50",
       "CRITICA": "3.38",
-      "PUBBLICO": "3.16"
+      "PUBBLICO": "3.12"
     },
     "consigliato": "SI",
     "genere": [
@@ -3341,6 +3220,13 @@
     "vm": "N.D.",
     "consigli_visione": "N.D.",
     "cinema_orari": {
+      "Delle Provincie": {
+        "orari": [
+          "20:30"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/6367/"
+      },
       "CINEMA Madison": {
         "orari": [
           "19:25"
@@ -3351,7 +3237,7 @@
     }
   },
   {
-    "scheda": 40,
+    "scheda": 36,
     "titolo": "ROCKY",
     "valutazioni": {
       "MYMONETRO": "3.56",
@@ -3393,7 +3279,7 @@
     }
   },
   {
-    "scheda": 41,
+    "scheda": 37,
     "titolo": "SPIDER-MAN - BRAND NEW DAY",
     "valutazioni": {
       "MYMONETRO": "3.45",
@@ -3437,7 +3323,7 @@
     }
   },
   {
-    "scheda": 42,
+    "scheda": 38,
     "titolo": "LA GABBIANELLA E IL GATTO",
     "valutazioni": {
       "MYMONETRO": "3.38",
@@ -3479,7 +3365,56 @@
     }
   },
   {
-    "scheda": 43,
+    "scheda": 39,
+    "titolo": "IL RUMORE DELLE COSE NUOVE",
+    "valutazioni": {
+      "MYMONETRO": "2.57",
+      "MYMOVIES.IT": "2.00",
+      "CRITICA": "2.09",
+      "PUBBLICO": "3.62"
+    },
+    "consigliato": "NI",
+    "genere": [
+      "Commedia"
+    ],
+    "paesi": [
+      "Italia"
+    ],
+    "anno": "2026",
+    "durata_minuti": 113,
+    "trama": "Un congegno narrativo che sacrifica realismo e spontaneità al tentativo di stupire",
+    "regia": [
+      "Paolo Genovese"
+    ],
+    "cast": [
+      "Emanuela Fanelli",
+      "Edoardo Pesce",
+      "Claudia Pandolfi",
+      "Lino Musella"
+    ],
+    "uscita": "12 novembre 2026",
+    "distribuzione": "01 Distribution",
+    "vm": "N.D.",
+    "consigli_visione": "N.D.",
+    "cinema_orari": {
+      "CINEMA Adriano": {
+        "orari": [
+          "18:00"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5263/"
+      },
+      "CINEMA Madison": {
+        "orari": [
+          "19:25"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/4916/"
+      }
+    }
+  },
+  {
+    "scheda": 40,
     "titolo": "FATHERLAND",
     "valutazioni": {
       "MYMONETRO": "4.02",
@@ -3531,13 +3466,13 @@
     }
   },
   {
-    "scheda": 44,
+    "scheda": 41,
     "titolo": "MINOTAUR",
     "valutazioni": {
-      "MYMONETRO": "3.88",
+      "MYMONETRO": "3.86",
       "MYMOVIES.IT": "4.00",
       "CRITICA": "4.04",
-      "PUBBLICO": "3.59"
+      "PUBBLICO": "3.54"
     },
     "consigliato": "ASSOLUTAMENTE SI",
     "genere": [
@@ -3583,7 +3518,48 @@
     }
   },
   {
-    "scheda": 45,
+    "scheda": 42,
+    "titolo": "RITORNO A BUENOS AIRES",
+    "valutazioni": {
+      "MYMONETRO": "3.46",
+      "MYMOVIES.IT": "3.50",
+      "CRITICA": "3.00",
+      "PUBBLICO": "3.89"
+    },
+    "consigliato": "SI",
+    "genere": [
+      "Drammatico"
+    ],
+    "paesi": [
+      "Italia",
+      "Brasile"
+    ],
+    "anno": "2026",
+    "durata_minuti": 104,
+    "trama": "Un film di impegno civile, asciutto ed essenziale, come non eravamo più abituati a vedere nel nostro cinema",
+    "regia": [
+      "Drammatico",
+      "Italia",
+      "Brasile",
+      "2026"
+    ],
+    "cast": [],
+    "uscita": "N.D.",
+    "distribuzione": "N.D.",
+    "vm": "N.D.",
+    "consigli_visione": "N.D.",
+    "cinema_orari": {
+      "CINEMA Nuovo Olimpia": {
+        "orari": [],
+        "orari_vo": [
+          "16:00"
+        ],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/4910/"
+      }
+    }
+  },
+  {
+    "scheda": 43,
     "titolo": "UNA STORIA",
     "valutazioni": {
       "MYMONETRO": "3.15",
@@ -3625,49 +3601,56 @@
     }
   },
   {
-    "scheda": 46,
-    "titolo": "I FIGLI DELLA SCIMMIA",
+    "scheda": 44,
+    "titolo": "LOOK BACK",
     "valutazioni": {
-      "MYMONETRO": "3.90",
-      "MYMOVIES.IT": "3.50",
-      "CRITICA": "3.57",
-      "PUBBLICO": "4.64"
+      "MYMONETRO": "4.07",
+      "MYMOVIES.IT": "4.00",
+      "CRITICA": "3.82",
+      "PUBBLICO": "4.40"
     },
     "consigliato": "ASSOLUTAMENTE SI",
     "genere": [
       "Drammatico"
     ],
     "paesi": [
-      "Italia"
+      "Giappone"
     ],
     "anno": "2026",
-    "durata_minuti": 110,
-    "trama": "Le difficoltà genitoriali legate al mondo della disabilità raccontate con delicatezza e profondità",
+    "durata_minuti": 100,
+    "trama": "Una storia su come le storie salvino la vita e possano essere un motore inesauribile di pura gioia",
     "regia": [
-      "Tommaso Landucci"
+      "Kore'eda Hirokazu"
     ],
     "cast": [
-      "Riccardo Scamarcio",
-      "Fausto Russo Alesi",
-      "Andrea Aggio",
-      "Tancredi Naldini"
+      "Ryô Ikeda",
+      "Miyu Sasaki",
+      "Maho Yamada",
+      "Natsuki Deguchi"
     ],
-    "uscita": "17 settembre 2026",
-    "distribuzione": "Medusa",
+    "uscita": "12 novembre 2026",
+    "distribuzione": "Lucky Red",
     "vm": "N.D.",
     "consigli_visione": "N.D.",
     "cinema_orari": {
-      "Teatro Don Bosco": {
+      "CINEMA Madison": {
         "orari": [
-          "20:30"
+          "15:10"
         ],
         "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5234/"
+        "cinema_url": "https://www.mymovies.it/cinema/roma/4916/"
+      },
+      "Nuovo Cinema Aquila": {
+        "orari": [],
+        "orari_vo": [
+          "19:10"
+        ],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/20764/"
       }
     }
   },
   {
-    "scheda": 47,
+    "scheda": 45,
     "titolo": "MUSTANG",
     "valutazioni": {
       "MYMONETRO": "3.18",
@@ -3719,7 +3702,58 @@
     }
   },
   {
-    "scheda": 48,
+    "scheda": 46,
+    "titolo": "LA GRADIVA",
+    "valutazioni": {
+      "MYMONETRO": "3.78",
+      "MYMOVIES.IT": "3.50",
+      "CRITICA": "4.16",
+      "PUBBLICO": "3.67"
+    },
+    "consigliato": "SI",
+    "genere": [
+      "Drammatico"
+    ],
+    "paesi": [
+      "Francia",
+      "Italia"
+    ],
+    "anno": "2026",
+    "durata_minuti": 145,
+    "trama": "La regista Marine Altan riesce a creare un ritratto fresco, inquieto e realistico di una generazione allo sbando",
+    "regia": [
+      "Marine Atlan"
+    ],
+    "cast": [
+      "Colas Quignard",
+      "Suzanne Gerin",
+      "Mitia Capellier",
+      "Antonia Buresi"
+    ],
+    "uscita": "12 novembre 2026",
+    "distribuzione": "Fandango",
+    "vm": "N.D.",
+    "consigli_visione": "N.D.",
+    "cinema_orari": {
+      "CINEMA Intrastevere": {
+        "orari": [],
+        "orari_vo": [
+          "19:15",
+          "22:00"
+        ],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5245/"
+      },
+      "CINEMA Nuovo Olimpia": {
+        "orari": [],
+        "orari_vo": [
+          "16:00"
+        ],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/4910/"
+      }
+    }
+  },
+  {
+    "scheda": 47,
     "titolo": "IL CANTO DELLA FORESTA",
     "valutazioni": {
       "MYMONETRO": "3.55",
@@ -3760,7 +3794,7 @@
     }
   },
   {
-    "scheda": 49,
+    "scheda": 48,
     "titolo": "DOV'È LA FIESTA?",
     "valutazioni": {
       "MYMONETRO": "3.27",
@@ -3792,6 +3826,13 @@
     "vm": "N.D.",
     "consigli_visione": "N.D.",
     "cinema_orari": {
+      "Delle Provincie": {
+        "orari": [
+          "15:30"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/6367/"
+      },
       "CINEMA Tiziano": {
         "orari": [
           "20:30"
@@ -3802,7 +3843,92 @@
     }
   },
   {
+    "scheda": 49,
+    "titolo": "PORCILE",
+    "valutazioni": {
+      "MYMONETRO": "3.14",
+      "MYMOVIES.IT": "3.00",
+      "CRITICA": "N.D.",
+      "PUBBLICO": "3.27"
+    },
+    "consigliato": "SI",
+    "genere": [
+      "Drammatico"
+    ],
+    "paesi": [
+      "Italia"
+    ],
+    "anno": "1969",
+    "durata_minuti": 98,
+    "trama": "N.D.",
+    "regia": [
+      "Pier Paolo Pasolini"
+    ],
+    "cast": [
+      "Ugo Tognazzi",
+      "Franco Citti",
+      "Jean-Pierre Léaud",
+      "Ninetto Davoli",
+      "Pierre Clémenti"
+    ],
+    "uscita": "N.D.",
+    "distribuzione": "N.D.",
+    "vm": "N.D.",
+    "consigli_visione": "N.D.",
+    "cinema_orari": {
+      "Palazzo San Lorenzo": {
+        "orari": [
+          "19:00"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/21490/"
+      }
+    }
+  },
+  {
     "scheda": 50,
+    "titolo": "IL COLPO DELLA METROPOLITANA (UN OSTAGGIO AL MINUTO)",
+    "valutazioni": {
+      "MYMONETRO": "3.14",
+      "MYMOVIES.IT": "3.00",
+      "CRITICA": "N.D.",
+      "PUBBLICO": "3.27"
+    },
+    "consigliato": "SI",
+    "genere": [
+      "Drammatico"
+    ],
+    "paesi": [
+      "USA"
+    ],
+    "anno": "1974",
+    "durata_minuti": 104,
+    "trama": "N.D.",
+    "regia": [
+      "Joseph Sargent"
+    ],
+    "cast": [
+      "Robert Shaw",
+      "Martin Balsam",
+      "Hector Elizondo",
+      "Walter Matthau"
+    ],
+    "uscita": "N.D.",
+    "distribuzione": "N.D.",
+    "vm": "N.D.",
+    "consigli_visione": "Ragazzi +16",
+    "cinema_orari": {
+      "CINEMA Nuovo Olimpia": {
+        "orari": [],
+        "orari_vo": [
+          "20:30"
+        ],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/4910/"
+      }
+    }
+  },
+  {
+    "scheda": 51,
     "titolo": "DISCOVER ROME",
     "valutazioni": {
       "MYMONETRO": "N.D.",
@@ -3839,7 +3965,7 @@
     }
   },
   {
-    "scheda": 51,
+    "scheda": 52,
     "titolo": "I RACCONTI DEL GIARDINO INCANTATO",
     "valutazioni": {
       "MYMONETRO": "3.81",
@@ -3886,7 +4012,7 @@
     }
   },
   {
-    "scheda": 52,
+    "scheda": 53,
     "titolo": "DOM",
     "valutazioni": {
       "MYMONETRO": "3.83",
@@ -3924,7 +4050,7 @@
     }
   },
   {
-    "scheda": 53,
+    "scheda": 54,
     "titolo": "RADIO PRAGA - LE ONDE DELLA LIBERTÀ",
     "valutazioni": {
       "MYMONETRO": "3.49",
@@ -3974,7 +4100,57 @@
     }
   },
   {
-    "scheda": 54,
+    "scheda": 55,
+    "titolo": "ROSE",
+    "valutazioni": {
+      "MYMONETRO": "3.88",
+      "MYMOVIES.IT": "4.00",
+      "CRITICA": "3.75",
+      "PUBBLICO": "N.D."
+    },
+    "consigliato": "ASSOLUTAMENTE SI",
+    "genere": [
+      "Drammatico"
+    ],
+    "paesi": [
+      "Austria",
+      "Germania"
+    ],
+    "anno": "2026",
+    "durata_minuti": 94,
+    "trama": "La diva Sandra Hüller incontra il cinema brutale di Markus Schleinzer in uno studio antropologico senza compromessi",
+    "regia": [
+      "Markus Schleinzer"
+    ],
+    "cast": [
+      "Sandra Hüller",
+      "Caro Braun",
+      "Marisa Growaldt",
+      "Godehard Giese"
+    ],
+    "uscita": "4 febbraio 2027",
+    "distribuzione": "Mubi",
+    "vm": "N.D.",
+    "consigli_visione": "N.D.",
+    "cinema_orari": {
+      "CINEMA Giulio Cesare": {
+        "orari": [],
+        "orari_vo": [
+          "21:00"
+        ],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5249/"
+      },
+      "CINEMA Greenwich": {
+        "orari": [
+          "21:00"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5247/"
+      }
+    }
+  },
+  {
+    "scheda": 56,
     "titolo": "L'INCONTRO",
     "valutazioni": {
       "MYMONETRO": "N.D.",
@@ -4011,7 +4187,7 @@
     }
   },
   {
-    "scheda": 55,
+    "scheda": 57,
     "titolo": "IL FUOCO",
     "valutazioni": {
       "MYMONETRO": "N.D.",
@@ -4051,7 +4227,7 @@
     }
   },
   {
-    "scheda": 56,
+    "scheda": 58,
     "titolo": "RAY GUNN",
     "valutazioni": {
       "MYMONETRO": "N.D.",
