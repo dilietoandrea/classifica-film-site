@@ -24,6 +24,46 @@
     const ONLY_CINEMAS_WITHOUT_ADDRESS_STORAGE_KEY = "CFR_ONLY_CINEMAS_WITHOUT_ADDRESS";
     const SHOW_CINEMA_ADDRESSES_STORAGE_KEY = "CFR_SHOW_CINEMA_ADDRESSES";
     const INCLUDE_PROVINCE_STORAGE_KEY = "CFR_INCLUDE_PROVINCE";
+    const VIEW_MODE_STORAGE_KEY = "CFR_VIEW_MODE";
+    const VALID_VIEW_MODES = ["compact", "standard", "full"];
+    const COMPACT_CINEMA_LIMIT = 2;
+    const STANDARD_CINEMA_LIMIT = 5;
+    const COMPACT_SHOWTIME_LIMIT = 6;
+    const COMPACT_VO_LIMIT = 4;
+    const COMPACT_PLOT_CHAR_LIMIT = 112;
+    const COMPACT_CAST_VISIBLE_COUNT = 4;
+    const CANONICAL_COLUMNS = [
+      { index: 0, label: "TITOLO", shortLabel: "Titolo", mobileLabel: "Titolo", sortType: "text", defaultDirection: "ascending" },
+      { index: 1, label: "PUNTEGGIO", shortLabel: "Punteggio", mobileLabel: "Punteggio", sortType: "number", defaultDirection: "descending" },
+      { index: 2, label: "CONSIGLIATO", shortLabel: "Cons.", mobileLabel: "Consigliato", sortType: "text", defaultDirection: "ascending" },
+      { index: 3, label: "GENERE", shortLabel: "Genere", mobileLabel: "Genere", sortType: "text", defaultDirection: "ascending" },
+      { index: 4, label: "PAESI", shortLabel: "Paesi", mobileLabel: "Paesi", sortType: "text", defaultDirection: "ascending" },
+      { index: 5, label: "ANNO", shortLabel: "Anno", mobileLabel: "Anno", sortType: "number", defaultDirection: "descending" },
+      { index: 6, label: "DURATA (MINUTI)", shortLabel: "Durata", mobileLabel: "Durata (minuti)", sortType: "number", defaultDirection: "ascending" },
+      { index: 7, label: "TRAMA", shortLabel: "Trama", mobileLabel: "Trama", sortType: "text", defaultDirection: "ascending" },
+      { index: 8, label: "REGIA", shortLabel: "Regia", mobileLabel: "Regia", sortType: "text", defaultDirection: "ascending" },
+      { index: 9, label: "CAST", shortLabel: "Cast", mobileLabel: "Cast", sortType: "text", defaultDirection: "ascending" },
+      { index: 10, label: "CINEMA", shortLabel: "Cinema", mobileLabel: "Cinema", sortType: "text", defaultDirection: "ascending" },
+      { index: 11, label: "ORARIO", shortLabel: "Orario", mobileLabel: "Orario", sortType: "text", defaultDirection: "ascending" },
+    ];
+    const GROUPED_COLUMNS = {
+      compact: [
+        { width: "17.5%", primary: 0, subSorts: [5, 6], label: "Film", align: "left" },
+        { width: "10.5%", primary: 1, subSorts: [2], label: "Voto", align: "center" },
+        { width: "11.5%", primary: 3, subSorts: [4], label: "Genere", align: "left" },
+        { width: "17.5%", primary: 7, subSorts: [], label: "Trama", align: "left" },
+        { width: "14%", primary: 8, subSorts: [9], label: "Regia / Cast", align: "left" },
+        { width: "29%", primary: 10, subSorts: [11], label: "Cinema e orari", align: "left" },
+      ],
+      standard: [
+        { width: "16.5%", primary: 0, subSorts: [5, 6], label: "Film", align: "left" },
+        { width: "10%", primary: 1, subSorts: [2], label: "Voto", align: "center" },
+        { width: "11%", primary: 3, subSorts: [4], label: "Genere", align: "left" },
+        { width: "17.5%", primary: 7, subSorts: [], label: "Trama", align: "left" },
+        { width: "13%", primary: 8, subSorts: [9], label: "Regia / Cast", align: "left" },
+        { width: "32%", primary: 10, subSorts: [11], label: "Cinema e orari", align: "left" },
+      ],
+    };
     const TITLE_COLUMN_CLASS = "sticky-title-column";
     const RANKING_UNAVAILABLE_MESSAGE = "La citt\u00e0 \u00e8 nel catalogo MYmovies, ma oggi non risultano film in programmazione.";
     const LEGACY_DISTANCE_UNAVAILABLE_MESSAGE =
@@ -48,6 +88,30 @@
     const showtimeEnd = document.getElementById("showtime-end");
     const showtimeReset = document.getElementById("showtime-reset");
     const counter = document.getElementById("table-counter");
+    const stickyControls = document.getElementById("sticky-controls");
+    const tableWrap = document.getElementById("table-wrap");
+    const groupedTable = document.getElementById("classifica-grouped-table");
+    const groupedColgroup = document.getElementById("grouped-colgroup");
+    const groupedThead = document.getElementById("grouped-thead");
+    const groupedTbody = document.getElementById("grouped-tbody");
+    const filteredEmptyState = document.getElementById("filtered-empty-state");
+    const emptyResetButton = document.getElementById("empty-reset-btn");
+    const advancedFiltersToggle = document.getElementById("advanced-filters-toggle");
+    const advancedFiltersCount = document.getElementById("advanced-filters-count");
+    const advancedFiltersPanel = document.getElementById("advanced-filters-panel");
+    const toggleExpandAllButton = document.getElementById("toggle-expand-all");
+    const activeFiltersBar = document.getElementById("active-filters-bar");
+    const activeChipsContainer = document.getElementById("active-chips");
+    const resetAllFiltersButton = document.getElementById("reset-all-filters");
+    const mobileSortSelect = document.getElementById("mobile-sort-select");
+    const mobileSortDirectionButton = document.getElementById("mobile-sort-direction");
+    const floatingTheadShell = document.getElementById("floating-thead-shell");
+    const floatingTheadTrack = document.getElementById("floating-thead-track");
+    const floatingTheadTable = document.getElementById("floating-thead-table");
+    const floatingTheadContent = document.getElementById("floating-thead-content");
+    const modeButtons = typeof document.querySelectorAll === "function"
+      ? Array.from(document.querySelectorAll(".mode-btn[data-mode]"))
+      : [];
     const tbody = table.tBodies[0];
     const headerCells = Array.from(table.querySelectorAll("thead th[aria-sort]"));
     const sortButtons = Array.from(table.querySelectorAll("thead .sort-button"));
@@ -99,6 +163,78 @@
     let showAggregateRows = false;
     let lastOriginRequestKey = "";
     let lastOriginRequestAt = 0;
+    let activeViewMode = readStoredViewMode();
+    let allRowsExpanded = false;
+    let expandAllEffectiveExpanded = false;
+    let lastFloatingTheadTable = null;
+    let lastFloatingTheadHtml = "";
+    const expandedCinemaKeys = new Set();
+    const collapsedCinemaKeys = new Set();
+    const expandedPlotKeys = new Set();
+    const collapsedPlotKeys = new Set();
+    const expandedCastKeys = new Set();
+    const collapsedCastKeys = new Set();
+    const expandedShowtimeKeys = new Set();
+    const collapsedShowtimeKeys = new Set();
+
+    function hasEnhancedUi() {
+      return Boolean(groupedTable && groupedTable.id === "classifica-grouped-table" && groupedTbody);
+    }
+
+    function readStoredViewMode() {
+      try {
+        const stored = window.localStorage?.getItem(VIEW_MODE_STORAGE_KEY);
+        if (VALID_VIEW_MODES.includes(stored)) {
+          return stored;
+        }
+      } catch (error) {
+        // Storage can be blocked; fall back to compact mode in memory.
+      }
+      return "compact";
+    }
+
+    function writeStoredViewMode(mode) {
+      try {
+        window.localStorage?.setItem(VIEW_MODE_STORAGE_KEY, mode);
+      } catch (error) {
+        // Storage can be blocked; mode remains active in memory.
+      }
+    }
+
+    function clearSectionExpansionSets() {
+      expandedCinemaKeys.clear();
+      collapsedCinemaKeys.clear();
+      expandedPlotKeys.clear();
+      collapsedPlotKeys.clear();
+      expandedCastKeys.clear();
+      collapsedCastKeys.clear();
+      expandedShowtimeKeys.clear();
+      collapsedShowtimeKeys.clear();
+    }
+
+    function resetRowExpansions() {
+      allRowsExpanded = false;
+      expandAllEffectiveExpanded = false;
+      clearSectionExpansionSets();
+    }
+
+    function isSectionExpanded(key, expandedSet, collapsedSet) {
+      return allRowsExpanded ? !collapsedSet.has(key) : expandedSet.has(key);
+    }
+
+    function toggleSectionExpanded(key, expandedSet, collapsedSet) {
+      if (allRowsExpanded) {
+        if (collapsedSet.has(key)) {
+          collapsedSet.delete(key);
+        } else {
+          collapsedSet.add(key);
+        }
+      } else if (expandedSet.has(key)) {
+        expandedSet.delete(key);
+      } else {
+        expandedSet.add(key);
+      }
+    }
 
     // 2. Status and version helpers
     function setStatus(message, kind = "") {
@@ -254,6 +390,7 @@
         onlyWithAddressCheckbox = document.getElementById("address-only-with-address");
         onlyWithoutAddressCheckbox = document.getElementById("address-only-without-address");
         showAddressCheckbox = document.getElementById("distance-show-addresses");
+        includeProvinceCheckbox = document.getElementById("ranking-include-province");
         distanceOriginInfo = document.getElementById("distance-origin-info");
         return;
       }
@@ -1079,6 +1216,9 @@
     }
 
     function syncVisibleShowtimeGroupHeights() {
+      if (hasEnhancedUi() && activeViewMode !== "full") {
+        return;
+      }
       for (const row of allRows()) {
         if (!row.hidden) {
           syncShowtimeGroupHeights(row);
@@ -1101,6 +1241,7 @@
       const groups = applyCinemaGroupOptions(parseShowtimeGroups(row));
       const groupOptions = currentCinemaGroupOptions();
       if (!range.active) {
+        row._cfrActiveGroups = groups;
         renderShowtimeGroups(row, groups);
         return !(
           groupOptions.onlyWithDistance ||
@@ -1110,6 +1251,7 @@
         ) || groups.length > 0;
       }
       const filteredGroups = filteredShowtimeGroups(groups, range);
+      row._cfrActiveGroups = filteredGroups;
       renderShowtimeGroups(row, filteredGroups);
       return filteredGroups.length > 0;
     }
@@ -1121,6 +1263,8 @@
           cinemaAddress: group.cinemaAddress,
           cinemaDistance: group.cinemaDistance,
           cinemaDistanceKm: group.cinemaDistanceKm,
+          isAggregate: group.isAggregate,
+          addressResolutionStatus: group.addressResolutionStatus,
           showtimes: filteredShowtimeText(group.showtimes, range),
         }))
         .filter((group) => group.showtimes);
@@ -1162,8 +1306,893 @@
         row.hidden = !matches;
         if (matches) visible += 1;
       }
-      syncVisibleShowtimeGroupHeights();
       updateCounter(visible);
+      if (hasEnhancedUi()) {
+        renderEnhancedView(visible, query);
+      } else {
+        syncVisibleShowtimeGroupHeights();
+      }
+    }
+
+    // 5b. Desktop view modes, grouped rendering, expandable rows, and sticky sync
+    function adviceBadgeClass(consigliato) {
+      const norm = String(consigliato || "").trim().toUpperCase();
+      if (norm === "ASSOLUTAMENTE SI") return "advice-badge--asi";
+      if (norm === "SI") return "advice-badge--si";
+      if (norm === "NI") return "advice-badge--ni";
+      if (norm === "NO" || norm === "ASSOLUTAMENTE NO") return "advice-badge--no";
+      return "advice-badge--nd";
+    }
+
+    function splitShowtimesText(showtimesText) {
+      const text = String(showtimesText || "").trim();
+      if (!text || text === "N.D.") {
+        return { normal: [], vo: [] };
+      }
+      const normal = [];
+      const vo = [];
+      const lines = text.split(/\n+/).map((line) => line.trim()).filter(Boolean);
+      for (const line of lines) {
+        const parts = line.split("|").map((part) => part.trim()).filter(Boolean);
+        for (const part of parts) {
+          const isVo = /^VO:\s*/i.test(part);
+          const clean = part.replace(/^VO:\s*/i, "");
+          const tokens = clean.split(/\s*,\s*/).map((token) => token.trim()).filter(Boolean);
+          for (const token of tokens) {
+            if (isVo) {
+              if (!vo.includes(token)) vo.push(token);
+            } else if (!normal.includes(token)) {
+              normal.push(token);
+            }
+          }
+        }
+      }
+      return { normal, vo };
+    }
+
+    function rowKeyFor(row, fallbackIndex) {
+      if (row.dataset?.rowKey) {
+        return row.dataset.rowKey;
+      }
+      const title = (row.cells?.[0]?.textContent || "").trim();
+      const year = (row.cells?.[5]?.textContent || "").trim();
+      const key = `${title}::${year}::${fallbackIndex}`;
+      if (row.dataset) {
+        row.dataset.rowKey = key;
+      }
+      return key;
+    }
+
+    function cellPlainText(row, index) {
+      const cell = row.cells?.[index];
+      if (!cell) return "N.D.";
+      const text = String(cell.textContent || "").trim();
+      return text || "N.D.";
+    }
+
+    function sortDirectionForColumn(columnIndex) {
+      if (sortState.column === columnIndex) {
+        return sortState.direction;
+      }
+      return "none";
+    }
+
+    function renderGroupedHeaderHtml() {
+      const defs = GROUPED_COLUMNS[activeViewMode] || GROUPED_COLUMNS.compact;
+      const cells = defs.map((def) => {
+        const primaryCol = CANONICAL_COLUMNS[def.primary];
+        const primaryDir = sortDirectionForColumn(primaryCol.index);
+        const activeSub = def.subSorts.find((idx) => sortState.column === idx);
+        const thAriaSort = primaryDir !== "none" ? primaryDir : activeSub !== undefined ? sortState.direction : "none";
+        const centerCls = def.align === "center" ? "th-center" : "";
+        const subButtons = def.subSorts
+          .map((subIdx) => {
+            const subCol = CANONICAL_COLUMNS[subIdx];
+            const subDir = sortDirectionForColumn(subIdx);
+            const subPressed = subDir !== "none" ? "true" : "false";
+            return (
+              `<button class="sub-sort-btn" type="button" data-column="${subCol.index}" data-sort-type="${subCol.sortType}" data-sort-dir="${subDir}" aria-pressed="${subPressed}" title="Ordina per ${escapeHtml(subCol.label)}">` +
+              `<span>${escapeHtml(subCol.shortLabel)}</span>` +
+              `<span class="sort-indicator" aria-hidden="true"></span>` +
+              `</button>`
+            );
+          })
+          .join("");
+        const subRow = subButtons ? `<div class="sub-sorts">${subButtons}</div>` : "";
+        return (
+          `<th class="${centerCls}" scope="col" aria-sort="${thAriaSort}">` +
+          `<div class="th-inner">` +
+          `<button class="sort-button" type="button" data-column="${primaryCol.index}" data-sort-type="${primaryCol.sortType}" data-sort-dir="${primaryDir}" aria-pressed="${primaryDir !== "none" ? "true" : "false"}" title="Ordina per ${escapeHtml(primaryCol.label)}">` +
+          `<span class="sort-label">${escapeHtml(def.label)}</span>` +
+          `<span class="sort-indicator" aria-hidden="true"></span>` +
+          `</button>` +
+          subRow +
+          `</div>` +
+          `</th>`
+        );
+      });
+      return `<tr>${cells.join("")}</tr>`;
+    }
+
+    function renderGroupedShowtimeChips(rowKey, filmTitle, group, allowFold, stats = null) {
+      const { normal, vo } = splitShowtimesText(group.showtimes);
+      if (!normal.length && !vo.length) {
+        return `<div class="showtime-chips"><span class="time-chip time-chip--nd">Orari N.D.</span></div>`;
+      }
+      const cinemaName = group.cinemaName || "";
+      const key = `${rowKey}::${cinemaName}`;
+      const hasNormalOverflow = allowFold && normal.length > COMPACT_SHOWTIME_LIMIT;
+      const hasVoOverflow = allowFold && vo.length > COMPACT_VO_LIMIT;
+      const isExpanded = isSectionExpanded(key, expandedShowtimeKeys, collapsedShowtimeKeys);
+      if (stats && (hasNormalOverflow || hasVoOverflow)) {
+        stats.expandableCount += 1;
+        if (isExpanded) stats.expandedCount += 1;
+      }
+      const commonAttrs =
+        `data-action="toggle-showtimes" data-row-key="${escapeHtml(rowKey)}" ` +
+        `data-film-title="${escapeHtml(filmTitle)}" data-cinema-name="${escapeHtml(cinemaName)}"`;
+      const parts = [];
+      if (normal.length) {
+        const limit = allowFold && !isExpanded ? COMPACT_SHOWTIME_LIMIT : normal.length;
+        for (const timeStr of normal.slice(0, limit)) {
+          parts.push(`<span class="time-chip">${escapeHtml(timeStr)}</span>`);
+        }
+        if (hasNormalOverflow) {
+          const remaining = normal.length - COMPACT_SHOWTIME_LIMIT;
+          parts.push(
+            isExpanded
+              ? `<button class="time-more-btn" type="button" ${commonAttrs} data-showtime-scope="normal" data-key="${escapeHtml(key)}" aria-expanded="true">Meno orari</button>`
+              : `<button class="time-more-btn" type="button" ${commonAttrs} data-showtime-scope="normal" data-key="${escapeHtml(key)}" aria-expanded="false">+${remaining} orari</button>`
+          );
+        }
+      }
+      if (vo.length) {
+        const voLimit = allowFold && !isExpanded ? COMPACT_VO_LIMIT : vo.length;
+        const voChips = vo.slice(0, voLimit).map((timeStr) => `<span class="time-chip time-chip--vo">${escapeHtml(timeStr)}</span>`).join("");
+        let voToggle = "";
+        if (hasVoOverflow && !isExpanded) {
+          voToggle = `<button class="time-more-btn" type="button" ${commonAttrs} data-showtime-scope="vo" data-key="${escapeHtml(key)}" aria-expanded="false">+${vo.length - COMPACT_VO_LIMIT} VO</button>`;
+        } else if (hasVoOverflow && isExpanded && !hasNormalOverflow) {
+          voToggle = `<button class="time-more-btn" type="button" ${commonAttrs} data-showtime-scope="vo" data-key="${escapeHtml(key)}" aria-expanded="true">Meno orari</button>`;
+        }
+        parts.push(
+          `<span class="time-chip--vo-group" title="Versione originale">` +
+          `<span class="vo-badge">VO</span>${voChips}${voToggle}` +
+          `</span>`
+        );
+      }
+      return `<div class="showtime-chips">${parts.join("")}</div>`;
+    }
+
+    function prioritizeQueryMatchingGroups(groups, queryLower) {
+      if (!queryLower || !groups.length) {
+        return groups.map((group) => ({ ...group, queryMatched: false }));
+      }
+      const matched = [];
+      const rest = [];
+      for (const group of groups) {
+        const hay = `${group.cinemaName || ""} ${group.cinemaAddress || ""} ${group.cinemaDistance || ""} ${group.showtimes || ""}`.toLocaleLowerCase("it-IT");
+        if (hay.includes(queryLower)) {
+          matched.push({ ...group, queryMatched: true });
+        } else {
+          rest.push({ ...group, queryMatched: false });
+        }
+      }
+      if (matched.length > 0 && matched.length < groups.length) {
+        return [...matched, ...rest];
+      }
+      return groups.map((group) => ({ ...group, queryMatched: matched.length > 0 }));
+    }
+
+    function renderGroupedCinemaCell(rowKey, filmTitle, groups, queryLower, stats = null) {
+      if (!groups.length) {
+        return `<span class="meta">N.D.</span>`;
+      }
+      const ordered = prioritizeQueryMatchingGroups(groups, queryLower);
+      const initialLimit = activeViewMode === "compact" ? COMPACT_CINEMA_LIMIT : STANDARD_CINEMA_LIMIT;
+      const isExpanded = isSectionExpanded(rowKey, expandedCinemaKeys, collapsedCinemaKeys);
+      const hasMore = ordered.length > initialLimit;
+      if (stats && hasMore) {
+        stats.expandableCount += 1;
+        if (isExpanded) stats.expandedCount += 1;
+      }
+      const visibleGroups = hasMore && !isExpanded ? ordered.slice(0, initialLimit) : ordered;
+      const allowShowtimeFold = activeViewMode === "compact";
+
+      const itemsHtml = visibleGroups
+        .map((group) => {
+          const matchCls = group.queryMatched ? " cinema-item--match" : "";
+          const distanceHtml = group.cinemaDistance
+            ? `<span class="distance-pill" title="Distanza in linea d\u2019aria">${escapeHtml(group.cinemaDistance)}</span>`
+            : "";
+          let addressHtml = "";
+          if (showCinemaAddresses) {
+            if (group.cinemaAddress) {
+              addressHtml = `<div class="cinema-address">${escapeHtml(group.cinemaAddress)}</div>`;
+            } else if (group.isAggregate || group.addressResolutionStatus === "aggregate_area") {
+              addressHtml = `<div class="cinema-address">Area aggregata MYmovies, cinema non specificato</div>`;
+            }
+          }
+          return (
+            `<div class="cinema-item${matchCls}">` +
+            `<div class="cinema-item-head">` +
+            `<span class="cinema-name">${escapeHtml(group.cinemaName || "N.D.")}</span>` +
+            distanceHtml +
+            `</div>` +
+            addressHtml +
+            renderGroupedShowtimeChips(rowKey, filmTitle, group, allowShowtimeFold, stats) +
+            `</div>`
+          );
+        })
+        .join("");
+
+      let toggleTopHtml = "";
+      let toggleBottomHtml = "";
+      if (hasMore) {
+        const hiddenGroups = ordered.slice(initialLimit);
+        const remaining = hiddenGroups.length;
+        const hiddenVoCount = hiddenGroups.filter((group) => splitShowtimesText(group.showtimes).vo.length > 0).length;
+        const voHint = !isExpanded && hiddenVoCount > 0
+          ? ` <span class="cinema-expand-vo-hint">(${hiddenVoCount} in VO)</span>`
+          : "";
+        const label = isExpanded
+          ? `Mostra meno cinema (${initialLimit} di ${ordered.length})`
+          : `+ altri ${remaining} cinema${voHint}`;
+        const hasDualToggles = isExpanded && ordered.length >= 8;
+        const makeCinemaToggle = (position) =>
+          `<button class="cinema-expand-btn" type="button" data-action="toggle-cinemas" data-row-key="${escapeHtml(rowKey)}" data-film-title="${escapeHtml(filmTitle)}" data-control-position="${position}" aria-expanded="${isExpanded ? "true" : "false"}">` +
+          `${label}` +
+          `</button>`;
+        toggleBottomHtml = makeCinemaToggle(hasDualToggles ? "bottom" : "single");
+        if (hasDualToggles) {
+          toggleTopHtml = makeCinemaToggle("top");
+        }
+      }
+
+      const listCls = hasMore && isExpanded ? "cinema-list cinema-list--expanded" : "cinema-list";
+      return `<div class="${listCls}">${toggleTopHtml}${itemsHtml}${toggleBottomHtml}</div>`;
+    }
+
+    function renderGroupedRowHtml(row, rowIndex, queryLower, stats = null) {
+      const rowKey = rowKeyFor(row, rowIndex);
+      const isCompact = activeViewMode === "compact";
+      const titolo = cellPlainText(row, 0);
+      const punteggio = cellPlainText(row, 1);
+      const consigliato = cellPlainText(row, 2);
+      const genere = cellPlainText(row, 3);
+      const paesi = cellPlainText(row, 4);
+      const anno = cellPlainText(row, 5);
+      const durata = cellPlainText(row, 6);
+      const trama = cellPlainText(row, 7);
+      const regia = cellPlainText(row, 8);
+      const castText = cellPlainText(row, 9);
+      const groups = Array.isArray(row._cfrActiveGroups) ? row._cfrActiveGroups : applyCinemaGroupOptions(parseShowtimeGroups(row));
+
+      const metaParts = [];
+      if (anno !== "N.D.") metaParts.push(escapeHtml(anno));
+      if (durata !== "N.D.") metaParts.push(`${escapeHtml(durata)} min`);
+      if (groups.length > 0) metaParts.push(`${groups.length} ${groups.length === 1 ? "sala" : "sale"}`);
+      const hasVo = groups.some((group) => splitShowtimesText(group.showtimes).vo.length > 0);
+      const voPill = hasVo ? `<span class="film-vo-pill" title="Disponibile in versione originale">VO</span>` : "";
+
+      const colFilm =
+        `<td>` +
+        `<div class="film-cell-sticky">` +
+        `<div class="film-cell-title">${escapeHtml(titolo)}</div>` +
+        `<div class="film-cell-meta">${metaParts.join(" &middot; ")}${voPill}</div>` +
+        `</div>` +
+        `</td>`;
+
+      const scoreMuted = punteggio === "0,00" || punteggio === "N.D." ? " score-value--muted" : "";
+      const colScore =
+        `<td class="cell-score">` +
+        `<span class="score-value${scoreMuted}">${escapeHtml(punteggio)}</span>` +
+        `<div><span class="advice-badge ${adviceBadgeClass(consigliato)}">${escapeHtml(consigliato)}</span></div>` +
+        `</td>`;
+
+      const colGenre =
+        `<td>` +
+        `<div class="genre-main">${escapeHtml(genere)}</div>` +
+        `<div class="country-sub">${escapeHtml(paesi)}</div>` +
+        `</td>`;
+
+      const plotNeedsToggle = isCompact && trama !== "N.D." && trama.length > COMPACT_PLOT_CHAR_LIMIT;
+      const plotExpanded = isSectionExpanded(rowKey, expandedPlotKeys, collapsedPlotKeys);
+      if (stats && plotNeedsToggle) {
+        stats.expandableCount += 1;
+        if (plotExpanded) stats.expandedCount += 1;
+      }
+      const plotCls = plotNeedsToggle && !plotExpanded ? "plot-text plot-text--clamped" : "plot-text";
+      const plotToggle = plotNeedsToggle
+        ? `<button class="inline-expand-btn" type="button" data-action="toggle-plot" data-row-key="${escapeHtml(rowKey)}" data-film-title="${escapeHtml(titolo)}" aria-expanded="${plotExpanded ? "true" : "false"}">${plotExpanded ? "Riduci" : "Leggi tutto"}</button>`
+        : "";
+      const colPlot = `<td><p class="${plotCls}">${escapeHtml(trama).replace(/\n/g, "<br>")}</p>${plotToggle}</td>`;
+
+      const castList = castText !== "N.D."
+        ? castText.split(/\s*,\s*/).map((item) => item.trim()).filter(Boolean)
+        : [];
+      const castNeedsToggle = isCompact && castList.length > COMPACT_CAST_VISIBLE_COUNT;
+      const castExpanded = isSectionExpanded(rowKey, expandedCastKeys, collapsedCastKeys);
+      if (stats && castNeedsToggle) {
+        stats.expandableCount += 1;
+        if (castExpanded) stats.expandedCount += 1;
+      }
+      const displayedCast = castNeedsToggle && !castExpanded
+        ? `${castList.slice(0, COMPACT_CAST_VISIBLE_COUNT).join(", ")}\u2026`
+        : castText;
+      const castToggle = castNeedsToggle
+        ? `<button class="inline-expand-btn" type="button" data-action="toggle-cast" data-row-key="${escapeHtml(rowKey)}" data-film-title="${escapeHtml(titolo)}" aria-expanded="${castExpanded ? "true" : "false"}">${castExpanded ? "Riduci cast" : `+${castList.length - COMPACT_CAST_VISIBLE_COUNT} cast`}</button>`
+        : "";
+      const colCredits =
+        `<td>` +
+        `<div class="director-line">${escapeHtml(regia)}</div>` +
+        `<div class="cast-line">${escapeHtml(displayedCast)}</div>` +
+        castToggle +
+        `</td>`;
+
+      const colCinemas = `<td>${renderGroupedCinemaCell(rowKey, titolo, groups, queryLower, stats)}</td>`;
+      return `<tr>${colFilm}${colScore}${colGenre}${colPlot}${colCredits}${colCinemas}</tr>`;
+    }
+
+    function countActiveAdvancedFilters() {
+      let count = 0;
+      const hasOrigin = Boolean(currentUserOrigin());
+      if (hasOrigin) count += 1;
+      if (hasOrigin && sortCinemasByDistance) count += 1;
+      if (hasOrigin && onlyCinemasWithDistance) count += 1;
+      if (hasOrigin && onlyCinemasWithoutDistance) count += 1;
+      if (showCinemaAddresses) count += 1;
+      if (onlyCinemasWithAddress) count += 1;
+      if (onlyCinemasWithoutAddress) count += 1;
+      if (includeProvince) count += 1;
+      return count;
+    }
+
+    function renderActiveFilterChips() {
+      if (!activeFiltersBar || !activeChipsContainer) {
+        return;
+      }
+      const chips = [];
+      const query = String(searchInput?.value || "").trim();
+      const start = String(showtimeStart?.value || "");
+      const end = String(showtimeEnd?.value || "");
+      const origin = currentUserOrigin();
+
+      if (query) chips.push({ key: "search", label: `Ricerca: "${query}"` });
+      if (start || end) {
+        const s = start ? `${start}:00` : "inizio";
+        const e = end ? `${end}:00` : "fine";
+        chips.push({ key: "showtimes", label: `Orari: ${s} - ${e}` });
+      }
+      if (origin) chips.push({ key: "origin", label: `Da: ${origin}` });
+      if (origin && sortCinemasByDistance) chips.push({ key: "sort-dist", label: "Cinema per distanza" });
+      if (origin && onlyCinemasWithDistance) chips.push({ key: "with-dist", label: "Solo con distanza" });
+      if (origin && onlyCinemasWithoutDistance) chips.push({ key: "without-dist", label: "Solo senza distanza" });
+      if (showCinemaAddresses) chips.push({ key: "show-addr", label: "Indirizzi visibili" });
+      if (onlyCinemasWithAddress) chips.push({ key: "with-addr", label: "Solo con indirizzo" });
+      if (onlyCinemasWithoutAddress) chips.push({ key: "without-addr", label: "Solo senza indirizzo" });
+      if (includeProvince) chips.push({ key: "province", label: "Inclusa provincia" });
+      if (sortState.column !== null && CANONICAL_COLUMNS[sortState.column]) {
+        const col = CANONICAL_COLUMNS[sortState.column];
+        const arrow = sortState.direction === "ascending" ? "\u25B2" : "\u25BC";
+        chips.push({ key: "sort", label: `Ordine: ${col.shortLabel} ${arrow}` });
+      }
+
+      if (!chips.length) {
+        activeFiltersBar.hidden = true;
+        activeChipsContainer.innerHTML = "";
+        return;
+      }
+      activeFiltersBar.hidden = false;
+      activeChipsContainer.innerHTML = chips
+        .map(
+          (chip) =>
+            `<span class="active-chip">${escapeHtml(chip.label)} ` +
+            `<button type="button" data-clear-chip="${escapeHtml(chip.key)}" aria-label="Rimuovi filtro ${escapeHtml(chip.label)}">&times;</button>` +
+            `</span>`
+        )
+        .join("");
+    }
+
+    function syncExpandAllButtonState(expandableCount = null, expandedCount = null) {
+      if (!toggleExpandAllButton || toggleExpandAllButton.id !== "toggle-expand-all") {
+        return;
+      }
+      if (activeViewMode === "full") {
+        expandAllEffectiveExpanded = true;
+        toggleExpandAllButton.disabled = true;
+        toggleExpandAllButton.textContent = "Tutti espansi";
+        toggleExpandAllButton.setAttribute("aria-pressed", "true");
+        return;
+      }
+      let effectiveExpanded = allRowsExpanded;
+      if (expandableCount !== null && expandedCount !== null) {
+        if (allRowsExpanded && expandableCount > 0 && expandedCount === 0) {
+          effectiveExpanded = false;
+        } else if (!allRowsExpanded && expandableCount > 0 && expandedCount === expandableCount) {
+          effectiveExpanded = true;
+        }
+      }
+      expandAllEffectiveExpanded = effectiveExpanded;
+      toggleExpandAllButton.disabled = false;
+      toggleExpandAllButton.textContent = effectiveExpanded ? "Comprimi tutti" : "Espandi tutti";
+      toggleExpandAllButton.setAttribute("aria-pressed", effectiveExpanded ? "true" : "false");
+    }
+
+    function ensureMobileSortOptions() {
+      if (!mobileSortSelect || mobileSortSelect.id !== "mobile-sort-select") {
+        return;
+      }
+      const existingValues = Array.from(mobileSortSelect.options || []).map((opt) => String(opt.value));
+      const expectedValues = ["", ...CANONICAL_COLUMNS.map((col) => String(col.index))];
+      const matchesCanonical =
+        existingValues.length === expectedValues.length &&
+        expectedValues.every((val, idx) => existingValues[idx] === val);
+      if (matchesCanonical) {
+        return;
+      }
+      mobileSortSelect.innerHTML =
+        '<option value="">Classifica predefinita</option>' +
+        CANONICAL_COLUMNS.map(
+          (col) => `<option value="${col.index}">${escapeHtml(col.mobileLabel || col.shortLabel)}</option>`
+        ).join("");
+    }
+
+    function syncMobileSortControls() {
+      const hasSelect = Boolean(mobileSortSelect && mobileSortSelect.id === "mobile-sort-select");
+      const hasDirBtn = Boolean(mobileSortDirectionButton && mobileSortDirectionButton.id === "mobile-sort-direction");
+      if (!hasSelect && !hasDirBtn) {
+        return;
+      }
+      const activeCol = sortState.column !== null ? CANONICAL_COLUMNS[sortState.column] : null;
+      if (hasSelect) {
+        mobileSortSelect.value = activeCol ? String(activeCol.index) : "";
+      }
+      if (hasDirBtn) {
+        if (!activeCol) {
+          mobileSortDirectionButton.disabled = true;
+          if (mobileSortDirectionButton.dataset) {
+            mobileSortDirectionButton.dataset.sortDir = "none";
+          }
+          mobileSortDirectionButton.setAttribute("aria-pressed", "false");
+          mobileSortDirectionButton.setAttribute(
+            "aria-label",
+            "Inverti direzione ordinamento (seleziona prima un criterio)"
+          );
+          mobileSortDirectionButton.title = "Seleziona un criterio di ordinamento";
+          mobileSortDirectionButton.innerHTML =
+            '<span class="mobile-sort-dir-icon" aria-hidden="true">&#8597;</span>' +
+            '<span class="mobile-sort-dir-label">Ordine</span>';
+        } else {
+          const isAsc = sortState.direction === "ascending";
+          const colLabel = activeCol.mobileLabel || activeCol.shortLabel;
+          mobileSortDirectionButton.disabled = false;
+          if (mobileSortDirectionButton.dataset) {
+            mobileSortDirectionButton.dataset.sortDir = sortState.direction;
+          }
+          mobileSortDirectionButton.setAttribute("aria-pressed", isAsc ? "false" : "true");
+          mobileSortDirectionButton.setAttribute(
+            "aria-label",
+            isAsc
+              ? `Ordinamento crescente per ${colLabel}. Attiva per passare a decrescente`
+              : `Ordinamento decrescente per ${colLabel}. Attiva per passare a crescente`
+          );
+          mobileSortDirectionButton.title = isAsc
+            ? "Crescente (clicca per decrescente)"
+            : "Decrescente (clicca per crescente)";
+          mobileSortDirectionButton.innerHTML = isAsc
+            ? '<span class="mobile-sort-dir-icon" aria-hidden="true">&#9650;</span><span class="mobile-sort-dir-label">Cresc.</span>'
+            : '<span class="mobile-sort-dir-icon" aria-hidden="true">&#9660;</span><span class="mobile-sort-dir-label">Decr.</span>';
+        }
+      }
+    }
+
+    function syncEnhancedControlsUi() {
+      if (document.body?.dataset) {
+        document.body.dataset.viewMode = activeViewMode;
+      }
+      if (tableWrap?.classList) {
+        tableWrap.classList.toggle("table-wrap--scrollable", activeViewMode === "full");
+      }
+      for (const button of modeButtons) {
+        button.setAttribute("aria-pressed", button.dataset.mode === activeViewMode ? "true" : "false");
+      }
+      syncExpandAllButtonState();
+      if (advancedFiltersCount && advancedFiltersCount.id === "advanced-filters-count") {
+        const count = countActiveAdvancedFilters();
+        advancedFiltersCount.textContent = String(count);
+        advancedFiltersCount.hidden = count === 0;
+      }
+      syncMobileSortControls();
+      renderActiveFilterChips();
+    }
+
+    function syncStickyMetrics() {
+      if (!stickyControls || stickyControls.id !== "sticky-controls" || !document.documentElement?.style) {
+        return;
+      }
+      const isMobile = typeof window.matchMedia === "function" && window.matchMedia("(max-width: 680px)").matches;
+      const height = isMobile ? 0 : Math.ceil(stickyControls.getBoundingClientRect?.().height || 0);
+      document.documentElement.style.setProperty("--sticky-offset", `${height}px`);
+    }
+
+    function syncFloatingHeader() {
+      if (!floatingTheadShell || floatingTheadShell.id !== "floating-thead-shell" || !tableWrap) {
+        return;
+      }
+      const activeTable = activeViewMode === "full" ? table : groupedTable;
+      const activeThead = activeTable?.tHead || activeTable?.querySelector?.("thead");
+      const activeBodyRows = activeTable?.tBodies?.[0]?.rows?.length || 0;
+      const isHorizontalScroll = (tableWrap.scrollWidth || 0) > (tableWrap.clientWidth || 0) + 1;
+      const isMobileCards = typeof window.matchMedia === "function"
+        && window.matchMedia("(max-width: 680px)").matches
+        && activeViewMode !== "full";
+
+      if (!isHorizontalScroll || isMobileCards || !activeThead || !activeBodyRows) {
+        floatingTheadShell.hidden = true;
+        return;
+      }
+
+      const stickyTop = typeof window.getComputedStyle === "function"
+        ? parseFloat(window.getComputedStyle(document.documentElement).getPropertyValue("--sticky-offset")) || 0
+        : 0;
+      const wrapRect = tableWrap.getBoundingClientRect();
+      const theadRect = activeThead.getBoundingClientRect();
+      const shouldShow = theadRect.top < stickyTop && wrapRect.bottom > stickyTop + theadRect.height + 24;
+
+      if (!shouldShow) {
+        floatingTheadShell.hidden = true;
+        return;
+      }
+
+      const nextHtml = activeThead.innerHTML;
+      if (lastFloatingTheadTable !== activeTable || lastFloatingTheadHtml !== nextHtml) {
+        floatingTheadContent.innerHTML = nextHtml;
+        if (typeof floatingTheadContent.querySelectorAll === "function") {
+          for (const btn of floatingTheadContent.querySelectorAll("button")) {
+            btn.setAttribute?.("tabindex", "-1");
+          }
+        }
+        lastFloatingTheadTable = activeTable;
+        lastFloatingTheadHtml = nextHtml;
+      }
+      const realThs = Array.from(activeThead.querySelectorAll("th"));
+      const cloneThs = Array.from(floatingTheadContent.querySelectorAll("th"));
+      const scrollLeft = tableWrap.scrollLeft || 0;
+      let totalWidth = 0;
+      for (let idx = 0; idx < realThs.length && idx < cloneThs.length; idx += 1) {
+        const colWidth = realThs[idx].getBoundingClientRect().width;
+        cloneThs[idx].style.width = `${colWidth}px`;
+        cloneThs[idx].style.minWidth = `${colWidth}px`;
+        cloneThs[idx].style.maxWidth = `${colWidth}px`;
+        if (cloneThs[idx].classList?.contains(TITLE_COLUMN_CLASS)) {
+          cloneThs[idx].style.transform = scrollLeft > 0 ? `translate3d(${scrollLeft}px, 0, 0)` : "";
+        } else if (cloneThs[idx].style?.transform) {
+          cloneThs[idx].style.transform = "";
+        }
+        totalWidth += colWidth;
+      }
+      floatingTheadTable.style.width = `${totalWidth}px`;
+      floatingTheadShell.style.left = `${wrapRect.left}px`;
+      floatingTheadShell.style.width = `${wrapRect.width}px`;
+      floatingTheadTrack.style.transform = `translate3d(${-scrollLeft}px, 0, 0)`;
+      floatingTheadShell.hidden = false;
+    }
+
+    function captureGroupedFocusState() {
+      const active = document.activeElement;
+      if (!active) {
+        return null;
+      }
+      if (groupedThead && typeof groupedThead.contains === "function" && groupedThead.contains(active)) {
+        const sortBtn = active.closest?.("button[data-column]");
+        if (sortBtn) {
+          return {
+            container: "thead",
+            column: String(sortBtn.dataset?.column || ""),
+          };
+        }
+        return null;
+      }
+      if (!groupedTbody || typeof groupedTbody.contains !== "function" || !groupedTbody.contains(active)) {
+        return null;
+      }
+      const actionBtn = active.closest?.("button[data-action]");
+      if (!actionBtn) {
+        return null;
+      }
+      const rowEl = actionBtn.closest?.("tr");
+      const renderedRows = typeof groupedTbody.querySelectorAll === "function"
+        ? Array.from(groupedTbody.querySelectorAll("tr"))
+        : [];
+      const rowIndex = rowEl ? renderedRows.indexOf(rowEl) : -1;
+      return {
+        container: "tbody",
+        action: String(actionBtn.dataset?.action || ""),
+        rowKey: String(actionBtn.dataset?.rowKey || ""),
+        filmTitle: String(actionBtn.dataset?.filmTitle || rowEl?.querySelector?.(".film-cell-title")?.textContent?.trim() || ""),
+        key: String(actionBtn.dataset?.key || ""),
+        cinemaName: String(actionBtn.dataset?.cinemaName || ""),
+        showtimeScope: String(actionBtn.dataset?.showtimeScope || ""),
+        controlPosition: String(actionBtn.dataset?.controlPosition || ""),
+        rowIndex: rowIndex >= 0 ? rowIndex : 0,
+      };
+    }
+
+    function findGroupedFocusTarget(state) {
+      if (!state || activeViewMode === "full") {
+        return null;
+      }
+      if (state.container === "thead") {
+        if (!groupedThead || typeof groupedThead.querySelectorAll !== "function") {
+          return null;
+        }
+        const sortBtns = Array.from(groupedThead.querySelectorAll("button[data-column]"));
+        return sortBtns.find((btn) => String(btn.dataset?.column || "") === state.column) || null;
+      }
+      if (state.container !== "tbody" || !groupedTbody || typeof groupedTbody.querySelectorAll !== "function") {
+        return null;
+      }
+      const buttons = Array.from(groupedTbody.querySelectorAll("button[data-action]"));
+      const matchesRow = (btn) => {
+        if (state.rowKey && btn.dataset?.rowKey === state.rowKey) return true;
+        if (state.filmTitle && btn.dataset?.filmTitle === state.filmTitle) return true;
+        return false;
+      };
+
+      let match = null;
+      if (state.action === "toggle-showtimes") {
+        if (state.key && state.showtimeScope) {
+          match = buttons.find(
+            (btn) => btn.dataset?.action === "toggle-showtimes"
+              && btn.dataset?.key === state.key
+              && btn.dataset?.showtimeScope === state.showtimeScope
+          );
+        }
+        if (!match && state.key) {
+          match = buttons.find(
+            (btn) => btn.dataset?.action === "toggle-showtimes" && btn.dataset?.key === state.key
+          );
+        }
+        if (!match && state.cinemaName) {
+          match = buttons.find(
+            (btn) => btn.dataset?.action === "toggle-showtimes"
+              && matchesRow(btn)
+              && btn.dataset?.cinemaName === state.cinemaName
+          );
+        }
+        if (!match) {
+          match = buttons.find(
+            (btn) => btn.dataset?.action === "toggle-cinemas" && matchesRow(btn)
+          );
+        }
+      } else if (state.action === "toggle-cinemas") {
+        if (state.controlPosition === "top" || state.controlPosition === "bottom") {
+          match = buttons.find(
+            (btn) => btn.dataset?.action === "toggle-cinemas"
+              && btn.dataset?.rowKey === state.rowKey
+              && btn.dataset?.controlPosition === state.controlPosition
+          );
+        }
+        if (!match && state.rowKey) {
+          match = buttons.find(
+            (btn) => btn.dataset?.action === "toggle-cinemas" && btn.dataset?.rowKey === state.rowKey
+          );
+        }
+        if (!match && state.filmTitle) {
+          match = buttons.find(
+            (btn) => btn.dataset?.action === "toggle-cinemas" && btn.dataset?.filmTitle === state.filmTitle
+          );
+        }
+      } else if (state.action) {
+        if (state.rowKey) {
+          match = buttons.find(
+            (btn) => btn.dataset?.action === state.action && btn.dataset?.rowKey === state.rowKey
+          );
+        }
+        if (!match && state.filmTitle) {
+          match = buttons.find(
+            (btn) => btn.dataset?.action === state.action && btn.dataset?.filmTitle === state.filmTitle
+          );
+        }
+      }
+
+      if (!match) {
+        match = buttons.find((btn) => matchesRow(btn));
+      }
+
+      if (!match) {
+        if (filteredEmptyState && !filteredEmptyState.hidden && emptyResetButton) {
+          return emptyResetButton;
+        }
+        const renderedRows = Array.from(groupedTbody.querySelectorAll("tr"));
+        const matchingRow = renderedRows.find((tr) => {
+          const titleText = (tr.querySelector?.(".film-cell-title")?.textContent || "").trim();
+          return Boolean(state.filmTitle && titleText === state.filmTitle);
+        });
+        if (matchingRow) {
+          matchingRow.setAttribute?.("tabindex", "-1");
+          return matchingRow;
+        }
+        if (renderedRows.length) {
+          const fallbackRow = renderedRows[Math.min(state.rowIndex || 0, renderedRows.length - 1)];
+          const fallbackBtn = fallbackRow?.querySelector?.("button[data-action]");
+          if (fallbackBtn) {
+            return fallbackBtn;
+          }
+          if (fallbackRow) {
+            fallbackRow.setAttribute?.("tabindex", "-1");
+            return fallbackRow;
+          }
+        }
+      }
+      return match || null;
+    }
+
+    function focusElementWithoutScroll(element) {
+      if (!element || typeof element.focus !== "function") {
+        return false;
+      }
+      if (element.hidden || element.closest?.("[hidden]")) {
+        return false;
+      }
+      const scrollX = window.scrollX || 0;
+      const scrollY = window.scrollY || 0;
+      try {
+        element.focus({ preventScroll: true });
+      } catch (error) {
+        element.focus();
+      }
+      if (
+        typeof window.scrollTo === "function" &&
+        ((window.scrollX || 0) !== scrollX || (window.scrollY || 0) !== scrollY)
+      ) {
+        window.scrollTo(scrollX, scrollY);
+      }
+      return true;
+    }
+
+    function restoreGroupedFocusState(state) {
+      const target = findGroupedFocusTarget(state);
+      if (target) {
+        focusElementWithoutScroll(target);
+      }
+    }
+
+    function updateStickyShadow() {
+      if (!stickyControls || stickyControls.id !== "sticky-controls" || !stickyControls.classList) {
+        return;
+      }
+      const rect = stickyControls.getBoundingClientRect?.();
+      if (!rect) return;
+      stickyControls.classList.toggle("is-stuck", rect.top <= 1 && (window.scrollY || 0) > 10);
+    }
+
+    function renderOrSyncGroupedHeader() {
+      if (!groupedThead) {
+        return;
+      }
+      const defs = GROUPED_COLUMNS[activeViewMode] || GROUPED_COLUMNS.compact;
+      const existingThs = typeof groupedThead.querySelectorAll === "function"
+        ? Array.from(groupedThead.querySelectorAll("th"))
+        : [];
+      const existingButtons = typeof groupedThead.querySelectorAll === "function"
+        ? Array.from(groupedThead.querySelectorAll("button[data-column]"))
+        : [];
+      const expectedButtonCount = defs.reduce((sum, def) => sum + 1 + def.subSorts.length, 0);
+      if (existingThs.length !== defs.length || existingButtons.length !== expectedButtonCount) {
+        groupedThead.innerHTML = renderGroupedHeaderHtml();
+        return;
+      }
+      for (let idx = 0; idx < defs.length; idx += 1) {
+        const def = defs[idx];
+        const th = existingThs[idx];
+        const primaryDir = sortDirectionForColumn(def.primary);
+        const activeSub = def.subSorts.find((subIdx) => sortState.column === subIdx);
+        const thAriaSort = primaryDir !== "none" ? primaryDir : activeSub !== undefined ? sortState.direction : "none";
+        th.setAttribute("aria-sort", thAriaSort);
+      }
+      for (const button of existingButtons) {
+        const colIndex = Number(button.dataset?.column);
+        const dir = sortDirectionForColumn(colIndex);
+        if (button.dataset) {
+          button.dataset.sortDir = dir;
+        }
+        button.setAttribute("data-sort-dir", dir);
+        button.setAttribute("aria-pressed", dir !== "none" ? "true" : "false");
+      }
+    }
+
+    function renderEnhancedView(visibleCount, queryLower) {
+      if (!hasEnhancedUi()) {
+        return;
+      }
+      const previousFocus = activeViewMode === "full" ? null : captureGroupedFocusState();
+      syncEnhancedControlsUi();
+      if (filteredEmptyState && filteredEmptyState.id === "filtered-empty-state") {
+        filteredEmptyState.hidden = !(tbody.rows.length > 0 && visibleCount === 0 && !isUnavailableRankingView);
+      }
+      if (activeViewMode === "full") {
+        syncVisibleShowtimeGroupHeights();
+      } else {
+        const defs = GROUPED_COLUMNS[activeViewMode] || GROUPED_COLUMNS.compact;
+        if (groupedColgroup) {
+          groupedColgroup.innerHTML = defs.map((col) => `<col style="width: ${col.width};">`).join("");
+        }
+        renderOrSyncGroupedHeader();
+        const visibleRows = allRows().filter((row) => !row.hidden);
+        const expansionStats = { expandableCount: 0, expandedCount: 0 };
+        groupedTbody.innerHTML = visibleRows
+          .map((row, index) => renderGroupedRowHtml(row, index, queryLower, expansionStats))
+          .join("");
+        syncExpandAllButtonState(expansionStats.expandableCount, expansionStats.expandedCount);
+        if (previousFocus) {
+          restoreGroupedFocusState(previousFocus);
+        }
+      }
+      syncStickyMetrics();
+      syncFloatingHeader();
+    }
+
+    function setViewMode(mode) {
+      if (!VALID_VIEW_MODES.includes(mode) || mode === activeViewMode) {
+        return;
+      }
+      activeViewMode = mode;
+      writeStoredViewMode(mode);
+      updateFilter();
+    }
+
+    function tagDefaultRankOrder() {
+      allRows().forEach((row, index) => {
+        if (row.dataset) {
+          row.dataset.rankIndex = String(index);
+          const title = (row.cells?.[0]?.textContent || "").trim();
+          const year = (row.cells?.[5]?.textContent || "").trim();
+          row.dataset.rowKey = `${title}::${year}::${index}`;
+        }
+      });
+    }
+
+    function restoreDefaultRankOrder() {
+      const rows = allRows();
+      rows.sort((rowA, rowB) => Number(rowA.dataset?.rankIndex ?? 0) - Number(rowB.dataset?.rankIndex ?? 0));
+      if (typeof tbody.append === "function" && rows.length) {
+        tbody.append(...rows);
+      }
+      resetSortState();
+    }
+
+    function clearAllUserFilters() {
+      const city = distanceStateCity();
+      if (searchInput) searchInput.value = "";
+      if (showtimeStart) showtimeStart.value = "";
+      if (showtimeEnd) showtimeEnd.value = "";
+      onlyCinemasWithDistance = false;
+      onlyCinemasWithoutDistance = false;
+      sortCinemasByDistance = false;
+      onlyCinemasWithAddress = false;
+      onlyCinemasWithoutAddress = false;
+      showCinemaAddresses = false;
+      const hadProvince = includeProvince;
+      const hadOrigin = Boolean(currentUserOrigin());
+      includeProvince = false;
+      writeStoredBoolean(ONLY_CINEMAS_WITH_DISTANCE_STORAGE_KEY, false, city);
+      writeStoredBoolean(ONLY_CINEMAS_WITHOUT_DISTANCE_STORAGE_KEY, false, city);
+      writeStoredBoolean(SORT_CINEMAS_BY_DISTANCE_STORAGE_KEY, false, city);
+      writeStoredBoolean(ONLY_CINEMAS_WITH_ADDRESS_STORAGE_KEY, false, city);
+      writeStoredBoolean(ONLY_CINEMAS_WITHOUT_ADDRESS_STORAGE_KEY, false, city);
+      writeStoredBoolean(SHOW_CINEMA_ADDRESSES_STORAGE_KEY, false);
+      writeStoredBoolean(INCLUDE_PROVINCE_STORAGE_KEY, false, city);
+      restoreDefaultRankOrder();
+      syncDistanceControlValues();
+      if (hadOrigin) {
+        removeUserOrigin();
+      } else if (hadProvince) {
+        loadCity(activeCity || DEFAULT_CITY);
+      } else {
+        updateFilter();
+      }
     }
 
     function resetSortState() {
@@ -1209,22 +2238,26 @@
       for (const cell of headerCells) {
         cell.setAttribute("aria-sort", "none");
       }
-      headerCells[columnIndex].setAttribute("aria-sort", direction);
+      headerCells[columnIndex]?.setAttribute("aria-sort", direction);
       for (const button of sortButtons) {
         button.setAttribute("aria-pressed", "false");
       }
-      sortButtons[columnIndex].setAttribute("aria-pressed", "true");
+      sortButtons[columnIndex]?.setAttribute("aria-pressed", "true");
     }
 
-    function sortBy(columnIndex, sortType) {
+    function sortBy(columnIndex, sortType, explicitDirection = null) {
+      const colDef = CANONICAL_COLUMNS[columnIndex];
+      const resolvedSortType = sortType || colDef?.sortType || "text";
       const nextDirection =
-        sortState.column === columnIndex && sortState.direction === "ascending"
-          ? "descending"
-          : "ascending";
+        explicitDirection === "ascending" || explicitDirection === "descending"
+          ? explicitDirection
+          : sortState.column === columnIndex && sortState.direction === "ascending"
+            ? "descending"
+            : "ascending";
       sortState = { column: columnIndex, direction: nextDirection };
       const rows = allRows();
       rows.sort((rowA, rowB) => {
-        const result = compareRows(rowA, rowB, columnIndex, sortType);
+        const result = compareRows(rowA, rowB, columnIndex, resolvedSortType);
         return nextDirection === "ascending" ? result : -result;
       });
       tbody.append(...rows);
@@ -1480,33 +2513,52 @@
     }
 
     function ensureAggregateToggleUI() {
-      if (!statusElement || typeof document.createElement !== "function") {
+      if (!statusElement) {
         return;
       }
       if (!aggregateToggleContainer) {
-        injectAggregateToggleStyles();
-        aggregateToggleContainer = document.createElement("div");
-        aggregateToggleContainer.id = "aggregate-toggle-container";
-        aggregateToggleContainer.className = "aggregate-toggle-container";
+        const existingContainer = document.getElementById("aggregate-toggle-container");
+        if (existingContainer && existingContainer.id === "aggregate-toggle-container") {
+          aggregateToggleContainer = existingContainer;
+          aggregateToggleMessage = document.getElementById("aggregate-toggle-message");
+          aggregateToggleButton = document.getElementById("aggregate-toggle-button");
+          if (aggregateToggleButton && !aggregateToggleButton.dataset?.cfrAggregateBound) {
+            if (aggregateToggleButton.dataset) {
+              aggregateToggleButton.dataset.cfrAggregateBound = "1";
+            }
+            aggregateToggleButton.addEventListener("click", () => {
+              showAggregateRows = !showAggregateRows;
+              updateAggregateToggleUI();
+              updateFilter();
+            });
+          }
+        } else if (typeof document.createElement === "function") {
+          injectAggregateToggleStyles();
+          aggregateToggleContainer = document.createElement("div");
+          aggregateToggleContainer.id = "aggregate-toggle-container";
+          aggregateToggleContainer.className = "aggregate-toggle-container";
 
-        aggregateToggleMessage = document.createElement("p");
-        aggregateToggleMessage.id = "aggregate-toggle-message";
-        aggregateToggleMessage.className = "aggregate-toggle-message";
+          aggregateToggleMessage = document.createElement("p");
+          aggregateToggleMessage.id = "aggregate-toggle-message";
+          aggregateToggleMessage.className = "aggregate-toggle-message";
 
-        aggregateToggleButton = document.createElement("button");
-        aggregateToggleButton.id = "aggregate-toggle-button";
-        aggregateToggleButton.type = "button";
-        aggregateToggleButton.className = "aggregate-toggle-button";
-        aggregateToggleButton.addEventListener("click", () => {
-          showAggregateRows = !showAggregateRows;
-          updateAggregateToggleUI();
-          updateFilter();
-        });
+          aggregateToggleButton = document.createElement("button");
+          aggregateToggleButton.id = "aggregate-toggle-button";
+          aggregateToggleButton.type = "button";
+          aggregateToggleButton.className = "aggregate-toggle-button";
+          aggregateToggleButton.addEventListener("click", () => {
+            showAggregateRows = !showAggregateRows;
+            updateAggregateToggleUI();
+            updateFilter();
+          });
 
-        aggregateToggleContainer.append(aggregateToggleMessage, aggregateToggleButton);
-        statusElement.insertAdjacentElement("afterend", aggregateToggleContainer);
+          aggregateToggleContainer.append(aggregateToggleMessage, aggregateToggleButton);
+          statusElement.insertAdjacentElement("afterend", aggregateToggleContainer);
+        }
       }
-      aggregateToggleContainer.hidden = !hideAggregateOnlyRowsByDefault;
+      if (aggregateToggleContainer) {
+        aggregateToggleContainer.hidden = !hideAggregateOnlyRowsByDefault;
+      }
       updateAggregateToggleUI();
     }
 
@@ -1570,7 +2622,9 @@
       subtitleElement.textContent = payload.subtitle || `Guida alla programmazione dei film in uscita nelle sale cinematografiche di ${cityLabel}.`;
       updatedElement.textContent = `Aggiornata il ${formatUpdatedAt(payload.updated_at)} - ${movies.length} film`;
       const sorted = sortedMovies(movies);
+      resetRowExpansions();
       tbody.innerHTML = sorted.map(movieRow).join("");
+      tagDefaultRankOrder();
       const hideAggregates = shouldHideAggregateOnlyRows(sorted, payload.metadata || {}, scope);
       hideAggregateOnlyRowsByDefault = hideAggregates;
       showAggregateRows = false;
@@ -1603,7 +2657,9 @@
       titleElement.textContent = staticSnapshot.title;
       subtitleElement.textContent = staticSnapshot.subtitle;
       updatedElement.textContent = staticSnapshot.updated;
+      resetRowExpansions();
       tbody.innerHTML = staticSnapshot.rowsHtml;
+      tagDefaultRankOrder();
       searchInput.value = "";
       activeCity = staticSnapshot.city;
       citySelect.value = staticSnapshot.city;
@@ -1625,6 +2681,7 @@
       titleElement.textContent = `Classifica film - ${cityLabel}`;
       subtitleElement.textContent = message;
       updatedElement.textContent = "Classifica non disponibile - 0 film";
+      resetRowExpansions();
       tbody.innerHTML = "";
       searchInput.value = "";
       activeCity = city;
@@ -1754,7 +2811,153 @@
     syncDistanceControlValues();
 
     if (typeof window.addEventListener === "function") {
-      window.addEventListener("resize", syncVisibleShowtimeGroupHeights);
+      window.addEventListener("resize", () => {
+        syncVisibleShowtimeGroupHeights();
+        syncStickyMetrics();
+        syncFloatingHeader();
+      });
+      window.addEventListener("scroll", () => {
+        updateStickyShadow();
+        syncFloatingHeader();
+      }, { passive: true });
+    }
+
+    if (hasEnhancedUi()) {
+      ensureMobileSortOptions();
+      if (cityFilter && !cityFilter.value) {
+        cityFilter.value = cityLabels[activeCity] || "Roma";
+      }
+      for (const button of modeButtons) {
+        button.addEventListener("click", () => {
+          setViewMode(button.dataset.mode);
+        });
+      }
+      if (toggleExpandAllButton && toggleExpandAllButton.id === "toggle-expand-all") {
+        toggleExpandAllButton.addEventListener("click", () => {
+          allRowsExpanded = !expandAllEffectiveExpanded;
+          clearSectionExpansionSets();
+          updateFilter();
+        });
+      }
+      if (advancedFiltersToggle && advancedFiltersToggle.id === "advanced-filters-toggle" && advancedFiltersPanel) {
+        advancedFiltersToggle.addEventListener("click", () => {
+          const nextOpen = advancedFiltersPanel.hidden;
+          advancedFiltersPanel.hidden = !nextOpen;
+          advancedFiltersToggle.setAttribute("aria-expanded", nextOpen ? "true" : "false");
+          syncStickyMetrics();
+          syncFloatingHeader();
+        });
+      }
+      const handleDelegatedSortClick = (event) => {
+        const button = event.target?.closest?.("button[data-column]");
+        if (!button) return;
+        sortBy(Number(button.dataset.column), button.dataset.sortType || CANONICAL_COLUMNS[Number(button.dataset.column)]?.sortType || "text");
+      };
+      groupedThead?.addEventListener("click", handleDelegatedSortClick);
+      floatingTheadContent?.addEventListener("click", handleDelegatedSortClick);
+      groupedTbody?.addEventListener("click", (event) => {
+        const button = event.target?.closest?.("button[data-action]");
+        if (!button) return;
+        const action = button.dataset.action;
+        const rowKey = button.dataset.rowKey;
+        if (action === "toggle-cinemas" && rowKey) {
+          toggleSectionExpanded(rowKey, expandedCinemaKeys, collapsedCinemaKeys);
+          updateFilter();
+        } else if (action === "toggle-plot" && rowKey) {
+          toggleSectionExpanded(rowKey, expandedPlotKeys, collapsedPlotKeys);
+          updateFilter();
+        } else if (action === "toggle-cast" && rowKey) {
+          toggleSectionExpanded(rowKey, expandedCastKeys, collapsedCastKeys);
+          updateFilter();
+        } else if (action === "toggle-showtimes") {
+          const key = button.dataset.key;
+          if (!key) return;
+          toggleSectionExpanded(key, expandedShowtimeKeys, collapsedShowtimeKeys);
+          updateFilter();
+        }
+      });
+      activeChipsContainer?.addEventListener("click", (event) => {
+        const button = event.target?.closest?.("button[data-clear-chip]");
+        if (!button) return;
+        const key = button.dataset.clearChip;
+        const city = distanceStateCity();
+        if (key === "search") {
+          if (searchInput) searchInput.value = "";
+          updateFilter();
+        } else if (key === "showtimes") {
+          if (showtimeStart) showtimeStart.value = "";
+          if (showtimeEnd) showtimeEnd.value = "";
+          updateFilter();
+        } else if (key === "origin") {
+          removeUserOrigin();
+        } else if (key === "sort-dist") {
+          if (sortDistanceCheckbox) sortDistanceCheckbox.checked = false;
+          updateDistanceToggleState();
+        } else if (key === "with-dist") {
+          if (onlyDistanceCheckbox) onlyDistanceCheckbox.checked = false;
+          updateDistanceToggleState("with");
+        } else if (key === "without-dist") {
+          if (onlyWithoutDistanceCheckbox) onlyWithoutDistanceCheckbox.checked = false;
+          updateDistanceToggleState("without");
+        } else if (key === "show-addr") {
+          if (showAddressCheckbox) showAddressCheckbox.checked = false;
+          updateDistanceToggleState();
+        } else if (key === "with-addr") {
+          if (onlyWithAddressCheckbox) onlyWithAddressCheckbox.checked = false;
+          updateDistanceToggleState("address-with");
+        } else if (key === "without-addr") {
+          if (onlyWithoutAddressCheckbox) onlyWithoutAddressCheckbox.checked = false;
+          updateDistanceToggleState("address-without");
+        } else if (key === "province") {
+          if (includeProvinceCheckbox) includeProvinceCheckbox.checked = false;
+          writeStoredBoolean(INCLUDE_PROVINCE_STORAGE_KEY, false, city);
+          updateDistanceToggleState("scope");
+        } else if (key === "sort") {
+          restoreDefaultRankOrder();
+          updateFilter();
+        }
+      });
+      resetAllFiltersButton?.addEventListener("click", clearAllUserFilters);
+      emptyResetButton?.addEventListener("click", clearAllUserFilters);
+      mobileSortSelect?.addEventListener("change", () => {
+        const val = String(mobileSortSelect.value || "").trim();
+        if (!val) {
+          restoreDefaultRankOrder();
+          updateFilter();
+          return;
+        }
+        const [colStr, explicitDir] = val.split(":");
+        const colIndex = Number(colStr);
+        const colDef = CANONICAL_COLUMNS[colIndex];
+        if (!colDef) return;
+        const direction =
+          explicitDir === "ascending" || explicitDir === "descending"
+            ? explicitDir
+            : colDef.defaultDirection || "ascending";
+        sortBy(colIndex, colDef.sortType, direction);
+      });
+      if (mobileSortDirectionButton && mobileSortDirectionButton.id === "mobile-sort-direction") {
+        mobileSortDirectionButton.addEventListener("click", () => {
+          if (sortState.column === null) {
+            return;
+          }
+          const colDef = CANONICAL_COLUMNS[sortState.column];
+          if (!colDef) {
+            return;
+          }
+          const nextDirection = sortState.direction === "ascending" ? "descending" : "ascending";
+          sortBy(colDef.index, colDef.sortType, nextDirection);
+        });
+      }
+      tableWrap?.addEventListener("scroll", syncFloatingHeader, { passive: true });
+      if (typeof ResizeObserver === "function") {
+        const observer = new ResizeObserver(() => {
+          syncStickyMetrics();
+          syncFloatingHeader();
+        });
+        if (stickyControls && stickyControls.id === "sticky-controls") observer.observe(stickyControls);
+        if (tableWrap && tableWrap.id === "table-wrap") observer.observe(tableWrap);
+      }
     }
 
     citySelect.addEventListener("change", () => {
@@ -1767,7 +2970,11 @@
     if (cityFilter) {
       cityFilter.addEventListener("focus", () => {
         openCityResults();
-        renderCityResults(cityFilter.value);
+        const currentLabel = cityLabels[activeCity] || "";
+        const initialQuery = currentLabel && cityFilter.value.trim().toLocaleLowerCase("it-IT") === currentLabel.toLocaleLowerCase("it-IT")
+          ? ""
+          : cityFilter.value;
+        renderCityResults(initialQuery);
       });
       cityFilter.addEventListener("input", (event) => {
         renderCityResults(event.target.value);
@@ -1809,6 +3016,7 @@
       }
     });
 
+    tagDefaultRankOrder();
     loadApiVersion();
     loadCityCatalog();
     if (storedUserOrigin || needsApiRankingDataForAddressOptions()) {
