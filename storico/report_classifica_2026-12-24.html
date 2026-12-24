@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Confronto classifica</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f7f8fb;
+      --panel: #ffffff;
+      --ink: #18202a;
+      --muted: #5c6875;
+      --line: #d8dee8;
+      --accent: #2d6cdf;
+      --accent-soft: #eaf2ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.45;
+    }
+    main {
+      width: min(1180px, calc(100% - 32px));
+      margin: 24px auto 44px;
+    }
+    header {
+      margin-bottom: 18px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 30px;
+      line-height: 1.15;
+    }
+    .meta {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 18px 0;
+      flex-wrap: wrap;
+    }
+    .search {
+      width: min(520px, 100%);
+      min-height: 42px;
+      padding: 9px 12px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--panel);
+      color: var(--ink);
+      font: inherit;
+    }
+    .search:focus {
+      border-color: var(--accent);
+      outline: 2px solid rgba(45, 108, 223, 0.16);
+    }
+    .counter {
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .toggle {
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--panel);
+      color: var(--ink);
+      font-size: 14px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .toggle input {
+      width: 16px;
+      height: 16px;
+      margin: 0;
+      accent-color: var(--accent);
+    }
+    .section-button {
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--panel);
+      color: var(--ink);
+      font: inherit;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .section-button:hover, .section-button:focus {
+      border-color: var(--accent);
+      outline: 2px solid rgba(45, 108, 223, 0.16);
+    }
+    .actions, .summary-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0;
+    }
+    .actions a, .summary-card {
+      min-height: 38px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--panel);
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .actions a:hover, .actions a:focus, .summary-card:hover, .summary-card:focus {
+      border-color: var(--accent);
+      outline: 2px solid rgba(45, 108, 223, 0.16);
+    }
+    .summary-card strong {
+      min-width: 28px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #10233f;
+      text-align: center;
+    }
+    .diff-section {
+      margin: 10px 0;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      box-shadow: 0 8px 24px rgba(24, 32, 42, 0.06);
+      overflow: hidden;
+    }
+    summary {
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 16px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    summary strong {
+      flex: 0 0 auto;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    ul {
+      margin: 0;
+      padding: 0 16px 16px 34px;
+    }
+    li {
+      margin: 8px 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .empty {
+      color: var(--muted);
+    }
+    li[hidden], .diff-section[hidden] {
+      display: none;
+    }
+    @media (max-width: 700px) {
+      main {
+        width: calc(100% - 20px);
+        margin-top: 14px;
+      }
+      h1 { font-size: 23px; }
+      summary {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 4px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Confronto classifica</h1>
+      <p class="meta">Generato il 24/12/2026 02:43</p>
+      <p class="meta">Precedente: classifica_film_2026-12-23.csv - Attuale: classifica_film_2026-12-24.csv</p>
+    </header>
+    <nav class="actions" aria-label="Collegamenti report">
+      <a href="../index.html">Home</a>
+      <a href="classifica_film_2026-12-23.csv">CSV precedente</a>
+      <a href="classifica_film_2026-12-24.csv">CSV attuale</a>
+    </nav>
+    <div class="toolbar">
+      <input class="search" id="diff-search" type="search" placeholder="Cerca nei cambi" autocomplete="off">
+      <label class="toggle">
+        <input id="toggle-unchanged" type="checkbox">
+        <span>Mostra invariati</span>
+      </label>
+      <button class="section-button" id="toggle-sections" type="button" aria-expanded="true">Chiudi sezioni</button>
+      <span class="counter" id="diff-counter"></span>
+    </div>
+    <nav class="summary-grid" aria-label="Sezioni">
+      <a class="summary-card" href="#section-0">
+        <span>Nuovi film</span>
+        <strong>0</strong>
+      </a><a class="summary-card" href="#section-1">
+        <span>Film usciti</span>
+        <strong>38</strong>
+      </a><a class="summary-card" href="#section-2">
+        <span>Saliti in classifica</span>
+        <strong>10</strong>
+      </a><a class="summary-card" href="#section-3">
+        <span>Scesi in classifica</span>
+        <strong>0</strong>
+      </a><a class="summary-card" href="#section-4">
+        <span>Variazioni punteggio</span>
+        <strong>0</strong>
+      </a><a class="summary-card" href="#section-5">
+        <span>Cambi cinema</span>
+        <strong>1</strong>
+      </a><a class="summary-card" href="#section-6">
+        <span>Cambi orari</span>
+        <strong>6</strong>
+      </a><a class="summary-card" href="#section-7">
+        <span>Invariati</span>
+        <strong>0</strong>
+      </a>
+    </nav>
+    <section>
+      <details class="diff-section" id="section-0" data-section-title="nuovi film" open>
+        <summary>
+          <span>Nuovi film</span>
+          <strong data-count-label>0 voci</strong>
+        </summary>
+        <ul>
+          <li class="empty">Nessuno</li>
+        </ul>
+      </details><details class="diff-section" id="section-1" data-section-title="film usciti" open>
+        <summary>
+          <span>Film usciti</span>
+          <strong data-count-label>38 voci</strong>
+        </summary>
+        <ul>
+          <li data-filter-text="#1 l&#x27;essere amato (4,20)">#1 L&#x27;ESSERE AMATO (4,20)</li>
+<li data-filter-text="#2 vampyr (4,20)">#2 VAMPYR (4,20)</li>
+<li data-filter-text="#3 look back (4,07)">#3 LOOK BACK (4,07)</li>
+<li data-filter-text="#4 la tomba delle lucciole (4,04)">#4 LA TOMBA DELLE LUCCIOLE (4,04)</li>
+<li data-filter-text="#5 il corsetto (3,94)">#5 IL CORSETTO (3,94)</li>
+<li data-filter-text="#6 wild horse nine (3,90)">#6 WILD HORSE NINE (3,90)</li>
+<li data-filter-text="#7 minotaur (3,86)">#7 MINOTAUR (3,86)</li>
+<li data-filter-text="#8 la gradiva (3,79)">#8 LA GRADIVA (3,79)</li>
+<li data-filter-text="#9 fjord (3,65)">#9 FJORD (3,65)</li>
+<li data-filter-text="#10 club kid (3,63)">#10 CLUB KID (3,63)</li>
+<li data-filter-text="#11 kiki - consegne a domicilio (3,63)">#11 KIKI - CONSEGNE A DOMICILIO (3,63)</li>
+<li data-filter-text="#12 la ballata del re delle api (3,63)">#12 LA BALLATA DEL RE DELLE API (3,63)</li>
+<li data-filter-text="#13 i swear - è più forte di me (3,56)">#13 I SWEAR - È PIÙ FORTE DI ME (3,56)</li>
+<li data-filter-text="#15 una notte d&#x27;estate - gloria (3,56)">#15 UNA NOTTE D&#x27;ESTATE - GLORIA (3,56)</li>
+<li data-filter-text="#17 è andata così (3,54)">#17 È ANDATA COSÌ (3,54)</li>
+<li data-filter-text="#19 radio praga - le onde della libertà (3,49)">#19 RADIO PRAGA - LE ONDE DELLA LIBERTÀ (3,49)</li>
+<li data-filter-text="#20 dio ride (3,46)">#20 DIO RIDE (3,46)</li>
+<li data-filter-text="#21 exit 8 (3,39)">#21 EXIT 8 (3,39)</li>
+<li data-filter-text="#22 la gabbianella e il gatto (3,38)">#22 LA GABBIANELLA E IL GATTO (3,38)</li>
+<li data-filter-text="#23 scrooge e gli spiriti del natale (3,35)">#23 SCROOGE E GLI SPIRITI DEL NATALE (3,35)</li>
+<li data-filter-text="#24 il gatto col cappello (3,34)">#24 IL GATTO COL CAPPELLO (3,34)</li>
+<li data-filter-text="#25 l&#x27;estranea (3,33)">#25 L&#x27;ESTRANEA (3,33)</li>
+<li data-filter-text="#26 se domani non torno (3,31)">#26 SE DOMANI NON TORNO (3,31)</li>
+<li data-filter-text="#27 a christmas carol (3,28)">#27 A CHRISTMAS CAROL (3,28)</li>
+<li data-filter-text="#28 amistad (3,28)">#28 AMISTAD (3,28)</li>
+<li data-filter-text="#30 butterfly jam (3,25)">#30 BUTTERFLY JAM (3,25)</li>
+<li data-filter-text="#31 mustang (3,18)">#31 MUSTANG (3,18)</li>
+<li data-filter-text="#33 hunger games - l&#x27;alba sulla mietitura (3,14)">#33 HUNGER GAMES - L&#x27;ALBA SULLA MIETITURA (3,14)</li>
+<li data-filter-text="#34 hexe - il regno delle streghe (3,10)">#34 HEXE - IL REGNO DELLE STREGHE (3,10)</li>
+<li data-filter-text="#35 il padrone di casa (3,00)">#35 IL PADRONE DI CASA (3,00)</li>
+<li data-filter-text="#38 la notte delle fragole (2,87)">#38 LA NOTTE DELLE FRAGOLE (2,87)</li>
+<li data-filter-text="#39 un tranquillo funerale di famiglia (2,86)">#39 UN TRANQUILLO FUNERALE DI FAMIGLIA (2,86)</li>
+<li data-filter-text="#40 ti presento i fotter (2,79)">#40 TI PRESENTO I FOTTER (2,79)</li>
+<li data-filter-text="#42 il caso marie-claire (2,72)">#42 IL CASO MARIE-CLAIRE (2,72)</li>
+<li data-filter-text="#43 il rumore delle cose nuove (2,57)">#43 IL RUMORE DELLE COSE NUOVE (2,57)</li>
+<li data-filter-text="#45 il mio nemico immaginario (2,00)">#45 IL MIO NEMICO IMMAGINARIO (2,00)</li>
+<li data-filter-text="#47 fuksas - da tutta la vita (0,00)">#47 FUKSAS - DA TUTTA LA VITA (0,00)</li>
+<li data-filter-text="#48 il re dei re - la più grande storia mai raccontata (0,00)">#48 IL RE DEI RE - LA PIÙ GRANDE STORIA MAI RACCONTATA (0,00)</li>
+        </ul>
+      </details><details class="diff-section" id="section-2" data-section-title="saliti in classifica" open>
+        <summary>
+          <span>Saliti in classifica</span>
+          <strong data-count-label>10 voci</strong>
+        </summary>
+        <ul>
+          <li data-filter-text="succederà questa notte: #14 -&gt; #1 (3,56)">SUCCEDERÀ QUESTA NOTTE: #14 -&gt; #1 (3,56)</li>
+<li data-filter-text="il canto della foresta: #16 -&gt; #2 (3,55)">IL CANTO DELLA FORESTA: #16 -&gt; #2 (3,55)</li>
+<li data-filter-text="il fuoco che ti porti dentro: #18 -&gt; #3 (3,49)">IL FUOCO CHE TI PORTI DENTRO: #18 -&gt; #3 (3,49)</li>
+<li data-filter-text="dune - parte tre: #29 -&gt; #4 (3,27)">DUNE - PARTE TRE: #29 -&gt; #4 (3,27)</li>
+<li data-filter-text="la venere elettrica: #32 -&gt; #5 (3,17)">LA VENERE ELETTRICA: #32 -&gt; #5 (3,17)</li>
+<li data-filter-text="storie parallele: #36 -&gt; #6 (2,99)">STORIE PARALLELE: #36 -&gt; #6 (2,99)</li>
+<li data-filter-text="un talento per il crimine: #37 -&gt; #7 (2,96)">UN TALENTO PER IL CRIMINE: #37 -&gt; #7 (2,96)</li>
+<li data-filter-text="avengers - doomsday: #41 -&gt; #8 (2,74)">AVENGERS - DOOMSDAY: #41 -&gt; #8 (2,74)</li>
+<li data-filter-text="nella gioia e nel dolore: #44 -&gt; #9 (2,41)">NELLA GIOIA E NEL DOLORE: #44 -&gt; #9 (2,41)</li>
+<li data-filter-text="discover rome: #46 -&gt; #10 (0,00)">DISCOVER ROME: #46 -&gt; #10 (0,00)</li>
+        </ul>
+      </details><details class="diff-section" id="section-3" data-section-title="scesi in classifica" open>
+        <summary>
+          <span>Scesi in classifica</span>
+          <strong data-count-label>0 voci</strong>
+        </summary>
+        <ul>
+          <li class="empty">Nessuno</li>
+        </ul>
+      </details><details class="diff-section" id="section-4" data-section-title="variazioni punteggio" open>
+        <summary>
+          <span>Variazioni punteggio</span>
+          <strong data-count-label>0 voci</strong>
+        </summary>
+        <ul>
+          <li class="empty">Nessuno</li>
+        </ul>
+      </details><details class="diff-section" id="section-5" data-section-title="cambi cinema" open>
+        <summary>
+          <span>Cambi cinema</span>
+          <strong data-count-label>1 voce</strong>
+        </summary>
+        <ul>
+          <li data-filter-text="il canto della foresta: cinema dei piccoli -&gt; cinema dei piccoli | cinema troisi">IL CANTO DELLA FORESTA: CINEMA Dei Piccoli -&gt; CINEMA Dei Piccoli | CINEMA Troisi</li>
+        </ul>
+      </details><details class="diff-section" id="section-6" data-section-title="cambi orari" open>
+        <summary>
+          <span>Cambi orari</span>
+          <strong data-count-label>6 voci</strong>
+        </summary>
+        <ul>
+          <li data-filter-text="il canto della foresta: 19:10 -&gt; 19:10 | 16:30">IL CANTO DELLA FORESTA: 19:10 -&gt; 19:10 | 16:30</li>
+<li data-filter-text="dune - parte tre: 15:00, 17:50, 20:40, 21:30, 22:30 | 18:10, 20:30 | 17:30, 18:30, 21:15 | 15:00, 17:50, 20:40, 22:20 | 18:40, 21:30 | vo: 14:00, 16:40, 19:15, 22:00 | 15:20, 18:10, 20:45 | 16:30, 18:15, 20:30 | 15:30, 18:30, 21:30 | 18:10 | 15:30 | vo: 18:30, 21:30 | 16:00 | vo: 18:45, 21:45 | 15:45, 18:30, 21:30 | 17:00, 21:15 | 16:00, 19:00, 22:00 | vo: 21:30 | 16:00, 19:00, 22:00 | 15:00 | vo: 18:00, 21:00 | vo: 15:45, 18:40, 21:30 | 15:45, 18:30, 21:15 | 15:30, 18:30, 21:30 | 14:50, 18:10, 21:30 | 11:00, 14:10, 16:05, 17:30, 18:25, 20:50, 21:55, 23:50 | 16:00, 19:00, 21:45 | vo: 13:00, 18:30, 21:30 | 14:00, 15:10, 16:30, 17:40, 19:00, 20:20, 21:00, 22:10 | vo: 19:30 | 10:20, 13:10, 14:00, 15:10, 16:40, 17:40, 19:00, 19:30, 20:10, 21:00, 22:30, 23:00 | vo: 11:20 | 10:20, 13:10, 14:00, 16:30, 17:40, 20:20, 22:10, 23:40 | vo: 11:20 | 10:20, 15:10, 17:40, 19:00, 21:00, 22:30 | vo: 11:20 -&gt; 15:00, 17:50, 20:40, 21:30, 22:30 | 18:10, 20:30 | 17:30, 18:30, 21:15 | 15:00, 17:50, 20:40, 22:20 | 18:40, 21:30 | vo: 14:00, 16:40, 19:15, 22:00 | 15:20, 18:10, 20:45 | 16:30, 18:15, 20:30 | 15:30, 18:30, 21:30 | 18:10, 18:25 | vo: 12:20 | 15:30 | vo: 18:30, 21:30 | 16:00 | vo: 18:45, 21:45 | 15:45, 18:30, 21:30 | 17:00, 21:15 | 16:00, 19:00, 22:00 | vo: 21:30 | 16:00, 19:00, 22:00 | 15:00 | vo: 18:00, 21:00 | vo: 15:45, 18:40, 21:30 | 15:45, 18:30, 21:15 | 15:30, 18:30, 21:30 | 14:50, 18:10, 21:30 | 11:00, 14:10, 16:05, 17:30, 18:25, 20:50, 21:55, 23:50 | 16:00, 19:00, 21:45 | vo: 13:00, 18:30, 21:30, 11:00, 13:45 | 14:00, 15:10, 16:30, 17:40, 19:00, 20:20, 21:00, 22:10 | vo: 19:30 | 10:20, 13:10, 14:00, 15:10, 16:40, 17:40, 19:00, 19:30, 20:10, 21:00, 22:30, 23:00 | vo: 11:20 | 10:20, 13:10, 14:00, 16:30, 17:40, 20:20, 22:10, 23:40 | vo: 11:20 | 10:20, 15:10, 17:40, 19:00, 21:00, 22:30 | vo: 11:20">DUNE - PARTE TRE: 15:00, 17:50, 20:40, 21:30, 22:30 | 18:10, 20:30 | 17:30, 18:30, 21:15 | 15:00, 17:50, 20:40, 22:20 | 18:40, 21:30 | VO: 14:00, 16:40, 19:15, 22:00 | 15:20, 18:10, 20:45 | 16:30, 18:15, 20:30 | 15:30, 18:30, 21:30 | 18:10 | 15:30 | VO: 18:30, 21:30 | 16:00 | VO: 18:45, 21:45 | 15:45, 18:30, 21:30 | 17:00, 21:15 | 16:00, 19:00, 22:00 | VO: 21:30 | 16:00, 19:00, 22:00 | 15:00 | VO: 18:00, 21:00 | VO: 15:45, 18:40, 21:30 | 15:45, 18:30, 21:15 | 15:30, 18:30, 21:30 | 14:50, 18:10, 21:30 | 11:00, 14:10, 16:05, 17:30, 18:25, 20:50, 21:55, 23:50 | 16:00, 19:00, 21:45 | VO: 13:00, 18:30, 21:30 | 14:00, 15:10, 16:30, 17:40, 19:00, 20:20, 21:00, 22:10 | VO: 19:30 | 10:20, 13:10, 14:00, 15:10, 16:40, 17:40, 19:00, 19:30, 20:10, 21:00, 22:30, 23:00 | VO: 11:20 | 10:20, 13:10, 14:00, 16:30, 17:40, 20:20, 22:10, 23:40 | VO: 11:20 | 10:20, 15:10, 17:40, 19:00, 21:00, 22:30 | VO: 11:20 -&gt; 15:00, 17:50, 20:40, 21:30, 22:30 | 18:10, 20:30 | 17:30, 18:30, 21:15 | 15:00, 17:50, 20:40, 22:20 | 18:40, 21:30 | VO: 14:00, 16:40, 19:15, 22:00 | 15:20, 18:10, 20:45 | 16:30, 18:15, 20:30 | 15:30, 18:30, 21:30 | 18:10, 18:25 | VO: 12:20 | 15:30 | VO: 18:30, 21:30 | 16:00 | VO: 18:45, 21:45 | 15:45, 18:30, 21:30 | 17:00, 21:15 | 16:00, 19:00, 22:00 | VO: 21:30 | 16:00, 19:00, 22:00 | 15:00 | VO: 18:00, 21:00 | VO: 15:45, 18:40, 21:30 | 15:45, 18:30, 21:15 | 15:30, 18:30, 21:30 | 14:50, 18:10, 21:30 | 11:00, 14:10, 16:05, 17:30, 18:25, 20:50, 21:55, 23:50 | 16:00, 19:00, 21:45 | VO: 13:00, 18:30, 21:30, 11:00, 13:45 | 14:00, 15:10, 16:30, 17:40, 19:00, 20:20, 21:00, 22:10 | VO: 19:30 | 10:20, 13:10, 14:00, 15:10, 16:40, 17:40, 19:00, 19:30, 20:10, 21:00, 22:30, 23:00 | VO: 11:20 | 10:20, 13:10, 14:00, 16:30, 17:40, 20:20, 22:10, 23:40 | VO: 11:20 | 10:20, 15:10, 17:40, 19:00, 21:00, 22:30 | VO: 11:20</li>
+<li data-filter-text="la venere elettrica: 21:20 -&gt; 21:20, 14:30, 16:50">LA VENERE ELETTRICA: 21:20 -&gt; 21:20, 14:30, 16:50</li>
+<li data-filter-text="un talento per il crimine: 16:15, 18:30, 21:40 | 15:00, 16:40, 19:15 | 16:00, 18:15, 21:00 | 15:30, 19:30 | vo: 17:30, 21:30 | 17:40 | vo: 21:30 | 16:00, 18:10, 20:20 | vo: 22:30 | 15:10 | vo: 21:10 | 16:30, 18:45 | vo: 21:00 | 15:45, 22:15 | 14:05, 19:40, 22:40 | 11:10, 13:50, 19:40 | 11:10, 13:10, 22:40 -&gt; 16:15, 18:30, 21:40 | 15:00, 16:40, 19:15, 17:10 | 16:00, 18:15, 21:00 | 15:30, 19:30 | vo: 17:30, 21:30 | 17:40 | vo: 21:30 | 16:00, 18:10, 20:20 | vo: 22:30 | 15:10 | vo: 21:10 | 16:30, 18:45 | vo: 21:00 | 15:45, 22:15 | 14:05, 19:40, 22:40 | 11:10, 13:50, 19:40 | 11:10, 13:10, 22:40">UN TALENTO PER IL CRIMINE: 16:15, 18:30, 21:40 | 15:00, 16:40, 19:15 | 16:00, 18:15, 21:00 | 15:30, 19:30 | VO: 17:30, 21:30 | 17:40 | VO: 21:30 | 16:00, 18:10, 20:20 | VO: 22:30 | 15:10 | VO: 21:10 | 16:30, 18:45 | VO: 21:00 | 15:45, 22:15 | 14:05, 19:40, 22:40 | 11:10, 13:50, 19:40 | 11:10, 13:10, 22:40 -&gt; 16:15, 18:30, 21:40 | 15:00, 16:40, 19:15, 17:10 | 16:00, 18:15, 21:00 | 15:30, 19:30 | VO: 17:30, 21:30 | 17:40 | VO: 21:30 | 16:00, 18:10, 20:20 | VO: 22:30 | 15:10 | VO: 21:10 | 16:30, 18:45 | VO: 21:00 | 15:45, 22:15 | 14:05, 19:40, 22:40 | 11:10, 13:50, 19:40 | 11:10, 13:10, 22:40</li>
+<li data-filter-text="avengers - doomsday: 15:00, 16:00, 17:00, 18:00, 19:15, 20:30, 21:30, 22:30 | vo: 21:00 | 15:30, 16:30, 17:30, 18:15, 19:30, 21:00, 21:20 | vo: 18:00, 21:10 | 17:30, 20:30 | 15:00, 16:00, 17:20, 18:15, 20:30, 21:30, 22:40 | 14:00, 16:00, 18:45, 21:15 | vo: 13:15, 14:00, 14:30, 16:00, 16:30, 17:15, 18:45, 19:15, 21:30, 22:00 | 15:00, 18:00, 21:00 | 16:30, 17:30, 18:16, 20:30, 20:45 | 15:30, 18:45, 20:30, 22:00 | 15:30, 18:30, 21:30 | 21:35 | 15:30 | vo: 18:30, 21:30 | 15:30, 18:20, 21:15 | 15:15, 18:00, 21:00 | 15:30, 16:00, 18:30, 19:15, 21:30, 22:30 | vo: 15:45, 17:00, 18:45, 20:15, 21:45 | 15:30, 18:30, 21:30 | 16:00, 18:45, 21:30 | 15:30, 17:00, 20:15, 21:30 | vo: 18:30 | 11:00, 12:40, 13:40, 14:40, 16:20, 17:20, 18:20, 20:00, 21:00, 22:00, 23:40 | 10:40, 11:00, 11:20, 11:40, 12:35, 13:10, 13:40, 14:00, 14:05, 14:15, 14:40, 15:00, 15:10, 15:20, 15:50, 16:15, 16:40, 16:50, 17:05, 17:20, 17:45, 18:00, 18:20, 18:40, 19:00, 19:25, 19:35, 19:55, 20:05, 20:10, 20:30, 21:00 | 15:30, 17:30, 18:45, 20:30, 22:00 | 14:30, 15:30, 16:10, 17:20, 18:20, 19:20, 20:00, 20:40, 21:20, 21:50, 22:20, 23:10, 23:50 | vo: 16:50, 14:50, 18:40 | 10:40, 12:30, 13:00, 13:30, 14:30, 15:30, 16:10, 16:30, 16:50, 17:20, 18:10, 18:20, 19:20, 20:00, 20:20, 20:40, 21:20, 21:50, 22:10, 22:20, 22:40, 23:10, 23:30, 23:50 | vo: 11:40, 11:00, 14:50, 18:40 | 10:40, 12:20, 13:30, 14:30, 15:10, 15:30, 16:10, 17:20, 18:20, 19:20, 20:00, 20:40, 21:00, 21:20, 21:50, 22:20, 23:10, 23:50 | vo: 11:40, 11:00, 14:50, 18:40 | 09:00, 09:40, 10:40, 12:30, 13:30, 14:00, 14:30, 16:10, 17:20, 18:20, 20:00, 20:40, 21:20, 22:20, 23:50 | vo: 11:00 -&gt; 15:00, 16:00, 17:00, 18:00, 19:15, 20:30, 21:30, 22:30 | vo: 21:00 | 15:30, 16:30, 17:30, 18:15, 19:30, 21:00, 21:20 | vo: 18:00, 21:10 | 17:30, 20:30 | 15:00, 16:00, 17:20, 18:15, 20:30, 21:30, 22:40 | 14:00, 16:00, 18:45, 21:15 | vo: 13:15, 14:00, 14:30, 16:00, 16:30, 17:15, 18:45, 19:15, 21:30, 22:00 | 15:00, 18:00, 21:00 | 16:30, 17:30, 18:16, 20:30, 20:45 | 15:30, 18:45, 20:30, 22:00 | 15:30, 18:30, 21:30 | 21:35, 15:10 | vo: 18:35 | 15:30 | vo: 18:30, 21:30 | 15:30, 18:20, 21:15 | 15:15, 18:00, 21:00 | 15:30, 16:00, 18:30, 19:15, 21:30, 22:30 | vo: 15:45, 17:00, 18:45, 20:15, 21:45 | 15:30, 18:30, 21:30 | 16:00, 18:45, 21:30 | 15:30, 17:00, 20:15, 21:30 | vo: 18:30 | 11:00, 12:40, 13:40, 14:40, 16:20, 17:20, 18:20, 20:00, 21:00, 22:00, 23:40 | 10:40, 11:00, 11:20, 11:40, 12:35, 13:10, 13:40, 14:00, 14:05, 14:15, 14:40, 15:00, 15:10, 15:20, 15:50, 16:15, 16:40, 16:50, 17:05, 17:20, 17:45, 18:00, 18:20, 18:40, 19:00, 19:25, 19:35, 19:55, 20:05, 20:10, 20:30, 21:00 | 15:30, 17:30, 18:45, 20:30, 22:00 | 14:30, 15:30, 16:10, 17:20, 18:20, 19:20, 20:00, 20:40, 21:20, 21:50, 22:20, 23:10, 23:50 | vo: 16:50, 14:50, 18:40 | 10:40, 12:30, 13:00, 13:30, 14:30, 15:30, 16:10, 16:30, 16:50, 17:20, 18:10, 18:20, 19:20, 20:00, 20:20, 20:40, 21:20, 21:50, 22:10, 22:20, 22:40, 23:10, 23:30, 23:50 | vo: 11:40, 11:00, 14:50, 18:40 | 10:40, 12:20, 13:30, 14:30, 15:10, 15:30, 16:10, 17:20, 18:20, 19:20, 20:00, 20:40, 21:00, 21:20, 21:50, 22:20, 23:10, 23:50 | vo: 11:40, 11:00, 14:50, 18:40 | 09:00, 09:40, 10:40, 12:30, 13:30, 14:00, 14:30, 16:10, 17:20, 18:20, 20:00, 20:40, 21:20, 22:20, 23:50 | vo: 11:00">AVENGERS - DOOMSDAY: 15:00, 16:00, 17:00, 18:00, 19:15, 20:30, 21:30, 22:30 | VO: 21:00 | 15:30, 16:30, 17:30, 18:15, 19:30, 21:00, 21:20 | VO: 18:00, 21:10 | 17:30, 20:30 | 15:00, 16:00, 17:20, 18:15, 20:30, 21:30, 22:40 | 14:00, 16:00, 18:45, 21:15 | VO: 13:15, 14:00, 14:30, 16:00, 16:30, 17:15, 18:45, 19:15, 21:30, 22:00 | 15:00, 18:00, 21:00 | 16:30, 17:30, 18:16, 20:30, 20:45 | 15:30, 18:45, 20:30, 22:00 | 15:30, 18:30, 21:30 | 21:35 | 15:30 | VO: 18:30, 21:30 | 15:30, 18:20, 21:15 | 15:15, 18:00, 21:00 | 15:30, 16:00, 18:30, 19:15, 21:30, 22:30 | VO: 15:45, 17:00, 18:45, 20:15, 21:45 | 15:30, 18:30, 21:30 | 16:00, 18:45, 21:30 | 15:30, 17:00, 20:15, 21:30 | VO: 18:30 | 11:00, 12:40, 13:40, 14:40, 16:20, 17:20, 18:20, 20:00, 21:00, 22:00, 23:40 | 10:40, 11:00, 11:20, 11:40, 12:35, 13:10, 13:40, 14:00, 14:05, 14:15, 14:40, 15:00, 15:10, 15:20, 15:50, 16:15, 16:40, 16:50, 17:05, 17:20, 17:45, 18:00, 18:20, 18:40, 19:00, 19:25, 19:35, 19:55, 20:05, 20:10, 20:30, 21:00 | 15:30, 17:30, 18:45, 20:30, 22:00 | 14:30, 15:30, 16:10, 17:20, 18:20, 19:20, 20:00, 20:40, 21:20, 21:50, 22:20, 23:10, 23:50 | VO: 16:50, 14:50, 18:40 | 10:40, 12:30, 13:00, 13:30, 14:30, 15:30, 16:10, 16:30, 16:50, 17:20, 18:10, 18:20, 19:20, 20:00, 20:20, 20:40, 21:20, 21:50, 22:10, 22:20, 22:40, 23:10, 23:30, 23:50 | VO: 11:40, 11:00, 14:50, 18:40 | 10:40, 12:20, 13:30, 14:30, 15:10, 15:30, 16:10, 17:20, 18:20, 19:20, 20:00, 20:40, 21:00, 21:20, 21:50, 22:20, 23:10, 23:50 | VO: 11:40, 11:00, 14:50, 18:40 | 09:00, 09:40, 10:40, 12:30, 13:30, 14:00, 14:30, 16:10, 17:20, 18:20, 20:00, 20:40, 21:20, 22:20, 23:50 | VO: 11:00 -&gt; 15:00, 16:00, 17:00, 18:00, 19:15, 20:30, 21:30, 22:30 | VO: 21:00 | 15:30, 16:30, 17:30, 18:15, 19:30, 21:00, 21:20 | VO: 18:00, 21:10 | 17:30, 20:30 | 15:00, 16:00, 17:20, 18:15, 20:30, 21:30, 22:40 | 14:00, 16:00, 18:45, 21:15 | VO: 13:15, 14:00, 14:30, 16:00, 16:30, 17:15, 18:45, 19:15, 21:30, 22:00 | 15:00, 18:00, 21:00 | 16:30, 17:30, 18:16, 20:30, 20:45 | 15:30, 18:45, 20:30, 22:00 | 15:30, 18:30, 21:30 | 21:35, 15:10 | VO: 18:35 | 15:30 | VO: 18:30, 21:30 | 15:30, 18:20, 21:15 | 15:15, 18:00, 21:00 | 15:30, 16:00, 18:30, 19:15, 21:30, 22:30 | VO: 15:45, 17:00, 18:45, 20:15, 21:45 | 15:30, 18:30, 21:30 | 16:00, 18:45, 21:30 | 15:30, 17:00, 20:15, 21:30 | VO: 18:30 | 11:00, 12:40, 13:40, 14:40, 16:20, 17:20, 18:20, 20:00, 21:00, 22:00, 23:40 | 10:40, 11:00, 11:20, 11:40, 12:35, 13:10, 13:40, 14:00, 14:05, 14:15, 14:40, 15:00, 15:10, 15:20, 15:50, 16:15, 16:40, 16:50, 17:05, 17:20, 17:45, 18:00, 18:20, 18:40, 19:00, 19:25, 19:35, 19:55, 20:05, 20:10, 20:30, 21:00 | 15:30, 17:30, 18:45, 20:30, 22:00 | 14:30, 15:30, 16:10, 17:20, 18:20, 19:20, 20:00, 20:40, 21:20, 21:50, 22:20, 23:10, 23:50 | VO: 16:50, 14:50, 18:40 | 10:40, 12:30, 13:00, 13:30, 14:30, 15:30, 16:10, 16:30, 16:50, 17:20, 18:10, 18:20, 19:20, 20:00, 20:20, 20:40, 21:20, 21:50, 22:10, 22:20, 22:40, 23:10, 23:30, 23:50 | VO: 11:40, 11:00, 14:50, 18:40 | 10:40, 12:20, 13:30, 14:30, 15:10, 15:30, 16:10, 17:20, 18:20, 19:20, 20:00, 20:40, 21:00, 21:20, 21:50, 22:20, 23:10, 23:50 | VO: 11:40, 11:00, 14:50, 18:40 | 09:00, 09:40, 10:40, 12:30, 13:30, 14:00, 14:30, 16:10, 17:20, 18:20, 20:00, 20:40, 21:20, 22:20, 23:50 | VO: 11:00</li>
+<li data-filter-text="nella gioia e nel dolore: 15:15, 18:00, 21:00, 22:30 | 16:00, 18:30, 21:00 | 16:00, 18:40, 21:20 | 16:00, 18:30, 20:55 | 15:00, 17:20, 20:00 | 14:00, 16:45, 19:15, 21:45 | 16:55, 19:15, 21:35 | 16:00, 18:25, 20:50 | 15:45, 18:15, 21:30 | 16:00, 17:45, 18:30, 21:00 | 15:00, 16:20, 19:00, 20:20, 21:30 | 16:00, 18:40, 20:30, 21:15 | 15:00, 16:30, 19:00, 21:20 | 15:10, 18:35, 21:25 | 16:15, 18:55, 20:30, 21:30 | 16:00, 18:40, 21:15 | 16:00, 18:45, 21:45 | 15:30, 18:10, 20:45 | 15:15, 16:30, 17:45, 19:00, 20:15, 21:30 | 16:00, 18:45, 21:30, 22:30 | 16:00, 18:45, 21:30, 22:30 | 16:00, 18:45, 21:30 | 16:00, 18:45, 21:30 | 14:10, 17:20, 20:30 | 12:00, 14:50, 16:25, 18:40, 19:30, 20:40, 21:50, 23:30 | 16:00, 18:45, 21:30 | 16:00, 18:45, 21:15 | 15:00, 18:10, 21:30 | 11:30, 15:30, 18:10, 21:30 | 11:30, 15:00, 18:10, 21:30 | 11:30, 14:50, 18:10, 21:30 -&gt; 15:15, 18:00, 21:00, 22:30 | 16:00, 18:30, 21:00 | 16:00, 18:40, 21:20 | 16:00, 18:30, 20:55 | 15:00, 17:20, 20:00 | 14:00, 16:45, 19:15, 21:45 | 16:55, 19:15, 21:35 | 16:00, 18:25, 20:50 | 15:45, 18:15, 21:30 | 16:00, 17:45, 18:30, 21:00 | 15:00, 16:20, 19:00, 20:20, 21:30 | 16:00, 18:40, 20:30, 21:15 | 15:00, 16:30, 19:00, 21:20 | 15:10, 18:35, 21:25, 12:10, 15:35 | 16:15, 18:55, 20:30, 21:30 | 16:00, 18:40, 21:15 | 16:00, 18:45, 21:45 | 15:30, 18:10, 20:45 | 15:15, 16:30, 17:45, 19:00, 20:15, 21:30 | 16:00, 18:45, 21:30, 22:30 | 16:00, 18:45, 21:30, 22:30 | 16:00, 18:45, 21:30 | 16:00, 18:45, 21:30 | 14:10, 17:20, 20:30 | 12:00, 14:50, 16:25, 18:40, 19:30, 20:40, 21:50, 23:30 | 16:00, 18:45, 21:30 | 16:00, 18:45, 21:15 | 15:00, 18:10, 21:30 | 11:30, 15:30, 18:10, 21:30 | 11:30, 15:00, 18:10, 21:30 | 11:30, 14:50, 18:10, 21:30">NELLA GIOIA E NEL DOLORE: 15:15, 18:00, 21:00, 22:30 | 16:00, 18:30, 21:00 | 16:00, 18:40, 21:20 | 16:00, 18:30, 20:55 | 15:00, 17:20, 20:00 | 14:00, 16:45, 19:15, 21:45 | 16:55, 19:15, 21:35 | 16:00, 18:25, 20:50 | 15:45, 18:15, 21:30 | 16:00, 17:45, 18:30, 21:00 | 15:00, 16:20, 19:00, 20:20, 21:30 | 16:00, 18:40, 20:30, 21:15 | 15:00, 16:30, 19:00, 21:20 | 15:10, 18:35, 21:25 | 16:15, 18:55, 20:30, 21:30 | 16:00, 18:40, 21:15 | 16:00, 18:45, 21:45 | 15:30, 18:10, 20:45 | 15:15, 16:30, 17:45, 19:00, 20:15, 21:30 | 16:00, 18:45, 21:30, 22:30 | 16:00, 18:45, 21:30, 22:30 | 16:00, 18:45, 21:30 | 16:00, 18:45, 21:30 | 14:10, 17:20, 20:30 | 12:00, 14:50, 16:25, 18:40, 19:30, 20:40, 21:50, 23:30 | 16:00, 18:45, 21:30 | 16:00, 18:45, 21:15 | 15:00, 18:10, 21:30 | 11:30, 15:30, 18:10, 21:30 | 11:30, 15:00, 18:10, 21:30 | 11:30, 14:50, 18:10, 21:30 -&gt; 15:15, 18:00, 21:00, 22:30 | 16:00, 18:30, 21:00 | 16:00, 18:40, 21:20 | 16:00, 18:30, 20:55 | 15:00, 17:20, 20:00 | 14:00, 16:45, 19:15, 21:45 | 16:55, 19:15, 21:35 | 16:00, 18:25, 20:50 | 15:45, 18:15, 21:30 | 16:00, 17:45, 18:30, 21:00 | 15:00, 16:20, 19:00, 20:20, 21:30 | 16:00, 18:40, 20:30, 21:15 | 15:00, 16:30, 19:00, 21:20 | 15:10, 18:35, 21:25, 12:10, 15:35 | 16:15, 18:55, 20:30, 21:30 | 16:00, 18:40, 21:15 | 16:00, 18:45, 21:45 | 15:30, 18:10, 20:45 | 15:15, 16:30, 17:45, 19:00, 20:15, 21:30 | 16:00, 18:45, 21:30, 22:30 | 16:00, 18:45, 21:30, 22:30 | 16:00, 18:45, 21:30 | 16:00, 18:45, 21:30 | 14:10, 17:20, 20:30 | 12:00, 14:50, 16:25, 18:40, 19:30, 20:40, 21:50, 23:30 | 16:00, 18:45, 21:30 | 16:00, 18:45, 21:15 | 15:00, 18:10, 21:30 | 11:30, 15:30, 18:10, 21:30 | 11:30, 15:00, 18:10, 21:30 | 11:30, 14:50, 18:10, 21:30</li>
+        </ul>
+      </details><details class="diff-section" id="section-7" data-section-title="invariati" data-unchanged-section="true">
+        <summary>
+          <span>Invariati</span>
+          <strong data-count-label>0 voci</strong>
+        </summary>
+        <ul>
+          <li class="empty">Nessuno</li>
+        </ul>
+      </details>
+    </section>
+  </main>
+  <script>
+    const searchInput = document.getElementById("diff-search");
+    const toggleUnchanged = document.getElementById("toggle-unchanged");
+    const toggleSections = document.getElementById("toggle-sections");
+    const counter = document.getElementById("diff-counter");
+    const sections = Array.from(document.querySelectorAll(".diff-section"));
+
+    function countLabel(count) {
+      return count === 1 ? "1 voce" : `${count} voci`;
+    }
+
+    function visibleSectionsList() {
+      return sections.filter((section) => !section.hidden);
+    }
+
+    function updateSectionToggleLabel() {
+      const visibleSections = visibleSectionsList();
+      const allOpen = visibleSections.length > 0 && visibleSections.every((section) => section.open);
+      toggleSections.textContent = allOpen ? "Chiudi sezioni" : "Espandi sezioni";
+      toggleSections.setAttribute("aria-expanded", allOpen ? "true" : "false");
+    }
+
+    function updateFilter() {
+      const query = searchInput.value.trim().toLocaleLowerCase("it-IT");
+      let visibleRows = 0;
+      let totalRows = 0;
+      let visibleSections = 0;
+
+      for (const section of sections) {
+        const isUnchanged = section.dataset.unchangedSection === "true";
+        const showUnchanged = toggleUnchanged.checked || searchInput.value.trim();
+        if (isUnchanged && !showUnchanged) {
+          section.hidden = true;
+          continue;
+        }
+        const sectionTitle = section.dataset.sectionTitle || "";
+        const rows = Array.from(section.querySelectorAll("li:not(.empty)"));
+        const sectionMatches = !query || sectionTitle.includes(query);
+        let sectionVisibleRows = 0;
+        totalRows += rows.length;
+
+        for (const row of rows) {
+          const rowText = row.dataset.filterText || row.textContent.toLocaleLowerCase("it-IT");
+          const matches = sectionMatches || rowText.includes(query);
+          row.hidden = !matches;
+          if (matches) {
+            sectionVisibleRows += 1;
+            visibleRows += 1;
+          }
+        }
+
+        const hasRows = rows.length > 0;
+        section.hidden = hasRows ? sectionVisibleRows === 0 : !sectionMatches;
+        if (!section.hidden) visibleSections += 1;
+        const count = query ? sectionVisibleRows : rows.length;
+        const label = section.querySelector("[data-count-label]");
+        if (label) label.textContent = countLabel(count);
+      }
+
+      counter.textContent = `${visibleRows} di ${totalRows} voci in ${visibleSections} sezioni`;
+      updateSectionToggleLabel();
+    }
+
+    searchInput.addEventListener("input", updateFilter);
+    toggleUnchanged.addEventListener("change", updateFilter);
+    toggleSections.addEventListener("click", () => {
+      const visibleSections = visibleSectionsList();
+      const shouldOpen = visibleSections.some((section) => !section.open);
+      for (const section of visibleSections) section.open = shouldOpen;
+      updateSectionToggleLabel();
+    });
+    for (const section of sections) section.addEventListener("toggle", updateSectionToggleLabel);
+    updateFilter();
+  </script>
+</body>
+</html>
