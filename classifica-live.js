@@ -28,10 +28,13 @@
     const VALID_VIEW_MODES = ["compact", "standard", "full"];
     const COMPACT_CINEMA_LIMIT = 2;
     const STANDARD_CINEMA_LIMIT = 5;
+    const DUAL_CINEMA_TOGGLE_THRESHOLD = 6;
     const COMPACT_SHOWTIME_LIMIT = 6;
     const COMPACT_VO_LIMIT = 4;
     const COMPACT_PLOT_CHAR_LIMIT = 112;
     const COMPACT_CAST_VISIBLE_COUNT = 4;
+    const MOBILE_CARD_LAYOUT_QUERY = "(max-width: 680px), (orientation: landscape) and (max-width: 960px) and (max-height: 500px) and (hover: none) and (pointer: coarse)";
+    const SHORT_VIEWPORT_QUERY = "(max-width: 680px), (max-height: 500px)";
     const CANONICAL_COLUMNS = [
       { index: 0, label: "TITOLO", shortLabel: "Titolo", mobileLabel: "Titolo", sortType: "text", defaultDirection: "ascending" },
       { index: 1, label: "PUNTEGGIO", shortLabel: "Punteggio", mobileLabel: "Punteggio", sortType: "number", defaultDirection: "descending" },
@@ -99,12 +102,19 @@
     const advancedFiltersToggle = document.getElementById("advanced-filters-toggle");
     const advancedFiltersCount = document.getElementById("advanced-filters-count");
     const advancedFiltersPanel = document.getElementById("advanced-filters-panel");
+    const mobileDrawerControls = document.getElementById("mobile-drawer-controls");
+    const mobileSortActiveBadge = document.getElementById("mobile-sort-active-badge");
     const toggleExpandAllButton = document.getElementById("toggle-expand-all");
     const activeFiltersBar = document.getElementById("active-filters-bar");
     const activeChipsContainer = document.getElementById("active-chips");
     const resetAllFiltersButton = document.getElementById("reset-all-filters");
+    const mobileSortBar = document.getElementById("mobile-sort-bar");
     const mobileSortSelect = document.getElementById("mobile-sort-select");
     const mobileSortDirectionButton = document.getElementById("mobile-sort-direction");
+    const controlsPrimary = stickyControls?.querySelector?.(".controls-primary") || null;
+    const controlGroupShowtimes = stickyControls?.querySelector?.(".control-group--showtimes") || null;
+    const controlGroupActions = stickyControls?.querySelector?.(".control-group--actions") || null;
+    const viewModeSwitcher = stickyControls?.querySelector?.(".view-mode-switcher") || null;
     const floatingTheadShell = document.getElementById("floating-thead-shell");
     const floatingTheadTrack = document.getElementById("floating-thead-track");
     const floatingTheadTable = document.getElementById("floating-thead-table");
@@ -165,11 +175,22 @@
     let lastOriginRequestAt = 0;
     let activeViewMode = readStoredViewMode();
     let allRowsExpanded = false;
+    let fullMobileAllCollapsed = false;
     let expandAllEffectiveExpanded = false;
     let lastFloatingTheadTable = null;
     let lastFloatingTheadHtml = "";
+    let lastMobileCardLayout = false;
+    let mobileControlsPlaced = null;
+    let mediaListenersBound = false;
+    let isHandlingViewportTransition = false;
+    let pendingGroupedAction = null;
+    let lastGroupedPointerType = "";
+    let lastGroupedPointerAt = 0;
+    let lastVisibleFilmAnchor = null;
     const expandedCinemaKeys = new Set();
     const collapsedCinemaKeys = new Set();
+    const expandedDetailsKeys = new Set();
+    const collapsedDetailsKeys = new Set();
     const expandedPlotKeys = new Set();
     const collapsedPlotKeys = new Set();
     const expandedCastKeys = new Set();
@@ -179,6 +200,26 @@
 
     function hasEnhancedUi() {
       return Boolean(groupedTable && groupedTable.id === "classifica-grouped-table" && groupedTbody);
+    }
+
+    function matchesMediaQuery(query) {
+      return Boolean(typeof window.matchMedia === "function" && window.matchMedia(query)?.matches);
+    }
+
+    function isMobileCardLayout() {
+      return Boolean(hasEnhancedUi() && matchesMediaQuery(MOBILE_CARD_LAYOUT_QUERY));
+    }
+
+    function isStickyControlsDisabled() {
+      return matchesMediaQuery(SHORT_VIEWPORT_QUERY);
+    }
+
+    function isGroupedViewActive() {
+      return hasEnhancedUi() && (activeViewMode !== "full" || isMobileCardLayout());
+    }
+
+    function isMobileFullCardsActive() {
+      return hasEnhancedUi() && activeViewMode === "full" && isMobileCardLayout();
     }
 
     function readStoredViewMode() {
@@ -204,6 +245,8 @@
     function clearSectionExpansionSets() {
       expandedCinemaKeys.clear();
       collapsedCinemaKeys.clear();
+      expandedDetailsKeys.clear();
+      collapsedDetailsKeys.clear();
       expandedPlotKeys.clear();
       collapsedPlotKeys.clear();
       expandedCastKeys.clear();
@@ -214,16 +257,18 @@
 
     function resetRowExpansions() {
       allRowsExpanded = false;
+      fullMobileAllCollapsed = false;
       expandAllEffectiveExpanded = false;
+      lastVisibleFilmAnchor = null;
       clearSectionExpansionSets();
     }
 
-    function isSectionExpanded(key, expandedSet, collapsedSet) {
-      return allRowsExpanded ? !collapsedSet.has(key) : expandedSet.has(key);
+    function isSectionExpanded(key, expandedSet, collapsedSet, defaultExpanded = allRowsExpanded) {
+      return defaultExpanded ? !collapsedSet.has(key) : expandedSet.has(key);
     }
 
-    function toggleSectionExpanded(key, expandedSet, collapsedSet) {
-      if (allRowsExpanded) {
+    function toggleSectionExpanded(key, expandedSet, collapsedSet, defaultExpanded = allRowsExpanded) {
+      if (defaultExpanded) {
         if (collapsedSet.has(key)) {
           collapsedSet.delete(key);
         } else {
@@ -1216,7 +1261,7 @@
     }
 
     function syncVisibleShowtimeGroupHeights() {
-      if (hasEnhancedUi() && activeViewMode !== "full") {
+      if (isGroupedViewActive()) {
         return;
       }
       for (const row of allRows()) {
@@ -1489,8 +1534,10 @@
         return `<span class="meta">N.D.</span>`;
       }
       const ordered = prioritizeQueryMatchingGroups(groups, queryLower);
+      const isMobileFull = isMobileFullCardsActive();
       const initialLimit = activeViewMode === "compact" ? COMPACT_CINEMA_LIMIT : STANDARD_CINEMA_LIMIT;
-      const isExpanded = isSectionExpanded(rowKey, expandedCinemaKeys, collapsedCinemaKeys);
+      const defaultCinemaExpanded = isMobileFull ? !fullMobileAllCollapsed : allRowsExpanded;
+      const isExpanded = isSectionExpanded(rowKey, expandedCinemaKeys, collapsedCinemaKeys, defaultCinemaExpanded);
       const hasMore = ordered.length > initialLimit;
       if (stats && hasMore) {
         stats.expandableCount += 1;
@@ -1538,7 +1585,7 @@
         const label = isExpanded
           ? `Mostra meno cinema (${initialLimit} di ${ordered.length})`
           : `+ altri ${remaining} cinema${voHint}`;
-        const hasDualToggles = isExpanded && ordered.length >= 8;
+        const hasDualToggles = isExpanded && ordered.length >= DUAL_CINEMA_TOGGLE_THRESHOLD;
         const makeCinemaToggle = (position) =>
           `<button class="cinema-expand-btn" type="button" data-action="toggle-cinemas" data-row-key="${escapeHtml(rowKey)}" data-film-title="${escapeHtml(filmTitle)}" data-control-position="${position}" aria-expanded="${isExpanded ? "true" : "false"}">` +
           `${label}` +
@@ -1556,6 +1603,7 @@
     function renderGroupedRowHtml(row, rowIndex, queryLower, stats = null) {
       const rowKey = rowKeyFor(row, rowIndex);
       const isCompact = activeViewMode === "compact";
+      const isMobileCompact = isCompact && isMobileCardLayout();
       const titolo = cellPlainText(row, 0);
       const punteggio = cellPlainText(row, 1);
       const consigliato = cellPlainText(row, 2);
@@ -1576,8 +1624,8 @@
       const voPill = hasVo ? `<span class="film-vo-pill" title="Disponibile in versione originale">VO</span>` : "";
 
       const colFilm =
-        `<td>` +
-        `<div class="film-cell-sticky">` +
+        `<td class="cell-film">` +
+        `<div class="film-cell-sticky" data-row-key="${escapeHtml(rowKey)}">` +
         `<div class="film-cell-title">${escapeHtml(titolo)}</div>` +
         `<div class="film-cell-meta">${metaParts.join(" &middot; ")}${voPill}</div>` +
         `</div>` +
@@ -1590,8 +1638,44 @@
         `<div><span class="advice-badge ${adviceBadgeClass(consigliato)}">${escapeHtml(consigliato)}</span></div>` +
         `</td>`;
 
+      const colCinemas = `<td class="cell-cinemas">${renderGroupedCinemaCell(rowKey, titolo, groups, queryLower, stats)}</td>`;
+
+      if (isMobileCompact) {
+        const detailItems = [];
+        if (paesi !== "N.D.") {
+          detailItems.push(`<div class="film-detail-item"><span class="film-detail-label">Paesi:</span>${escapeHtml(paesi)}</div>`);
+        }
+        if (trama !== "N.D.") {
+          detailItems.push(`<div class="film-detail-item"><span class="film-detail-label">Trama:</span>${escapeHtml(trama).replace(/\n/g, "<br>")}</div>`);
+        }
+        if (regia !== "N.D.") {
+          detailItems.push(`<div class="film-detail-item"><span class="film-detail-label">Regia:</span>${escapeHtml(regia)}</div>`);
+        }
+        if (castText !== "N.D.") {
+          detailItems.push(`<div class="film-detail-item"><span class="film-detail-label">Cast:</span>${escapeHtml(castText)}</div>`);
+        }
+        const hasExtraDetails = detailItems.length > 0;
+        const detailsExpanded = hasExtraDetails && isSectionExpanded(rowKey, expandedDetailsKeys, collapsedDetailsKeys);
+        if (stats && hasExtraDetails) {
+          stats.expandableCount += 1;
+          if (detailsExpanded) stats.expandedCount += 1;
+        }
+        const detailsPanelId = `film-details-${rowIndex}`;
+        const detailsToggleHtml = hasExtraDetails
+          ? `<button class="inline-expand-btn film-details-toggle" type="button" data-action="toggle-details" data-row-key="${escapeHtml(rowKey)}" data-film-title="${escapeHtml(titolo)}" aria-expanded="${detailsExpanded ? "true" : "false"}" aria-controls="${detailsPanelId}">${detailsExpanded ? "Nascondi dettagli" : "Dettagli film"}</button>`
+          : "";
+        const detailsPanelHtml = hasExtraDetails && detailsExpanded
+          ? `<div class="film-details-panel" id="${detailsPanelId}">${detailItems.join("")}</div>`
+          : "";
+        const genreLine = genere !== "N.D." ? `<div class="genre-main">${escapeHtml(genere)}</div>` : "";
+        const colGenreCompact = genreLine || hasExtraDetails
+          ? `<td class="cell-genre">${genreLine}${detailsToggleHtml}${detailsPanelHtml}</td>`
+          : "";
+        return `<tr>${colFilm}${colScore}${colGenreCompact}${colCinemas}</tr>`;
+      }
+
       const colGenre =
-        `<td>` +
+        `<td class="cell-genre">` +
         `<div class="genre-main">${escapeHtml(genere)}</div>` +
         `<div class="country-sub">${escapeHtml(paesi)}</div>` +
         `</td>`;
@@ -1606,7 +1690,7 @@
       const plotToggle = plotNeedsToggle
         ? `<button class="inline-expand-btn" type="button" data-action="toggle-plot" data-row-key="${escapeHtml(rowKey)}" data-film-title="${escapeHtml(titolo)}" aria-expanded="${plotExpanded ? "true" : "false"}">${plotExpanded ? "Riduci" : "Leggi tutto"}</button>`
         : "";
-      const colPlot = `<td><p class="${plotCls}">${escapeHtml(trama).replace(/\n/g, "<br>")}</p>${plotToggle}</td>`;
+      const colPlot = `<td class="cell-plot"><p class="${plotCls}">${escapeHtml(trama).replace(/\n/g, "<br>")}</p>${plotToggle}</td>`;
 
       const castList = castText !== "N.D."
         ? castText.split(/\s*,\s*/).map((item) => item.trim()).filter(Boolean)
@@ -1624,13 +1708,12 @@
         ? `<button class="inline-expand-btn" type="button" data-action="toggle-cast" data-row-key="${escapeHtml(rowKey)}" data-film-title="${escapeHtml(titolo)}" aria-expanded="${castExpanded ? "true" : "false"}">${castExpanded ? "Riduci cast" : `+${castList.length - COMPACT_CAST_VISIBLE_COUNT} cast`}</button>`
         : "";
       const colCredits =
-        `<td>` +
+        `<td class="cell-credits">` +
         `<div class="director-line">${escapeHtml(regia)}</div>` +
         `<div class="cast-line">${escapeHtml(displayedCast)}</div>` +
         castToggle +
         `</td>`;
 
-      const colCinemas = `<td>${renderGroupedCinemaCell(rowKey, titolo, groups, queryLower, stats)}</td>`;
       return `<tr>${colFilm}${colScore}${colGenre}${colPlot}${colCredits}${colCinemas}</tr>`;
     }
 
@@ -1648,6 +1731,14 @@
       return count;
     }
 
+    function countActiveDrawerFilters() {
+      let count = countActiveAdvancedFilters();
+      if (isMobileCardLayout() && currentShowtimeRange().active) {
+        count += 1;
+      }
+      return count;
+    }
+
     function renderActiveFilterChips() {
       if (!activeFiltersBar || !activeChipsContainer) {
         return;
@@ -1658,24 +1749,24 @@
       const end = String(showtimeEnd?.value || "");
       const origin = currentUserOrigin();
 
-      if (query) chips.push({ key: "search", label: `Ricerca: "${query}"` });
+      if (query) chips.push({ key: "search", label: `Ricerca: "${query}"`, kind: "filter" });
       if (start || end) {
         const s = start ? `${start}:00` : "inizio";
         const e = end ? `${end}:00` : "fine";
-        chips.push({ key: "showtimes", label: `Orari: ${s} - ${e}` });
+        chips.push({ key: "showtimes", label: `Orari: ${s} - ${e}`, kind: "filter" });
       }
-      if (origin) chips.push({ key: "origin", label: `Da: ${origin}` });
-      if (origin && sortCinemasByDistance) chips.push({ key: "sort-dist", label: "Cinema per distanza" });
-      if (origin && onlyCinemasWithDistance) chips.push({ key: "with-dist", label: "Solo con distanza" });
-      if (origin && onlyCinemasWithoutDistance) chips.push({ key: "without-dist", label: "Solo senza distanza" });
-      if (showCinemaAddresses) chips.push({ key: "show-addr", label: "Indirizzi visibili" });
-      if (onlyCinemasWithAddress) chips.push({ key: "with-addr", label: "Solo con indirizzo" });
-      if (onlyCinemasWithoutAddress) chips.push({ key: "without-addr", label: "Solo senza indirizzo" });
-      if (includeProvince) chips.push({ key: "province", label: "Inclusa provincia" });
+      if (origin) chips.push({ key: "origin", label: `Da: ${origin}`, kind: "filter" });
+      if (origin && sortCinemasByDistance) chips.push({ key: "sort-dist", label: "Cinema per distanza", kind: "filter" });
+      if (origin && onlyCinemasWithDistance) chips.push({ key: "with-dist", label: "Solo con distanza", kind: "filter" });
+      if (origin && onlyCinemasWithoutDistance) chips.push({ key: "without-dist", label: "Solo senza distanza", kind: "filter" });
+      if (showCinemaAddresses) chips.push({ key: "show-addr", label: "Indirizzi visibili", kind: "filter" });
+      if (onlyCinemasWithAddress) chips.push({ key: "with-addr", label: "Solo con indirizzo", kind: "filter" });
+      if (onlyCinemasWithoutAddress) chips.push({ key: "without-addr", label: "Solo senza indirizzo", kind: "filter" });
+      if (includeProvince) chips.push({ key: "province", label: "Inclusa provincia", kind: "filter" });
       if (sortState.column !== null && CANONICAL_COLUMNS[sortState.column]) {
         const col = CANONICAL_COLUMNS[sortState.column];
         const arrow = sortState.direction === "ascending" ? "\u25B2" : "\u25BC";
-        chips.push({ key: "sort", label: `Ordine: ${col.shortLabel} ${arrow}` });
+        chips.push({ key: "sort", label: `Ordine: ${col.shortLabel} ${arrow}`, kind: "sort" });
       }
 
       if (!chips.length) {
@@ -1685,12 +1776,15 @@
       }
       activeFiltersBar.hidden = false;
       activeChipsContainer.innerHTML = chips
-        .map(
-          (chip) =>
-            `<span class="active-chip">${escapeHtml(chip.label)} ` +
-            `<button type="button" data-clear-chip="${escapeHtml(chip.key)}" aria-label="Rimuovi filtro ${escapeHtml(chip.label)}">&times;</button>` +
+        .map((chip) => {
+          const kindCls = chip.kind === "sort" ? " active-chip--sort" : " active-chip--filter";
+          const removeVerb = chip.kind === "sort" ? "Ripristina ordinamento" : "Rimuovi filtro";
+          return (
+            `<span class="active-chip${kindCls}">${escapeHtml(chip.label)} ` +
+            `<button type="button" data-clear-chip="${escapeHtml(chip.key)}" aria-label="${removeVerb} ${escapeHtml(chip.label)}">&times;</button>` +
             `</span>`
-        )
+          );
+        })
         .join("");
     }
 
@@ -1698,11 +1792,34 @@
       if (!toggleExpandAllButton || toggleExpandAllButton.id !== "toggle-expand-all") {
         return;
       }
-      if (activeViewMode === "full") {
+      const isMobileFull = isMobileFullCardsActive();
+      if (activeViewMode === "full" && !isMobileFull) {
         expandAllEffectiveExpanded = true;
         toggleExpandAllButton.disabled = true;
         toggleExpandAllButton.textContent = "Tutti espansi";
         toggleExpandAllButton.setAttribute("aria-pressed", "true");
+        return;
+      }
+      if (isMobileFull) {
+        if (expandableCount !== null && expandableCount === 0) {
+          expandAllEffectiveExpanded = true;
+          toggleExpandAllButton.disabled = true;
+          toggleExpandAllButton.textContent = "Tutti espansi";
+          toggleExpandAllButton.setAttribute("aria-pressed", "true");
+          return;
+        }
+        let effectiveExpanded = !fullMobileAllCollapsed;
+        if (expandableCount !== null && expandedCount !== null && expandableCount > 0) {
+          if (expandedCount === 0) {
+            effectiveExpanded = false;
+          } else if (expandedCount === expandableCount) {
+            effectiveExpanded = true;
+          }
+        }
+        expandAllEffectiveExpanded = effectiveExpanded;
+        toggleExpandAllButton.disabled = false;
+        toggleExpandAllButton.textContent = effectiveExpanded ? "Comprimi tutti" : "Espandi tutti";
+        toggleExpandAllButton.setAttribute("aria-pressed", effectiveExpanded ? "true" : "false");
         return;
       }
       let effectiveExpanded = allRowsExpanded;
@@ -1787,21 +1904,117 @@
       }
     }
 
+    function syncMobileControlsPlacement(mobileCards) {
+      if (mobileControlsPlaced === mobileCards) {
+        return;
+      }
+      if (
+        !controlsPrimary ||
+        !controlGroupActions ||
+        !mobileDrawerControls ||
+        mobileDrawerControls.id !== "mobile-drawer-controls" ||
+        typeof mobileDrawerControls.appendChild !== "function" ||
+        typeof controlGroupActions.insertBefore !== "function"
+      ) {
+        mobileControlsPlaced = mobileCards;
+        return;
+      }
+      const prevActive = document.activeElement;
+      const hadFocusInsideControls = Boolean(
+        prevActive && stickyControls && typeof stickyControls.contains === "function" && stickyControls.contains(prevActive)
+      );
+      if (mobileCards) {
+        if (viewModeSwitcher && advancedFiltersToggle && advancedFiltersToggle.parentNode === controlGroupActions) {
+          controlGroupActions.insertBefore(viewModeSwitcher, advancedFiltersToggle);
+        }
+        if (toggleExpandAllButton && toggleExpandAllButton.id === "toggle-expand-all") {
+          mobileDrawerControls.appendChild(toggleExpandAllButton);
+        }
+        if (controlGroupShowtimes) {
+          mobileDrawerControls.appendChild(controlGroupShowtimes);
+        }
+        if (mobileSortBar && mobileSortBar.id === "mobile-sort-bar") {
+          mobileDrawerControls.appendChild(mobileSortBar);
+        }
+        mobileDrawerControls.hidden = false;
+      } else {
+        if (controlGroupShowtimes && typeof controlsPrimary.insertBefore === "function") {
+          controlsPrimary.insertBefore(controlGroupShowtimes, controlGroupActions);
+        }
+        const refBeforeCounter = counter && counter.parentNode === controlGroupActions ? counter : null;
+        if (advancedFiltersToggle && advancedFiltersToggle.id === "advanced-filters-toggle") {
+          controlGroupActions.insertBefore(advancedFiltersToggle, refBeforeCounter);
+        }
+        if (toggleExpandAllButton && toggleExpandAllButton.id === "toggle-expand-all") {
+          controlGroupActions.insertBefore(toggleExpandAllButton, refBeforeCounter);
+        }
+        if (viewModeSwitcher) {
+          controlGroupActions.insertBefore(viewModeSwitcher, refBeforeCounter);
+        }
+        if (mobileSortBar && mobileSortBar.id === "mobile-sort-bar" && stickyControls && typeof stickyControls.insertBefore === "function") {
+          const refAfterPrimary = activeFiltersBar?.parentNode === stickyControls
+            ? activeFiltersBar
+            : advancedFiltersPanel?.parentNode === stickyControls
+              ? advancedFiltersPanel
+              : null;
+          stickyControls.insertBefore(mobileSortBar, refAfterPrimary);
+        }
+        mobileDrawerControls.hidden = true;
+      }
+      mobileControlsPlaced = mobileCards;
+      if (hadFocusInsideControls && prevActive) {
+        const hiddenInDesktopSortBar = Boolean(
+          !mobileCards && mobileSortBar && typeof mobileSortBar.contains === "function" && mobileSortBar.contains(prevActive)
+        );
+        const stillVisible = !prevActive.hidden && !prevActive.closest?.("[hidden]") && !hiddenInDesktopSortBar;
+        if (stillVisible) {
+          focusElementWithoutScroll(prevActive);
+        } else if (advancedFiltersToggle && advancedFiltersToggle.id === "advanced-filters-toggle") {
+          focusElementWithoutScroll(advancedFiltersToggle);
+        }
+      }
+    }
+
     function syncEnhancedControlsUi() {
+      const mobileCards = isMobileCardLayout();
       if (document.body?.dataset) {
         document.body.dataset.viewMode = activeViewMode;
+        document.body.dataset.mobileCards = mobileCards ? "true" : "false";
+        document.body.dataset.rankingUnavailable = isUnavailableRankingView ? "true" : "false";
       }
+      if (stickyControls?.dataset && advancedFiltersPanel && advancedFiltersPanel.id === "advanced-filters-panel") {
+        stickyControls.dataset.mobileControlsOpen = advancedFiltersPanel.hidden ? "false" : "true";
+      }
+      syncMobileControlsPlacement(mobileCards);
       if (tableWrap?.classList) {
-        tableWrap.classList.toggle("table-wrap--scrollable", activeViewMode === "full");
+        tableWrap.classList.toggle("table-wrap--scrollable", activeViewMode === "full" && !mobileCards);
       }
       for (const button of modeButtons) {
         button.setAttribute("aria-pressed", button.dataset.mode === activeViewMode ? "true" : "false");
       }
       syncExpandAllButtonState();
       if (advancedFiltersCount && advancedFiltersCount.id === "advanced-filters-count") {
-        const count = countActiveAdvancedFilters();
+        const count = countActiveDrawerFilters();
         advancedFiltersCount.textContent = String(count);
         advancedFiltersCount.hidden = count === 0;
+        advancedFiltersCount.setAttribute?.("aria-label", `${count} ${count === 1 ? "filtro attivo" : "filtri attivi"}`);
+      }
+      if (mobileSortActiveBadge && mobileSortActiveBadge.id === "mobile-sort-active-badge") {
+        const hasActiveSort = mobileCards && sortState.column !== null && Boolean(CANONICAL_COLUMNS[sortState.column]);
+        mobileSortActiveBadge.hidden = !hasActiveSort;
+        if (hasActiveSort) {
+          const col = CANONICAL_COLUMNS[sortState.column];
+          const colLabel = col.mobileLabel || col.shortLabel;
+          const dirLabel = sortState.direction === "ascending" ? "crescente" : "decrescente";
+          const arrow = sortState.direction === "ascending" ? "\u25B2" : "\u25BC";
+          const sortSummary = `Ordinamento attivo: ${colLabel}, ${dirLabel}`;
+          mobileSortActiveBadge.textContent = arrow;
+          mobileSortActiveBadge.title = sortSummary;
+          mobileSortActiveBadge.setAttribute?.("aria-label", sortSummary);
+        } else {
+          mobileSortActiveBadge.title = "";
+          mobileSortActiveBadge.removeAttribute?.("aria-label");
+        }
       }
       syncMobileSortControls();
       renderActiveFilterChips();
@@ -1811,24 +2024,29 @@
       if (!stickyControls || stickyControls.id !== "sticky-controls" || !document.documentElement?.style) {
         return;
       }
-      const isMobile = typeof window.matchMedia === "function" && window.matchMedia("(max-width: 680px)").matches;
-      const height = isMobile ? 0 : Math.ceil(stickyControls.getBoundingClientRect?.().height || 0);
+      const stickyDisabled = isStickyControlsDisabled();
+      const height = stickyDisabled ? 0 : Math.ceil(stickyControls.getBoundingClientRect?.().height || 0);
       document.documentElement.style.setProperty("--sticky-offset", `${height}px`);
+      if (stickyDisabled) {
+        stickyControls.classList?.remove("is-stuck");
+      }
     }
 
     function syncFloatingHeader() {
       if (!floatingTheadShell || floatingTheadShell.id !== "floating-thead-shell" || !tableWrap) {
         return;
       }
+      const mobileCards = isMobileCardLayout();
+      if (mobileCards) {
+        floatingTheadShell.hidden = true;
+        return;
+      }
       const activeTable = activeViewMode === "full" ? table : groupedTable;
       const activeThead = activeTable?.tHead || activeTable?.querySelector?.("thead");
       const activeBodyRows = activeTable?.tBodies?.[0]?.rows?.length || 0;
       const isHorizontalScroll = (tableWrap.scrollWidth || 0) > (tableWrap.clientWidth || 0) + 1;
-      const isMobileCards = typeof window.matchMedia === "function"
-        && window.matchMedia("(max-width: 680px)").matches
-        && activeViewMode !== "full";
 
-      if (!isHorizontalScroll || isMobileCards || !activeThead || !activeBodyRows) {
+      if (!isHorizontalScroll || !activeThead || !activeBodyRows) {
         floatingTheadShell.hidden = true;
         return;
       }
@@ -1845,6 +2063,7 @@
         return;
       }
 
+      floatingTheadTable?.classList?.toggle("floating-thead-table--grouped", activeTable === groupedTable);
       const nextHtml = activeThead.innerHTML;
       if (lastFloatingTheadTable !== activeTable || lastFloatingTheadHtml !== nextHtml) {
         floatingTheadContent.innerHTML = nextHtml;
@@ -1879,30 +2098,12 @@
       floatingTheadShell.hidden = false;
     }
 
-    function captureGroupedFocusState() {
-      const active = document.activeElement;
-      if (!active) {
-        return null;
-      }
-      if (groupedThead && typeof groupedThead.contains === "function" && groupedThead.contains(active)) {
-        const sortBtn = active.closest?.("button[data-column]");
-        if (sortBtn) {
-          return {
-            container: "thead",
-            column: String(sortBtn.dataset?.column || ""),
-          };
-        }
-        return null;
-      }
-      if (!groupedTbody || typeof groupedTbody.contains !== "function" || !groupedTbody.contains(active)) {
-        return null;
-      }
-      const actionBtn = active.closest?.("button[data-action]");
+    function buildGroupedButtonState(actionBtn, { restoreFocus = true } = {}) {
       if (!actionBtn) {
         return null;
       }
       const rowEl = actionBtn.closest?.("tr");
-      const renderedRows = typeof groupedTbody.querySelectorAll === "function"
+      const renderedRows = groupedTbody && typeof groupedTbody.querySelectorAll === "function"
         ? Array.from(groupedTbody.querySelectorAll("tr"))
         : [];
       const rowIndex = rowEl ? renderedRows.indexOf(rowEl) : -1;
@@ -1915,12 +2116,40 @@
         cinemaName: String(actionBtn.dataset?.cinemaName || ""),
         showtimeScope: String(actionBtn.dataset?.showtimeScope || ""),
         controlPosition: String(actionBtn.dataset?.controlPosition || ""),
+        wasExpanded: actionBtn.getAttribute?.("aria-expanded") === "true",
         rowIndex: rowIndex >= 0 ? rowIndex : 0,
+        restoreFocus: Boolean(restoreFocus),
       };
     }
 
+    function captureGroupedFocusState() {
+      const active = document.activeElement;
+      if (!active) {
+        return null;
+      }
+      if (groupedThead && typeof groupedThead.contains === "function" && groupedThead.contains(active)) {
+        const sortBtn = active.closest?.("button[data-column]");
+        if (sortBtn) {
+          return {
+            container: "thead",
+            column: String(sortBtn.dataset?.column || ""),
+            restoreFocus: true,
+          };
+        }
+        return null;
+      }
+      if (!groupedTbody || typeof groupedTbody.contains !== "function" || !groupedTbody.contains(active)) {
+        return null;
+      }
+      const actionBtn = active.closest?.("button[data-action]");
+      if (!actionBtn) {
+        return null;
+      }
+      return buildGroupedButtonState(actionBtn, { restoreFocus: true });
+    }
+
     function findGroupedFocusTarget(state) {
-      if (!state || activeViewMode === "full") {
+      if (!state || !isGroupedViewActive()) {
         return null;
       }
       if (state.container === "thead") {
@@ -2011,7 +2240,9 @@
           return Boolean(state.filmTitle && titleText === state.filmTitle);
         });
         if (matchingRow) {
-          matchingRow.setAttribute?.("tabindex", "-1");
+          if (state.restoreFocus !== false) {
+            matchingRow.setAttribute?.("tabindex", "-1");
+          }
           return matchingRow;
         }
         if (renderedRows.length) {
@@ -2021,7 +2252,9 @@
             return fallbackBtn;
           }
           if (fallbackRow) {
-            fallbackRow.setAttribute?.("tabindex", "-1");
+            if (state.restoreFocus !== false) {
+              fallbackRow.setAttribute?.("tabindex", "-1");
+            }
             return fallbackRow;
           }
         }
@@ -2052,15 +2285,166 @@
       return true;
     }
 
+    function getEffectiveViewportTopOffset(useGrouped = isGroupedViewActive()) {
+      const stickyTop = typeof window.getComputedStyle === "function"
+        ? parseFloat(window.getComputedStyle(document.documentElement).getPropertyValue("--sticky-offset")) || 0
+        : 0;
+      if (isMobileCardLayout()) {
+        return stickyTop;
+      }
+      const activeThead = useGrouped
+        ? groupedThead
+        : (table?.tHead || table?.querySelector?.("thead"));
+      const theadHeight = activeThead && typeof activeThead.getBoundingClientRect === "function"
+        ? Math.max(0, Math.ceil(activeThead.getBoundingClientRect().height || 0))
+        : 0;
+      return stickyTop + theadHeight;
+    }
+
+    function ensureCollapsedTargetInViewport(target) {
+      if (!target || typeof target.getBoundingClientRect !== "function" || typeof window.scrollTo !== "function") {
+        return;
+      }
+      const vh = Number(window.innerHeight) || 0;
+      if (vh <= 0) {
+        return;
+      }
+      const effectiveTop = getEffectiveViewportTopOffset(true);
+      const targetRect = target.getBoundingClientRect();
+      const rowEl = target.closest?.("tr");
+      const rowRect = rowEl && typeof rowEl.getBoundingClientRect === "function" ? rowEl.getBoundingClientRect() : targetRect;
+      const margin = 12;
+      const topBound = effectiveTop + margin;
+      const bottomBound = vh - margin;
+
+      const currentY = window.scrollY || 0;
+      const availableHeight = Math.max(80, vh - topBound - margin);
+      const rowTopAboveBound = rowRect.top < topBound;
+      const targetOutOfView = targetRect.top < topBound || targetRect.bottom > bottomBound;
+
+      let nextY = currentY;
+      if (rowRect.height <= availableHeight) {
+        if (!rowTopAboveBound && !targetOutOfView) {
+          return;
+        }
+        if (!rowTopAboveBound && targetRect.bottom > bottomBound) {
+          const shiftDown = Math.min(
+            Math.max(0, rowRect.top - topBound),
+            Math.max(rowRect.bottom, targetRect.bottom) - bottomBound
+          );
+          nextY = Math.max(0, Math.round(currentY + shiftDown));
+        } else {
+          nextY = Math.max(0, Math.round(currentY + rowRect.top - topBound));
+        }
+      } else {
+        const comfortableTopMax = topBound + Math.round(availableHeight * 0.6);
+        if (!rowTopAboveBound && rowRect.top <= comfortableTopMax) {
+          return;
+        }
+        nextY = Math.max(0, Math.round(currentY + rowRect.top - topBound));
+      }
+
+      if (nextY !== currentY) {
+        window.scrollTo(window.scrollX || 0, nextY);
+        updateVisibleFilmAnchor();
+      }
+    }
+
     function restoreGroupedFocusState(state) {
       const target = findGroupedFocusTarget(state);
       if (target) {
-        focusElementWithoutScroll(target);
+        if (state?.restoreFocus !== false) {
+          focusElementWithoutScroll(target);
+        }
+        if (
+          state?.action === "toggle-cinemas" &&
+          state.wasExpanded &&
+          (state.controlPosition === "bottom" || state.controlPosition === "top" || state.controlPosition === "single")
+        ) {
+          ensureCollapsedTargetInViewport(target);
+        }
+      }
+    }
+
+    function rowElementKey(rowEl) {
+      return rowEl?.dataset?.rowKey
+        || rowEl?.querySelector?.("[data-row-key]")?.dataset?.rowKey
+        || "";
+    }
+
+    function captureTopVisibleFilmReference({ useGrouped = isGroupedViewActive() } = {}) {
+      if (typeof window.scrollY !== "number" || window.scrollY <= 40) {
+        return null;
+      }
+      const effectiveTop = getEffectiveViewportTopOffset(useGrouped);
+      const sourceContainer = useGrouped ? groupedTbody : tbody;
+      const rows = typeof sourceContainer?.querySelectorAll === "function"
+        ? Array.from(sourceContainer.querySelectorAll("tr"))
+        : [];
+      for (const rowEl of rows) {
+        if (rowEl.hidden || typeof rowEl.getBoundingClientRect !== "function") {
+          continue;
+        }
+        const rect = rowEl.getBoundingClientRect();
+        if (rect.height > 0 && rect.bottom > effectiveTop + 12) {
+          const rowKey = rowElementKey(rowEl);
+          if (rowKey) {
+            return { rowKey, offsetFromSticky: Math.max(0, rect.top - effectiveTop) };
+          }
+        }
+      }
+      return null;
+    }
+
+    function updateVisibleFilmAnchor() {
+      if (isHandlingViewportTransition) {
+        return;
+      }
+      // Do not overwrite the pre-transition anchor if CSS @media has already flipped before handleViewportLayoutChange runs.
+      if (hasEnhancedUi() && isMobileCardLayout() !== lastMobileCardLayout) {
+        return;
+      }
+      if (typeof window.scrollY !== "number" || window.scrollY <= 40) {
+        lastVisibleFilmAnchor = null;
+        return;
+      }
+      const ref = captureTopVisibleFilmReference({ useGrouped: isGroupedViewActive() });
+      if (ref) {
+        lastVisibleFilmAnchor = ref;
+      }
+    }
+
+    function restoreTopVisibleFilmReference(ref) {
+      if (!ref?.rowKey || typeof window.scrollTo !== "function") {
+        return;
+      }
+      const groupedTarget = isGroupedViewActive();
+      const effectiveTop = getEffectiveViewportTopOffset(groupedTarget);
+      const targetContainer = groupedTarget ? groupedTbody : tbody;
+      const rows = typeof targetContainer?.querySelectorAll === "function"
+        ? Array.from(targetContainer.querySelectorAll("tr"))
+        : [];
+      const match = rows.find((tr) => !tr.hidden && rowElementKey(tr) === ref.rowKey);
+      if (!match || typeof match.getBoundingClientRect !== "function") {
+        return;
+      }
+      const rect = match.getBoundingClientRect();
+      if (rect.height <= 0) {
+        return;
+      }
+      const desiredOffset = Math.min(Math.max(0, ref.offsetFromSticky || 0), 24);
+      const targetY = Math.max(0, Math.round((window.scrollY || 0) + rect.top - effectiveTop - desiredOffset));
+      if (Math.abs(targetY - (window.scrollY || 0)) > 8) {
+        window.scrollTo(window.scrollX || 0, targetY);
       }
     }
 
     function updateStickyShadow() {
       if (!stickyControls || stickyControls.id !== "sticky-controls" || !stickyControls.classList) {
+        return;
+      }
+      if (isStickyControlsDisabled()) {
+        stickyControls.classList.remove("is-stuck");
         return;
       }
       const rect = stickyControls.getBoundingClientRect?.();
@@ -2104,15 +2488,18 @@
     }
 
     function renderEnhancedView(visibleCount, queryLower) {
+      const actionState = pendingGroupedAction;
+      pendingGroupedAction = null;
       if (!hasEnhancedUi()) {
         return;
       }
-      const previousFocus = activeViewMode === "full" ? null : captureGroupedFocusState();
+      const groupedActive = isGroupedViewActive();
+      const previousFocus = groupedActive ? (actionState || captureGroupedFocusState()) : null;
       syncEnhancedControlsUi();
       if (filteredEmptyState && filteredEmptyState.id === "filtered-empty-state") {
         filteredEmptyState.hidden = !(tbody.rows.length > 0 && visibleCount === 0 && !isUnavailableRankingView);
       }
-      if (activeViewMode === "full") {
+      if (!groupedActive) {
         syncVisibleShowtimeGroupHeights();
       } else {
         const defs = GROUPED_COLUMNS[activeViewMode] || GROUPED_COLUMNS.compact;
@@ -2131,7 +2518,72 @@
         }
       }
       syncStickyMetrics();
+      updateStickyShadow();
       syncFloatingHeader();
+      updateVisibleFilmAnchor();
+    }
+
+    function handleViewportLayoutChange() {
+      if (isHandlingViewportTransition) {
+        return;
+      }
+      isHandlingViewportTransition = true;
+      let restoredAnchorRef = null;
+      try {
+        const nextMobileCardLayout = isMobileCardLayout();
+        if (nextMobileCardLayout !== lastMobileCardLayout) {
+          const prevGroupedActive = hasEnhancedUi() && (activeViewMode !== "full" || lastMobileCardLayout);
+          const anchorRef = lastVisibleFilmAnchor || captureTopVisibleFilmReference({ useGrouped: prevGroupedActive });
+          lastMobileCardLayout = nextMobileCardLayout;
+          if (hasEnhancedUi()) {
+            const visibleCount = allRows().filter((row) => !row.hidden).length;
+            const queryLower = String(searchInput?.value || "").trim().toLocaleLowerCase("it-IT");
+            renderEnhancedView(visibleCount, queryLower);
+            restoreTopVisibleFilmReference(anchorRef);
+            restoredAnchorRef = anchorRef;
+            syncStickyMetrics();
+            updateStickyShadow();
+            syncFloatingHeader();
+          }
+        } else {
+          syncVisibleShowtimeGroupHeights();
+          syncStickyMetrics();
+          updateStickyShadow();
+          syncFloatingHeader();
+        }
+      } finally {
+        isHandlingViewportTransition = false;
+      }
+      const nextAnchor = captureTopVisibleFilmReference({ useGrouped: isGroupedViewActive() });
+      if (nextAnchor) {
+        lastVisibleFilmAnchor = nextAnchor;
+      } else if (restoredAnchorRef) {
+        lastVisibleFilmAnchor = restoredAnchorRef;
+      } else {
+        updateVisibleFilmAnchor();
+      }
+    }
+
+    function bindMediaQueryListeners() {
+      if (mediaListenersBound || typeof window.matchMedia !== "function") {
+        return;
+      }
+      mediaListenersBound = true;
+      const attach = (query, handler) => {
+        const mql = window.matchMedia(query);
+        if (!mql) return;
+        if (typeof mql.addEventListener === "function") {
+          mql.addEventListener("change", handler);
+        } else if (typeof mql.addListener === "function") {
+          mql.addListener(handler);
+        }
+      };
+      attach(MOBILE_CARD_LAYOUT_QUERY, handleViewportLayoutChange);
+      attach(SHORT_VIEWPORT_QUERY, () => {
+        syncStickyMetrics();
+        updateStickyShadow();
+        syncFloatingHeader();
+      });
     }
 
     function setViewMode(mode) {
@@ -2139,6 +2591,9 @@
         return;
       }
       activeViewMode = mode;
+      if (mode === "full") {
+        fullMobileAllCollapsed = false;
+      }
       writeStoredViewMode(mode);
       updateFilter();
     }
@@ -2682,6 +3137,7 @@
       subtitleElement.textContent = message;
       updatedElement.textContent = "Classifica non disponibile - 0 film";
       resetRowExpansions();
+      lastVisibleFilmAnchor = null;
       tbody.innerHTML = "";
       searchInput.value = "";
       activeCity = city;
@@ -2812,17 +3268,18 @@
 
     if (typeof window.addEventListener === "function") {
       window.addEventListener("resize", () => {
-        syncVisibleShowtimeGroupHeights();
-        syncStickyMetrics();
-        syncFloatingHeader();
+        handleViewportLayoutChange();
       });
       window.addEventListener("scroll", () => {
         updateStickyShadow();
         syncFloatingHeader();
+        updateVisibleFilmAnchor();
       }, { passive: true });
     }
 
     if (hasEnhancedUi()) {
+      lastMobileCardLayout = isMobileCardLayout();
+      bindMediaQueryListeners();
       ensureMobileSortOptions();
       if (cityFilter && !cityFilter.value) {
         cityFilter.value = cityLabels[activeCity] || "Roma";
@@ -2834,8 +3291,14 @@
       }
       if (toggleExpandAllButton && toggleExpandAllButton.id === "toggle-expand-all") {
         toggleExpandAllButton.addEventListener("click", () => {
-          allRowsExpanded = !expandAllEffectiveExpanded;
-          clearSectionExpansionSets();
+          if (isMobileFullCardsActive()) {
+            fullMobileAllCollapsed = expandAllEffectiveExpanded;
+            expandedCinemaKeys.clear();
+            collapsedCinemaKeys.clear();
+          } else {
+            allRowsExpanded = !expandAllEffectiveExpanded;
+            clearSectionExpansionSets();
+          }
           updateFilter();
         });
       }
@@ -2843,8 +3306,12 @@
         advancedFiltersToggle.addEventListener("click", () => {
           const nextOpen = advancedFiltersPanel.hidden;
           advancedFiltersPanel.hidden = !nextOpen;
+          if (stickyControls?.dataset) {
+            stickyControls.dataset.mobileControlsOpen = nextOpen ? "true" : "false";
+          }
           advancedFiltersToggle.setAttribute("aria-expanded", nextOpen ? "true" : "false");
           syncStickyMetrics();
+          updateStickyShadow();
           syncFloatingHeader();
         });
       }
@@ -2855,23 +3322,56 @@
       };
       groupedThead?.addEventListener("click", handleDelegatedSortClick);
       floatingTheadContent?.addEventListener("click", handleDelegatedSortClick);
+      document.addEventListener("keydown", () => {
+        lastGroupedPointerType = "keyboard";
+        lastGroupedPointerAt = Date.now();
+      });
+      groupedTbody?.addEventListener("pointerdown", (event) => {
+        lastGroupedPointerType = String(event?.pointerType || "");
+        lastGroupedPointerAt = Date.now();
+      });
+      groupedTbody?.addEventListener("touchstart", () => {
+        lastGroupedPointerType = "touch";
+        lastGroupedPointerAt = Date.now();
+      }, { passive: true });
       groupedTbody?.addEventListener("click", (event) => {
         const button = event.target?.closest?.("button[data-action]");
         if (!button) return;
         const action = button.dataset.action;
         const rowKey = button.dataset.rowKey;
+        const active = document.activeElement;
+        const hadFocus = Boolean(
+          active && (active === button || (typeof button.contains === "function" && button.contains(active)))
+        );
+        const eventPointerType = String(event?.pointerType || "");
+        const recentPointerType = Date.now() - lastGroupedPointerAt < 1000 ? lastGroupedPointerType : "";
+        const isTouchInteraction =
+          eventPointerType === "touch" ||
+          (eventPointerType === "" && event?.detail !== 0 && recentPointerType === "touch");
+        const captureAction = () => {
+          pendingGroupedAction = buildGroupedButtonState(button, { restoreFocus: hadFocus && !isTouchInteraction });
+        };
         if (action === "toggle-cinemas" && rowKey) {
-          toggleSectionExpanded(rowKey, expandedCinemaKeys, collapsedCinemaKeys);
+          captureAction();
+          const defaultCinemaExpanded = isMobileFullCardsActive() ? !fullMobileAllCollapsed : allRowsExpanded;
+          toggleSectionExpanded(rowKey, expandedCinemaKeys, collapsedCinemaKeys, defaultCinemaExpanded);
+          updateFilter();
+        } else if (action === "toggle-details" && rowKey) {
+          captureAction();
+          toggleSectionExpanded(rowKey, expandedDetailsKeys, collapsedDetailsKeys);
           updateFilter();
         } else if (action === "toggle-plot" && rowKey) {
+          captureAction();
           toggleSectionExpanded(rowKey, expandedPlotKeys, collapsedPlotKeys);
           updateFilter();
         } else if (action === "toggle-cast" && rowKey) {
+          captureAction();
           toggleSectionExpanded(rowKey, expandedCastKeys, collapsedCastKeys);
           updateFilter();
         } else if (action === "toggle-showtimes") {
           const key = button.dataset.key;
           if (!key) return;
+          captureAction();
           toggleSectionExpanded(key, expandedShowtimeKeys, collapsedShowtimeKeys);
           updateFilter();
         }
