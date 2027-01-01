@@ -32,33 +32,89 @@
     "vm": "N.D.",
     "consigli_visione": "N.D.",
     "cinema_orari": {
+      "CINEMA Barberini": {
+        "orari": [
+          "15:45"
+        ],
+        "orari_vo": [
+          "14:00",
+          "18:30",
+          "20:30"
+        ],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5258/"
+      },
       "CINEMA Cineland": {
         "orari": [
-          "15:45",
-          "18:00"
+          "16:00",
+          "18:10",
+          "20:20"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5292/"
       },
+      "CINEMA Eden": {
+        "orari": [
+          "15:00",
+          "17:10",
+          "19:20",
+          "21:20"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5255/"
+      },
       "CINEMA Farnese": {
-        "orari": [],
+        "orari": [
+          "15:15",
+          "19:35"
+        ],
         "orari_vo": [
-          "16:10"
+          "21:30"
         ],
         "cinema_url": "https://www.mymovies.it/cinema/roma/6891/"
+      },
+      "CINEMA Greenwich": {
+        "orari": [
+          "15:30",
+          "17:30",
+          "19:30"
+        ],
+        "orari_vo": [
+          "21:45"
+        ],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5247/"
+      },
+      "CINEMA Madison": {
+        "orari": [
+          "17:30",
+          "19:30",
+          "21:35"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/4916/"
+      },
+      "CINEMA Mignon": {
+        "orari": [
+          "15:30",
+          "17:30",
+          "19:30",
+          "21:30"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/4912/"
       },
       "CINEMA Multisala Lux": {
         "orari": [
           "16:00",
           "18:10",
-          "22:00"
+          "20:20"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/4914/"
       },
       "The Space Parco de Medici": {
         "orari": [
-          "19:50"
+          "15:15",
+          "20:05"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5270/"
@@ -66,10 +122,28 @@
       "CINEMA Tibur": {
         "orari": [
           "16:00",
-          "18:30"
+          "20:15"
+        ],
+        "orari_vo": [
+          "22:15"
+        ],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5606/"
+      },
+      "Uci Cinemas Parco Leonardo": {
+        "orari": [
+          "14:30",
+          "19:00"
         ],
         "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5606/"
+        "cinema_url": "https://www.mymovies.it/cinema/roma/6882/"
+      },
+      "Uci Cinemas Porta di Roma": {
+        "orari": [
+          "13:00",
+          "20:30"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/20642/"
       }
     },
     "film_url": "https://www.mymovies.it/film/2026/the-debut/",
@@ -77,6 +151,288 @@
   },
   {
     "scheda": 2,
+    "titolo": "SALUTE!",
+    "valutazioni": {
+      "MYMONETRO": "3.28",
+      "MYMOVIES.IT": "3.00",
+      "CRITICA": "2.78",
+      "PUBBLICO": "4.06"
+    },
+    "consigliato": "SI",
+    "genere": [
+      "Commedia"
+    ],
+    "paesi": [
+      "Italia"
+    ],
+    "anno": "2026",
+    "durata_minuti": 97,
+    "trama": "Milani affronta il tema della sanità pubblica italiana in una commedia lieve e garbata, caratterizzata da una formula rodata",
+    "regia": [
+      "Riccardo Milani"
+    ],
+    "cast": [
+      "Antonio Albanese",
+      "Virginia Raffaele",
+      "Francesco Paolantoni",
+      "Biagio Izzo"
+    ],
+    "uscita": "25 dicembre 2026",
+    "distribuzione": "PiperFilm",
+    "vm": "N.D.",
+    "consigli_visione": "N.D.",
+    "cinema_orari": {
+      "CINEMA Adriano": {
+        "orari": [
+          "15:40",
+          "18:00",
+          "20:30",
+          "22:45"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5263/"
+      },
+      "CINEMA Alhambra": {
+        "orari": [
+          "15:10",
+          "17:10",
+          "19:40"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5157/"
+      },
+      "CINEMA Andromeda": {
+        "orari": [
+          "17:30",
+          "19:30",
+          "21:30"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5264/"
+      },
+      "CINEMA Antares": {
+        "orari": [
+          "15:30",
+          "17:30",
+          "19:30",
+          "21:30"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5259/"
+      },
+      "CINEMA Atlantic": {
+        "orari": [
+          "15:00",
+          "18:00",
+          "19:50",
+          "22:40"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5261/"
+      },
+      "CINEMA Barberini": {
+        "orari": [
+          "14:00",
+          "16:00",
+          "20:15"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5258/"
+      },
+      "CINEMA Broadway": {
+        "orari": [
+          "15:10",
+          "19:25"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5262/"
+      },
+      "CINEMA Cineland": {
+        "orari": [
+          "16:15",
+          "18:30",
+          "20:50"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5292/"
+      },
+      "CINEMA Doria": {
+        "orari": [
+          "15:30",
+          "17:30",
+          "19:30",
+          "21:30"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5253/"
+      },
+      "CINEMA Eden": {
+        "orari": [
+          "14:30",
+          "17:10",
+          "19:10",
+          "21:30"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5255/"
+      },
+      "Eurcine Multisala": {
+        "orari": [
+          "15:45",
+          "17:15",
+          "17:45",
+          "19:45",
+          "21:45"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/4966/"
+      },
+      "CINEMA FCE Majestic": {
+        "orari": [
+          "12:20",
+          "19:30"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/24682/"
+      },
+      "CINEMA Giulio Cesare": {
+        "orari": [
+          "15:30",
+          "17:30",
+          "19:30",
+          "21:30"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5249/"
+      },
+      "CINEMA Jolly": {
+        "orari": [
+          "15:30",
+          "17:30",
+          "19:30"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5244/"
+      },
+      "CINEMA Madison": {
+        "orari": [
+          "15:30",
+          "17:30",
+          "19:30",
+          "21:35"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/4916/"
+      },
+      "CINEMA Mignon": {
+        "orari": [
+          "15:30",
+          "17:30",
+          "19:30",
+          "21:30"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/4912/"
+      },
+      "CINEMA Multisala Lux": {
+        "orari": [
+          "16:30",
+          "18:30",
+          "20:30",
+          "22:30"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/4914/"
+      },
+      "Multisala Odeon": {
+        "orari": [
+          "15:30",
+          "17:30",
+          "20:30",
+          "22:30"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/4911/"
+      },
+      "The Screen Cinemas Roma Ottavia": {
+        "orari": [
+          "15:00",
+          "17:10",
+          "19:50"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5876/"
+      },
+      "The Space Moderno": {
+        "orari": [
+          "17:20"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5271/"
+      },
+      "The Space Parco de Medici": {
+        "orari": [
+          "11:40",
+          "14:40",
+          "17:20",
+          "19:10",
+          "20:00",
+          "22:40"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5270/"
+      },
+      "CINEMA Trianon": {
+        "orari": [
+          "16:00",
+          "18:00",
+          "20:00",
+          "22:00"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5236/"
+      },
+      "Uci Cinemas Parco Leonardo": {
+        "orari": [
+          "14:05",
+          "16:40",
+          "21:50"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/6882/"
+      },
+      "Uci Cinemas Porta di Roma": {
+        "orari": [
+          "13:40",
+          "16:20",
+          "19:00",
+          "21:50"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/20642/"
+      },
+      "Uci Cinemas Roma Est": {
+        "orari": [
+          "16:00",
+          "19:00"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/20401/"
+      },
+      "Uci Luce Maximo": {
+        "orari": [
+          "14:30",
+          "16:10"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/24052/"
+      }
+    },
+    "film_url": "https://www.mymovies.it/film/2026/salute/",
+    "poster_url": "https://pad.mymovies.it/filmclub/2026/10/086/imm.jpg"
+  },
+  {
+    "scheda": 3,
     "titolo": "ROCKY SONO IO",
     "valutazioni": {
       "MYMONETRO": "3.63",
@@ -112,22 +468,36 @@
       "CINEMA Adriano": {
         "orari": [
           "15:00",
-          "17:00"
+          "17:40",
+          "20:20",
+          "22:45"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5263/"
       },
-      "CINEMA Andromeda": {
+      "CINEMA Alhambra": {
         "orari": [
-          "17:00"
+          "15:00",
+          "17:00",
+          "21:20"
         ],
         "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5157/"
+      },
+      "CINEMA Andromeda": {
+        "orari": [
+          "16:45",
+          "21:30"
+        ],
+        "orari_vo": [
+          "21:15"
+        ],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5264/"
       },
       "CINEMA Atlantic": {
         "orari": [
-          "15:00",
-          "17:00"
+          "17:40",
+          "21:40"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5261/"
@@ -135,27 +505,40 @@
       "CINEMA Barberini": {
         "orari": [
           "16:45",
-          "19:15"
+          "19:15",
+          "22:00"
         ],
         "orari_vo": [
-          "16:30",
-          "19:15"
+          "14:00",
+          "22:30"
         ],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5258/"
       },
       "CINEMA Cineland": {
         "orari": [
-          "17:00"
+          "15:50",
+          "18:30",
+          "21:10"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5292/"
       },
       "CINEMA FCE Majestic": {
         "orari": [
-          "19:05"
+          "14:35"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/24682/"
+      },
+      "CINEMA Giulio Cesare": {
+        "orari": [
+          "16:00",
+          "18:30"
+        ],
+        "orari_vo": [
+          "21:30"
+        ],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5249/"
       },
       "CINEMA Jolly": {
         "orari": [
@@ -167,7 +550,8 @@
       },
       "CINEMA Madison": {
         "orari": [
-          "17:15"
+          "15:10",
+          "21:35"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/4916/"
@@ -176,29 +560,38 @@
         "orari": [
           "16:15",
           "19:00",
-          "21:30"
+          "21:45"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/4914/"
       },
+      "Multisala Odeon": {
+        "orari": [
+          "20:00",
+          "22:30"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/4911/"
+      },
       "CINEMA Savoy": {
         "orari": [
-          "16:01"
+          "16:00",
+          "18:30"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/4905/"
       },
       "The Screen Cinemas Roma Ottavia": {
         "orari": [
-          "17:35"
+          "19:15",
+          "21:50"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5876/"
       },
       "The Space Moderno": {
         "orari": [
-          "14:50",
-          "17:55",
+          "16:15",
           "21:00"
         ],
         "orari_vo": [],
@@ -208,25 +601,34 @@
         "orari": [
           "11:30",
           "11:50",
-          "12:30",
           "14:40",
-          "15:40",
-          "16:00",
+          "15:50",
           "17:50",
           "19:00",
-          "19:10",
+          "20:20",
           "21:00",
-          "22:20",
-          "22:50"
+          "21:50",
+          "22:25",
+          "23:25"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5270/"
       },
+      "CINEMA Trianon": {
+        "orari": [
+          "21:15",
+          "22:30"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5236/"
+      },
       "Uci Cinemas Parco Leonardo": {
         "orari": [
-          "17:30",
+          "15:00",
+          "17:35",
           "19:20",
-          "21:00"
+          "21:40",
+          "22:30"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/6882/"
@@ -234,8 +636,9 @@
       "Uci Cinemas Porta di Roma": {
         "orari": [
           "14:30",
-          "17:40",
+          "16:10",
           "19:20",
+          "21:10",
           "22:30"
         ],
         "orari_vo": [],
@@ -244,18 +647,18 @@
       "Uci Cinemas Roma Est": {
         "orari": [
           "14:40",
-          "17:20",
+          "16:20",
           "19:20",
-          "22:20"
+          "22:30"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/20401/"
       },
       "Uci Luce Maximo": {
         "orari": [
-          "13:20",
-          "16:20",
-          "19:30",
+          "16:00",
+          "19:00",
+          "19:45",
           "22:30"
         ],
         "orari_vo": [],
@@ -266,7 +669,7 @@
     "poster_url": "https://pad.mymovies.it/filmclub/2026/06/085/imm.jpg"
   },
   {
-    "scheda": 3,
+    "scheda": 4,
     "titolo": "WERWULF",
     "valutazioni": {
       "MYMONETRO": "4.25",
@@ -299,6 +702,71 @@
     "vm": "V.M. 14",
     "consigli_visione": "N.D.",
     "cinema_orari": {
+      "CINEMA Adriano": {
+        "orari": [
+          "15:00",
+          "17:50",
+          "20:20",
+          "22:40"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5263/"
+      },
+      "CINEMA Andromeda": {
+        "orari": [
+          "18:45"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5264/"
+      },
+      "CINEMA Atlantic": {
+        "orari": [
+          "20:10",
+          "22:30"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5261/"
+      },
+      "CINEMA Barberini": {
+        "orari": [],
+        "orari_vo": [
+          "14:30",
+          "18:00",
+          "20:15",
+          "22:30"
+        ],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5258/"
+      },
+      "CINEMA Broadway": {
+        "orari": [
+          "21:20"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5262/"
+      },
+      "CINEMA Cineland": {
+        "orari": [
+          "16:30",
+          "18:40",
+          "21:40"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5292/"
+      },
+      "CINEMA Giulio Cesare": {
+        "orari": [],
+        "orari_vo": [
+          "21:00"
+        ],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5249/"
+      },
+      "CINEMA Intrastevere": {
+        "orari": [],
+        "orari_vo": [
+          "22:15"
+        ],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5245/"
+      },
       "CINEMA Jolly": {
         "orari": [
           "19:30",
@@ -306,13 +774,143 @@
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5244/"
+      },
+      "CINEMA Madison": {
+        "orari": [
+          "21:40"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/4916/"
+      },
+      "CINEMA Multisala Lux": {
+        "orari": [
+          "17:50",
+          "20:10",
+          "22:30"
+        ],
+        "orari_vo": [
+          "22:30"
+        ],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/4914/"
+      },
+      "Multisala Odeon": {
+        "orari": [
+          "20:10",
+          "22:30"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/4911/"
+      },
+      "CINEMA Savoy": {
+        "orari": [
+          "18:45",
+          "21:30"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/4905/"
+      },
+      "The Screen Cinemas Roma Ottavia": {
+        "orari": [
+          "19:50",
+          "21:55"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5876/"
+      },
+      "The Space Moderno": {
+        "orari": [
+          "18:30",
+          "19:50",
+          "22:30"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5271/"
+      },
+      "The Space Parco de Medici": {
+        "orari": [
+          "11:35",
+          "12:55",
+          "16:05",
+          "18:15",
+          "19:05",
+          "21:15",
+          "22:05",
+          "22:45"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5270/"
+      },
+      "CINEMA Trianon": {
+        "orari": [
+          "20:15",
+          "22:30"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5236/"
+      },
+      "CINEMA Troisi": {
+        "orari": [],
+        "orari_vo": [
+          "11:00",
+          "19:00",
+          "21:30"
+        ],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5243/"
+      },
+      "Uci Cinemas Parco Leonardo": {
+        "orari": [
+          "15:50",
+          "18:00",
+          "18:45",
+          "19:40",
+          "22:00",
+          "22:40"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/6882/"
+      },
+      "Uci Cinemas Porta di Roma": {
+        "orari": [
+          "10:50",
+          "14:50",
+          "17:40",
+          "18:30",
+          "19:40",
+          "20:50",
+          "21:30",
+          "22:00",
+          "22:40",
+          "23:30"
+        ],
+        "orari_vo": [
+          "18:00"
+        ],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/20642/"
+      },
+      "Uci Cinemas Roma Est": {
+        "orari": [
+          "17:00",
+          "19:50",
+          "21:50",
+          "22:40"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/20401/"
+      },
+      "Uci Luce Maximo": {
+        "orari": [
+          "17:10",
+          "22:50"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/24052/"
       }
     },
     "film_url": "https://www.mymovies.it/film/2026/werwulf/",
     "poster_url": "https://pad.mymovies.it/filmclub/2026/06/079/imm.jpg"
   },
   {
-    "scheda": 4,
+    "scheda": 5,
     "titolo": "ANGRY BIRDS 3 - TERREMOTO IN FAMIGLIA",
     "valutazioni": {
       "MYMONETRO": "N.D.",
@@ -349,31 +947,50 @@
     "vm": "N.D.",
     "consigli_visione": "N.D.",
     "cinema_orari": {
+      "CINEMA Adriano": {
+        "orari": [
+          "15:00",
+          "17:20"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5263/"
+      },
       "CINEMA Andromeda": {
         "orari": [
-          "15:30"
+          "15:30",
+          "16:20",
+          "17:30"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5264/"
       },
+      "CINEMA Atlantic": {
+        "orari": [
+          "15:00",
+          "16:55"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5261/"
+      },
       "CINEMA Broadway": {
         "orari": [
-          "15:00"
+          "14:45"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5262/"
       },
       "CINEMA Cineland": {
         "orari": [
-          "16:00",
-          "17:15"
+          "15:45",
+          "17:45",
+          "19:45"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5292/"
       },
       "CINEMA Madison": {
         "orari": [
-          "15:20"
+          "15:15"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/4916/"
@@ -381,8 +998,7 @@
       "CINEMA Multisala Lux": {
         "orari": [
           "16:00",
-          "18:00",
-          "20:00"
+          "18:00"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/4914/"
@@ -397,25 +1013,19 @@
       },
       "The Screen Cinemas Roma Ottavia": {
         "orari": [
-          "15:30"
+          "15:00",
+          "17:45"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5876/"
       },
-      "The Space Moderno": {
-        "orari": [
-          "11:10",
-          "16:30"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5271/"
-      },
       "The Space Parco de Medici": {
         "orari": [
-          "11:10",
-          "13:50",
-          "14:35",
-          "16:30"
+          "11:20",
+          "14:00",
+          "14:50",
+          "16:30",
+          "17:30"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5270/"
@@ -432,10 +1042,9 @@
       },
       "Uci Cinemas Porta di Roma": {
         "orari": [
+          "11:30",
           "14:10",
-          "15:40",
           "16:50",
-          "18:10",
           "19:30"
         ],
         "orari_vo": [],
@@ -454,7 +1063,7 @@
       },
       "Uci Luce Maximo": {
         "orari": [
-          "11:30",
+          "12:00",
           "14:10",
           "16:50"
         ],
@@ -464,245 +1073,6 @@
     },
     "film_url": "https://www.mymovies.it/film/2026/angry-birds-3-terremoto-in-famiglia/",
     "poster_url": "https://pad.mymovies.it/filmclub/2026/06/080/imm.jpg"
-  },
-  {
-    "scheda": 5,
-    "titolo": "SALUTE!",
-    "valutazioni": {
-      "MYMONETRO": "3.28",
-      "MYMOVIES.IT": "3.00",
-      "CRITICA": "2.78",
-      "PUBBLICO": "4.07"
-    },
-    "consigliato": "SI",
-    "genere": [
-      "Commedia"
-    ],
-    "paesi": [
-      "Italia"
-    ],
-    "anno": "2026",
-    "durata_minuti": 97,
-    "trama": "Milani affronta il tema della sanità pubblica italiana in una commedia lieve e garbata, caratterizzata da una formula rodata",
-    "regia": [
-      "Riccardo Milani"
-    ],
-    "cast": [
-      "Antonio Albanese",
-      "Virginia Raffaele",
-      "Francesco Paolantoni",
-      "Biagio Izzo"
-    ],
-    "uscita": "25 dicembre 2026",
-    "distribuzione": "PiperFilm",
-    "vm": "N.D.",
-    "consigli_visione": "N.D.",
-    "cinema_orari": {
-      "CINEMA Adriano": {
-        "orari": [
-          "15:30",
-          "17:30"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5263/"
-      },
-      "CINEMA Andromeda": {
-        "orari": [
-          "17:30"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5264/"
-      },
-      "CINEMA Antares": {
-        "orari": [
-          "15:30",
-          "17:30"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5259/"
-      },
-      "CINEMA Atlantic": {
-        "orari": [
-          "15:00",
-          "17:40"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5261/"
-      },
-      "CINEMA Barberini": {
-        "orari": [
-          "13:30",
-          "15:20",
-          "19:15"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5258/"
-      },
-      "CINEMA Broadway": {
-        "orari": [
-          "15:30"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5262/"
-      },
-      "CINEMA Cineland": {
-        "orari": [
-          "16:15",
-          "18:00"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5292/"
-      },
-      "CINEMA Doria": {
-        "orari": [
-          "15:30",
-          "17:30"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5253/"
-      },
-      "CINEMA Eden": {
-        "orari": [
-          "14:30",
-          "17:00"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5255/"
-      },
-      "Eurcine Multisala": {
-        "orari": [
-          "15:30",
-          "17:30"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/4966/"
-      },
-      "CINEMA FCE Majestic": {
-        "orari": [
-          "15:25"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/24682/"
-      },
-      "CINEMA Giulio Cesare": {
-        "orari": [
-          "15:30",
-          "17:30"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5249/"
-      },
-      "CINEMA Jolly": {
-        "orari": [
-          "15:30",
-          "17:30",
-          "19:30"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5244/"
-      },
-      "CINEMA Mignon": {
-        "orari": [
-          "15:30",
-          "17:30"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/4912/"
-      },
-      "CINEMA Multisala Lux": {
-        "orari": [
-          "16:30",
-          "18:30",
-          "22:00",
-          "22:10"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/4914/"
-      },
-      "Multisala Odeon": {
-        "orari": [
-          "18:00"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/4911/"
-      },
-      "The Screen Cinemas Roma Ottavia": {
-        "orari": [
-          "15:30",
-          "17:40"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5876/"
-      },
-      "The Space Moderno": {
-        "orari": [
-          "14:00",
-          "19:30"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5271/"
-      },
-      "The Space Parco de Medici": {
-        "orari": [
-          "11:40",
-          "14:40",
-          "17:20",
-          "19:20",
-          "20:00",
-          "22:00",
-          "23:00"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5270/"
-      },
-      "CINEMA Trianon": {
-        "orari": [
-          "16:00",
-          "18:00"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5236/"
-      },
-      "Uci Cinemas Parco Leonardo": {
-        "orari": [
-          "13:50",
-          "16:40",
-          "19:00"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/6882/"
-      },
-      "Uci Cinemas Porta di Roma": {
-        "orari": [
-          "13:40",
-          "16:40",
-          "19:00",
-          "21:50"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/20642/"
-      },
-      "Uci Cinemas Roma Est": {
-        "orari": [
-          "11:50",
-          "13:50",
-          "16:00",
-          "16:40",
-          "19:00"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/20401/"
-      },
-      "Uci Luce Maximo": {
-        "orari": [
-          "22:50"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/24052/"
-      }
-    },
-    "film_url": "https://www.mymovies.it/film/2026/salute/",
-    "poster_url": "https://pad.mymovies.it/filmclub/2026/10/086/imm.jpg"
   },
   {
     "scheda": 6,
@@ -739,48 +1109,66 @@
     "cinema_orari": {
       "CINEMA Adriano": {
         "orari": [
-          "15:00",
-          "17:20"
+          "15:30",
+          "18:00",
+          "20:20",
+          "22:40"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5263/"
+      },
+      "CINEMA Alhambra": {
+        "orari": [
+          "15:15",
+          "19:00",
+          "21:30"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5157/"
       },
       "CINEMA Andromeda": {
         "orari": [
           "15:30",
           "16:30",
-          "17:30"
+          "18:45",
+          "19:20",
+          "20:45",
+          "21:20"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5264/"
       },
       "CINEMA Atlantic": {
         "orari": [
-          "15:00",
-          "17:30"
+          "15:15",
+          "18:00",
+          "20:10",
+          "22:20"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5261/"
       },
       "CINEMA Barberini": {
         "orari": [
-          "13:00",
-          "17:00"
+          "17:00",
+          "21:30"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5258/"
       },
       "CINEMA Broadway": {
         "orari": [
-          "17:40"
+          "17:40",
+          "19:30"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5262/"
       },
       "CINEMA Cineland": {
         "orari": [
-          "15:50",
-          "17:35"
+          "16:10",
+          "18:20",
+          "20:30"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5292/"
@@ -788,7 +1176,9 @@
       "CINEMA Doria": {
         "orari": [
           "16:00",
-          "18:10"
+          "18:10",
+          "20:20",
+          "22:30"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5253/"
@@ -796,14 +1186,17 @@
       "Eurcine Multisala": {
         "orari": [
           "15:30",
-          "17:30"
+          "17:30",
+          "19:30",
+          "21:30"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/4966/"
       },
       "CINEMA FCE Majestic": {
         "orari": [
-          "18:50"
+          "12:30",
+          "17:10"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/24682/"
@@ -811,7 +1204,9 @@
       "CINEMA Giulio Cesare": {
         "orari": [
           "15:30",
-          "17:30"
+          "17:30",
+          "19:30",
+          "21:30"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5249/"
@@ -819,7 +1214,8 @@
       "CINEMA Intrastevere": {
         "orari": [
           "15:00",
-          "17:30"
+          "17:20",
+          "20:15"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5245/"
@@ -837,8 +1233,8 @@
         "orari": [
           "16:00",
           "18:10",
-          "21:50",
-          "22:00"
+          "20:20",
+          "22:30"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/4914/"
@@ -846,36 +1242,38 @@
       "Multisala Odeon": {
         "orari": [
           "16:00",
-          "18:10"
+          "18:10",
+          "20:20",
+          "22:30"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/4911/"
       },
       "CINEMA Savoy": {
         "orari": [
-          "16:30"
+          "16:30",
+          "18:45",
+          "21:00"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/4905/"
       },
       "The Screen Cinemas Roma Ottavia": {
         "orari": [
-          "15:30",
-          "17:40"
+          "15:00",
+          "17:15",
+          "19:30",
+          "21:40"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5876/"
       },
       "The Space Moderno": {
         "orari": [
-          "11:00",
-          "12:10",
-          "14:10",
-          "16:50",
-          "19:00",
-          "20:10",
-          "21:40",
-          "22:50"
+          "14:40",
+          "15:50",
+          "18:50",
+          "21:40"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5271/"
@@ -883,21 +1281,18 @@
       "The Space Parco de Medici": {
         "orari": [
           "11:15",
-          "11:55",
-          "13:05",
-          "14:00",
-          "14:45",
-          "15:30",
+          "12:45",
+          "14:05",
+          "14:55",
+          "15:55",
           "16:45",
-          "17:15",
           "17:45",
           "18:45",
-          "19:30",
-          "19:55",
-          "20:45",
+          "19:35",
+          "20:55",
           "21:35",
-          "22:15",
-          "22:45"
+          "22:25",
+          "23:35"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5270/"
@@ -905,57 +1300,56 @@
       "CINEMA Trianon": {
         "orari": [
           "15:40",
-          "17:45"
+          "17:45",
+          "20:20"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5236/"
       },
       "Uci Cinemas Parco Leonardo": {
         "orari": [
-          "13:40",
           "15:20",
           "16:30",
           "18:30",
-          "20:00",
-          "20:35",
-          "21:10"
+          "19:50",
+          "21:10",
+          "22:35",
+          "23:40"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/6882/"
       },
       "Uci Cinemas Porta di Roma": {
         "orari": [
+          "11:20",
+          "13:40",
           "16:30",
           "18:50",
           "19:50",
-          "20:50",
           "21:40",
-          "22:00",
-          "22:40"
+          "22:20",
+          "23:50"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/20642/"
       },
       "Uci Cinemas Roma Est": {
         "orari": [
-          "13:40",
+          "14:05",
           "16:30",
           "18:40",
-          "20:00",
-          "20:50",
-          "21:20",
-          "22:40"
+          "21:40"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/20401/"
       },
       "Uci Luce Maximo": {
         "orari": [
-          "10:10",
-          "11:20",
-          "16:30",
-          "20:00",
-          "22:40"
+          "12:15",
+          "14:10",
+          "16:50",
+          "19:25",
+          "22:10"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/24052/"
@@ -999,18 +1393,32 @@
     "cinema_orari": {
       "CINEMA Eden": {
         "orari": [
-          "14:30",
-          "16:50"
+          "14:50",
+          "17:00",
+          "19:15",
+          "21:20"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5255/"
       },
       "Nuovo Cinema Aquila": {
         "orari": [
-          "15:20"
+          "18:00"
         ],
-        "orari_vo": [],
+        "orari_vo": [
+          "20:45"
+        ],
         "cinema_url": "https://www.mymovies.it/cinema/roma/20764/"
+      },
+      "Quattro Fontane": {
+        "orari": [
+          "16:00",
+          "18:20"
+        ],
+        "orari_vo": [
+          "20:45"
+        ],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/4907/"
       }
     },
     "film_url": "https://www.mymovies.it/film/2026/la-venere-elettrica/",
@@ -1053,22 +1461,28 @@
     "cinema_orari": {
       "CINEMA Adriano": {
         "orari": [
-          "16:30"
+          "15:00",
+          "17:40",
+          "20:10",
+          "22:40"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5263/"
       },
       "CINEMA Andromeda": {
         "orari": [
-          "16:15"
+          "16:30",
+          "19:00",
+          "21:30"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5264/"
       },
       "CINEMA Atlantic": {
         "orari": [
-          "15:00",
-          "17:20"
+          "15:30",
+          "17:00",
+          "19:20"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5261/"
@@ -1076,7 +1490,8 @@
       "CINEMA Barberini": {
         "orari": [],
         "orari_vo": [
-          "17:10"
+          "14:30",
+          "16:20"
         ],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5258/"
       },
@@ -1089,7 +1504,9 @@
       },
       "CINEMA Cineland": {
         "orari": [
-          "16:30"
+          "16:00",
+          "18:30",
+          "21:00"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5292/"
@@ -1104,7 +1521,7 @@
       },
       "CINEMA Madison": {
         "orari": [
-          "17:30"
+          "17:00"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/4916/"
@@ -1113,8 +1530,7 @@
         "orari": [
           "15:30",
           "17:50",
-          "21:40",
-          "21:45"
+          "20:10"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/4914/"
@@ -1122,72 +1538,67 @@
       "Multisala Odeon": {
         "orari": [
           "15:30",
-          "17:50"
+          "17:50",
+          "19:30"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/4911/"
       },
       "The Screen Cinemas Roma Ottavia": {
         "orari": [
-          "16:45"
+          "16:25",
+          "18:55",
+          "21:30"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5876/"
       },
       "The Space Moderno": {
         "orari": [
-          "11:20",
-          "14:20",
-          "17:15",
-          "18:30"
+          "15:00",
+          "18:00"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5271/"
       },
       "The Space Parco de Medici": {
         "orari": [
-          "11:05",
+          "11:25",
           "12:10",
           "13:00",
-          "14:00",
-          "15:00",
+          "14:50",
+          "15:20",
           "16:10",
-          "17:00",
           "18:20",
-          "20:00",
-          "21:20",
-          "22:40"
+          "21:20"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5270/"
       },
       "CINEMA Trianon": {
         "orari": [
-          "15:30"
+          "15:30",
+          "18:00"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5236/"
       },
       "Uci Cinemas Parco Leonardo": {
         "orari": [
-          "13:00",
           "14:00",
           "15:10",
+          "16:00",
           "17:00",
-          "18:10",
-          "19:10"
+          "19:10",
+          "22:10"
         ],
-        "orari_vo": [
-          "15:50"
-        ],
+        "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/6882/"
       },
       "Uci Cinemas Porta di Roma": {
         "orari": [
           "14:00",
-          "15:00",
           "17:00",
-          "18:30",
           "19:10",
           "22:10"
         ],
@@ -1196,22 +1607,21 @@
       },
       "Uci Cinemas Roma Est": {
         "orari": [
-          "14:00",
-          "17:00",
-          "18:00",
+          "14:30",
+          "17:20",
           "19:10",
-          "22:10"
+          "22:00"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/20401/"
       },
       "Uci Luce Maximo": {
         "orari": [
-          "13:00",
-          "14:00",
-          "17:00",
-          "19:10",
-          "22:10"
+          "13:10",
+          "13:50",
+          "16:40",
+          "19:35",
+          "21:20"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/24052/"
@@ -1257,54 +1667,82 @@
     "cinema_orari": {
       "CINEMA Adriano": {
         "orari": [
-          "16:30"
+          "15:00",
+          "18:00",
+          "21:00"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5263/"
       },
       "CINEMA Andromeda": {
         "orari": [
-          "17:00"
+          "16:00"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5264/"
       },
-      "CINEMA Barberini": {
+      "CINEMA Atlantic": {
         "orari": [
-          "13:45"
+          "21:40"
         ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5261/"
+      },
+      "CINEMA Barberini": {
+        "orari": [],
         "orari_vo": [
-          "13:45",
-          "16:30",
-          "19:15"
+          "14:15",
+          "17:00",
+          "19:45",
+          "22:30"
         ],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5258/"
       },
+      "CINEMA Broadway": {
+        "orari": [
+          "21:10"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5262/"
+      },
       "CINEMA Cineland": {
         "orari": [
-          "16:30"
+          "16:30",
+          "20:30"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5292/"
       },
       "Eurcine Multisala": {
         "orari": [
-          "16:30"
+          "15:30",
+          "18:30",
+          "21:30"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/4966/"
       },
+      "CINEMA FCE Majestic": {
+        "orari": [],
+        "orari_vo": [
+          "18:20"
+        ],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/24682/"
+      },
       "CINEMA Giulio Cesare": {
         "orari": [
-          "16:30"
+          "15:30"
         ],
-        "orari_vo": [],
+        "orari_vo": [
+          "19:05"
+        ],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5249/"
       },
       "CINEMA Intrastevere": {
         "orari": [],
         "orari_vo": [
-          "17:00"
+          "17:00",
+          "21:45"
         ],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5245/"
       },
@@ -1313,75 +1751,92 @@
           "16:00",
           "19:00"
         ],
-        "orari_vo": [],
+        "orari_vo": [
+          "22:00"
+        ],
         "cinema_url": "https://www.mymovies.it/cinema/roma/4914/"
+      },
+      "Quattro Fontane": {
+        "orari": [],
+        "orari_vo": [
+          "15:45",
+          "18:40",
+          "21:30"
+        ],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/4907/"
+      },
+      "CINEMA Savoy": {
+        "orari": [
+          "21:00"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/4905/"
       },
       "The Space Moderno": {
         "orari": [
-          "22:15"
+          "22:50"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5271/"
       },
       "The Space Parco de Medici": {
         "orari": [
-          "11:10",
-          "12:45",
+          "13:05",
           "14:45",
-          "16:15",
+          "16:35",
           "18:15",
-          "19:45",
-          "21:45"
+          "21:45",
+          "23:45"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5270/"
       },
+      "CINEMA Trianon": {
+        "orari": [
+          "21:30"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5236/"
+      },
       "CINEMA Troisi": {
         "orari": [],
         "orari_vo": [
-          "11:00",
-          "18:30"
+          "16:00"
         ],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5243/"
       },
       "Uci Cinemas Parco Leonardo": {
         "orari": [
-          "14:10",
-          "16:00",
-          "17:35",
-          "21:00"
+          "14:40",
+          "21:20"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/6882/"
       },
       "Uci Cinemas Porta di Roma": {
         "orari": [
-          "13:50",
+          "13:20",
           "15:30",
-          "17:30",
-          "21:00"
+          "16:40",
+          "20:01",
+          "23:20"
         ],
-        "orari_vo": [
-          "12:00"
-        ],
+        "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/20642/"
       },
       "Uci Cinemas Roma Est": {
         "orari": [
           "15:00",
           "18:30",
-          "21:10",
-          "21:40",
-          "22:00"
+          "22:10",
+          "23:50"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/20401/"
       },
       "Uci Luce Maximo": {
         "orari": [
-          "15:40",
-          "19:20",
-          "22:00"
+          "22:20"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/24052/"
@@ -1394,12 +1849,12 @@
     "scheda": 10,
     "titolo": "AVENGERS - DOOMSDAY",
     "valutazioni": {
-      "MYMONETRO": "2.70",
+      "MYMONETRO": "2.69",
       "MYMOVIES.IT": "2.50",
       "CRITICA": "2.42",
-      "PUBBLICO": "3.18"
+      "PUBBLICO": "3.14"
     },
-    "consigliato": "SI",
+    "consigliato": "NI",
     "genere": [
       "Azione",
       "Fantascienza"
@@ -1427,63 +1882,92 @@
     "cinema_orari": {
       "CINEMA Adriano": {
         "orari": [
-          "16:15"
+          "15:00",
+          "18:00",
+          "19:30",
+          "21:00",
+          "22:30"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5263/"
       },
       "CINEMA Andromeda": {
         "orari": [
-          "16:30"
+          "18:30",
+          "21:20"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5264/"
       },
+      "CINEMA Antares": {
+        "orari": [
+          "21:15"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5259/"
+      },
       "CINEMA Atlantic": {
         "orari": [
-          "16:30"
+          "15:00",
+          "18:50",
+          "21:50"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5261/"
       },
       "CINEMA Barberini": {
-        "orari": [
-          "19:15"
-        ],
+        "orari": [],
         "orari_vo": [
-          "13:40",
-          "14:00",
-          "16:30",
-          "19:15"
+          "16:45",
+          "19:30",
+          "22:15"
         ],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5258/"
       },
       "CINEMA Broadway": {
         "orari": [
-          "17:00"
+          "16:25"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5262/"
       },
       "CINEMA Cineland": {
         "orari": [
-          "17:00"
+          "15:45",
+          "18:50"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5292/"
       },
+      "CINEMA Doria": {
+        "orari": [
+          "21:30"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5253/"
+      },
       "Eurcine Multisala": {
         "orari": [
-          "16:30"
+          "15:30",
+          "18:30",
+          "21:30"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/4966/"
       },
-      "CINEMA Giulio Cesare": {
+      "CINEMA FCE Majestic": {
         "orari": [
-          "16:30"
+          "21:30"
         ],
         "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/24682/"
+      },
+      "CINEMA Giulio Cesare": {
+        "orari": [],
+        "orari_vo": [
+          "18:30",
+          "21:30"
+        ],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5249/"
       },
       "CINEMA Jolly": {
@@ -1493,46 +1977,41 @@
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5244/"
       },
-      "CINEMA Madison": {
-        "orari": [
-          "17:05"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/4916/"
-      },
       "CINEMA Multisala Lux": {
         "orari": [
           "16:00",
-          "19:00"
+          "19:00",
+          "22:00"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/4914/"
       },
       "Multisala Odeon": {
         "orari": [
-          "16:00"
+          "22:00"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/4911/"
       },
       "CINEMA Savoy": {
         "orari": [
-          "16:01"
+          "16:00"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/4905/"
       },
       "The Screen Cinemas Roma Ottavia": {
         "orari": [
-          "16:30"
+          "15:30",
+          "18:35",
+          "21:40"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5876/"
       },
       "The Space Moderno": {
         "orari": [
-          "11:20",
-          "15:00",
+          "15:20",
           "21:30"
         ],
         "orari_vo": [],
@@ -1540,77 +2019,71 @@
       },
       "The Space Parco de Medici": {
         "orari": [
-          "11:20",
-          "12:30",
+          "11:15",
+          "12:10",
           "13:30",
-          "15:35",
-          "16:15",
+          "15:10",
           "17:10",
           "18:00",
-          "19:10",
+          "19:20",
           "20:40",
           "21:30",
-          "22:10"
+          "22:20",
+          "22:50"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5270/"
       },
       "CINEMA Trianon": {
         "orari": [
-          "15:30"
+          "15:30",
+          "18:30"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5236/"
       },
       "Uci Cinemas Parco Leonardo": {
         "orari": [
-          "13:30",
-          "15:00",
-          "17:20",
-          "19:40",
-          "20:45"
+          "14:20",
+          "17:50",
+          "20:40",
+          "21:30",
+          "22:20",
+          "23:50"
         ],
-        "orari_vo": [
-          "20:35"
-        ],
+        "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/6882/"
       },
       "Uci Cinemas Porta di Roma": {
         "orari": [
-          "12:50",
-          "13:30",
-          "14:50",
-          "16:20",
+          "13:50",
           "17:20",
           "18:40",
-          "20:20",
-          "21:20",
-          "22:00",
-          "22:20"
+          "20:40",
+          "22:50"
         ],
-        "orari_vo": [
-          "20:40"
-        ],
+        "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/20642/"
       },
       "Uci Cinemas Roma Est": {
         "orari": [
-          "13:30",
+          "14:00",
           "15:10",
           "17:30",
+          "20:20",
           "21:00",
-          "21:30",
-          "22:00"
+          "22:20",
+          "23:30"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/20401/"
       },
       "Uci Luce Maximo": {
         "orari": [
-          "12:00",
-          "13:30",
-          "17:20",
-          "21:20"
+          "14:00",
+          "17:30",
+          "21:00",
+          "23:30"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/24052/"
@@ -1652,33 +2125,47 @@
     "vm": "N.D.",
     "consigli_visione": "N.D.",
     "cinema_orari": {
-      "CINEMA Giulio Cesare": {
+      "CINEMA Alhambra": {
         "orari": [
-          "15:20",
-          "17:20"
+          "19:20"
         ],
         "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5157/"
+      },
+      "CINEMA Giulio Cesare": {
+        "orari": [
+          "16:30",
+          "19:00"
+        ],
+        "orari_vo": [
+          "21:45"
+        ],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5249/"
       },
       "CINEMA Greenwich": {
         "orari": [
-          "16:00"
+          "16:30"
         ],
         "orari_vo": [
-          "18:15"
+          "18:45",
+          "21:30"
         ],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5247/"
       },
-      "CINEMA Multisala Lux": {
+      "Quattro Fontane": {
         "orari": [
-          "17:50"
+          "16:00",
+          "18:20"
         ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/4914/"
+        "orari_vo": [
+          "20:45"
+        ],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/4907/"
       },
       "CINEMA Tibur": {
         "orari": [
-          "18:00"
+          "18:00",
+          "21:15"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5606/"
@@ -1720,6 +2207,20 @@
     "vm": "V.M. 14",
     "consigli_visione": "N.D.",
     "cinema_orari": {
+      "Azzurro Scipioni": {
+        "orari": [
+          "18:30"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5313/"
+      },
+      "CINEMA Farnese": {
+        "orari": [],
+        "orari_vo": [
+          "21:30"
+        ],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/6891/"
+      },
       "CINEMA Nuovo Olimpia": {
         "orari": [],
         "orari_vo": [
@@ -1767,59 +2268,84 @@
       "CINEMA Adriano": {
         "orari": [
           "15:00",
-          "17:00"
+          "17:45",
+          "20:40"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5263/"
       },
+      "CINEMA Alhambra": {
+        "orari": [
+          "17:15",
+          "20:50"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5157/"
+      },
       "CINEMA Andromeda": {
         "orari": [
-          "16:00"
+          "16:00",
+          "18:45"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5264/"
       },
       "CINEMA Antares": {
         "orari": [
-          "16:00"
+          "16:00",
+          "18:45"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5259/"
       },
       "CINEMA Atlantic": {
         "orari": [
-          "15:00",
-          "17:10"
+          "17:20",
+          "20:00"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5261/"
       },
       "CINEMA Barberini": {
         "orari": [
-          "14:00",
-          "16:30",
-          "19:00"
+          "14:30",
+          "17:45",
+          "19:00",
+          "21:45"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5258/"
       },
       "CINEMA Broadway": {
         "orari": [
-          "17:30"
+          "17:00",
+          "21:15"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5262/"
       },
+      "CINEMA Caravaggio": {
+        "orari": [
+          "16:00",
+          "18:25",
+          "20:50"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/6430/"
+      },
       "CINEMA Cineland": {
         "orari": [
-          "15:45"
+          "15:45",
+          "18:30",
+          "21:15"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5292/"
       },
       "CINEMA Doria": {
         "orari": [
-          "16:00"
+          "16:00",
+          "18:45"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5253/"
@@ -1827,45 +2353,52 @@
       "CINEMA Eden": {
         "orari": [
           "14:30",
-          "16:30"
+          "16:30",
+          "19:00"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5255/"
       },
       "Eurcine Multisala": {
         "orari": [
-          "15:30"
+          "15:30",
+          "18:10",
+          "20:45",
+          "21:30"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/4966/"
       },
       "CINEMA Farnese": {
         "orari": [
-          "16:00",
-          "18:30"
+          "17:10",
+          "19:15"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/6891/"
       },
       "CINEMA FCE Majestic": {
         "orari": [
-          "15:35"
+          "15:05",
+          "21:45"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/24682/"
       },
       "CINEMA Giulio Cesare": {
         "orari": [
-          "15:30"
+          "16:15",
+          "18:50",
+          "21:31"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5249/"
       },
       "CINEMA Greenwich": {
         "orari": [
-          "15:45",
-          "18:00",
-          "18:15"
+          "16:15",
+          "18:45",
+          "21:15"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5247/"
@@ -1873,7 +2406,8 @@
       "CINEMA Intrastevere": {
         "orari": [
           "15:00",
-          "17:40"
+          "17:40",
+          "19:30"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5245/"
@@ -1889,8 +2423,9 @@
       },
       "CINEMA Madison": {
         "orari": [
-          "15:10",
-          "17:15"
+          "15:45",
+          "18:15",
+          "21:00"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/4916/"
@@ -1898,28 +2433,33 @@
       "CINEMA Multisala Lux": {
         "orari": [
           "16:00",
-          "18:45"
+          "18:45",
+          "21:30"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/4914/"
       },
       "Multisala Odeon": {
         "orari": [
-          "15:30"
+          "15:30",
+          "18:00"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/4911/"
       },
       "CINEMA Savoy": {
         "orari": [
-          "16:00"
+          "16:00",
+          "18:45",
+          "21:30"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/4905/"
       },
       "The Screen Cinemas Roma Ottavia": {
         "orari": [
-          "17:00"
+          "15:00",
+          "17:05"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5876/"
@@ -1927,31 +2467,32 @@
       "The Space Parco de Medici": {
         "orari": [
           "11:05",
-          "14:25",
+          "14:15",
           "17:35",
-          "20:55"
+          "20:40"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5270/"
       },
       "CINEMA Tibur": {
         "orari": [
-          "16:00"
+          "16:00",
+          "18:45"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5606/"
       },
       "CINEMA Trianon": {
         "orari": [
-          "16:00"
+          "16:00",
+          "18:45"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5236/"
       },
       "Uci Cinemas Parco Leonardo": {
         "orari": [
-          "14:30",
-          "17:50",
+          "17:40",
           "21:00"
         ],
         "orari_vo": [],
@@ -1961,24 +2502,21 @@
         "orari": [
           "11:40",
           "15:00",
-          "18:00",
-          "21:10"
+          "18:00"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/20642/"
       },
       "Uci Cinemas Roma Est": {
         "orari": [
-          "11:40",
-          "14:50",
-          "20:20"
+          "18:00"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/20401/"
       },
       "Uci Luce Maximo": {
         "orari": [
-          "19:00"
+          "20:10"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/24052/"
@@ -2020,17 +2558,18 @@
     "vm": "N.D.",
     "consigli_visione": "N.D.",
     "cinema_orari": {
-      "CINEMA Barberini": {
+      "CINEMA Broadway": {
         "orari": [
-          "15:00"
+          "19:20"
         ],
         "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5258/"
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5262/"
       },
       "CINEMA Eden": {
         "orari": [
-          "15:00",
-          "17:10"
+          "17:10",
+          "19:20",
+          "21:30"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5255/"
@@ -2038,7 +2577,9 @@
       "Eurcine Multisala": {
         "orari": [
           "15:30",
-          "17:30"
+          "17:30",
+          "19:30",
+          "21:30"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/4966/"
@@ -2046,27 +2587,49 @@
       "CINEMA Giulio Cesare": {
         "orari": [
           "15:30",
-          "17:30"
+          "17:30",
+          "19:30",
+          "21:30"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5249/"
       },
       "CINEMA Mignon": {
         "orari": [
-          "16:00",
-          "18:00"
+          "15:20",
+          "19:50",
+          "21:45"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/4912/"
+      },
+      "CINEMA Multisala Lux": {
+        "orari": [
+          "20:00",
+          "22:00"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/4914/"
       },
       "CINEMA Nuovo Sacher": {
         "orari": [
           "15:00",
           "17:10",
-          "19:20"
+          "19:20",
+          "21:30"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5268/"
+      },
+      "Quattro Fontane": {
+        "orari": [
+          "15:30",
+          "17:30",
+          "19:30",
+          "21:30"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/4907/"
       }
     },
     "film_url": "https://www.mymovies.it/film/2026/succedera-questa-notte/",
@@ -2074,48 +2637,47 @@
   },
   {
     "scheda": 15,
-    "titolo": "IL CASO MARIE-CLAIRE",
+    "titolo": "LA NOTTE DELLE FRAGOLE",
     "valutazioni": {
-      "MYMONETRO": "2.72",
-      "MYMOVIES.IT": "2.50",
-      "CRITICA": "2.94",
-      "PUBBLICO": "N.D."
+      "MYMONETRO": "2.88",
+      "MYMOVIES.IT": "3.00",
+      "CRITICA": "2.65",
+      "PUBBLICO": "2.98"
     },
     "consigliato": "SI",
     "genere": [
-      "Drammatico"
+      "Commedia"
     ],
     "paesi": [
-      "Francia"
+      "Italia"
     ],
     "anno": "2026",
-    "durata_minuti": 102,
-    "trama": "Un courtroom drama dalla scrittura un po' troppo rigida. Ma utile per ricordarsi di un episodio fondamentale per la storia dei diritti femminili",
+    "durata_minuti": 92,
+    "trama": "Tutto ciò che ci aspettiamo da Ficarra&Picone. Qualche battuta gustosa, battibecchi divertenti, un po' di tenerezza e una spruzzata di pathos",
     "regia": [
-      "Lauriane Escaffre",
-      "Yvo Muller"
+      "Alessandro Genovesi"
     ],
     "cast": [
-      "Charlotte Gainsbourg",
-      "Cécile De France",
-      "Grégory Gadebois",
-      "Saul Benchetrit"
+      "Valentino Picone",
+      "Salvo Ficarra",
+      "Anna Foglietta",
+      "Vittoria Puccini"
     ],
-    "uscita": "10 dicembre 2026",
-    "distribuzione": "Bim Distribuzione",
+    "uscita": "26 novembre 2026",
+    "distribuzione": "Medusa",
     "vm": "N.D.",
     "consigli_visione": "N.D.",
     "cinema_orari": {
-      "CINEMA Giulio Cesare": {
+      "Teatro Don Bosco": {
         "orari": [
-          "17:30"
+          "20:45"
         ],
         "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5249/"
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5234/"
       }
     },
-    "film_url": "https://www.mymovies.it/film/2026/il-caso-marieclaire/",
-    "poster_url": "https://pad.mymovies.it/filmclub/2026/04/066/immpg1.jpg"
+    "film_url": "https://www.mymovies.it/film/2026/la-notte-delle-fragole/",
+    "poster_url": "https://pad.mymovies.it/filmclub/2026/06/005/imm.jpg"
   },
   {
     "scheda": 16,
@@ -2153,21 +2715,22 @@
     "cinema_orari": {
       "CINEMA Adriano": {
         "orari": [
-          "16:00"
+          "15:40",
+          "18:00"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5263/"
       },
       "CINEMA Dei Piccoli": {
         "orari": [
-          "17:30"
+          "17:50"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/4968/"
       },
       "CINEMA Madison": {
         "orari": [
-          "15:30"
+          "15:15"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/4916/"
@@ -2181,8 +2744,8 @@
       },
       "Uci Cinemas Parco Leonardo": {
         "orari": [
-          "14:45",
-          "16:15"
+          "14:50",
+          "16:10"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/6882/"
@@ -2196,7 +2759,6 @@
       },
       "Uci Cinemas Roma Est": {
         "orari": [
-          "14:30",
           "16:10"
         ],
         "orari_vo": [],
@@ -2242,14 +2804,15 @@
     "cinema_orari": {
       "CINEMA Adriano": {
         "orari": [
-          "16:00"
+          "15:50"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5263/"
       },
       "CINEMA Madison": {
         "orari": [
-          "17:30"
+          "17:20",
+          "19:30"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/4916/"
@@ -2294,41 +2857,51 @@
       "CINEMA Eden": {
         "orari": [
           "15:00",
-          "17:10"
+          "21:30"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5255/"
       },
       "Eurcine Multisala": {
         "orari": [
-          "15:30",
-          "17:30"
+          "15:15",
+          "19:15"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/4966/"
       },
       "CINEMA Giulio Cesare": {
         "orari": [
-          "15:30"
+          "15:15",
+          "17:10"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5249/"
       },
       "CINEMA Greenwich": {
         "orari": [
-          "16:00"
+          "15:30"
         ],
-        "orari_vo": [
-          "18:45"
-        ],
+        "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5247/"
       },
       "Nuovo Cinema Aquila": {
-        "orari": [
-          "15:10"
+        "orari": [],
+        "orari_vo": [
+          "21:15"
         ],
-        "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/20764/"
+      },
+      "Quattro Fontane": {
+        "orari": [
+          "15:30",
+          "17:30",
+          "19:30"
+        ],
+        "orari_vo": [
+          "21:30"
+        ],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/4907/"
       }
     },
     "film_url": "https://www.mymovies.it/film/2026/un-talento-per-il-crimine/",
@@ -2369,7 +2942,7 @@
     "cinema_orari": {
       "CINEMA Madison": {
         "orari": [
-          "15:15"
+          "17:15"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/4916/"
@@ -2380,47 +2953,48 @@
   },
   {
     "scheda": 20,
-    "titolo": "SE DOMANI NON TORNO",
+    "titolo": "IL CORSETTO",
     "valutazioni": {
-      "MYMONETRO": "3.31",
-      "MYMOVIES.IT": "3.00",
-      "CRITICA": "2.82",
-      "PUBBLICO": "4.11"
+      "MYMONETRO": "3.97",
+      "MYMOVIES.IT": "4.00",
+      "CRITICA": "3.94",
+      "PUBBLICO": "N.D."
     },
-    "consigliato": "SI",
+    "consigliato": "ASSOLUTAMENTE SI",
     "genere": [
-      "Drammatico"
+      "Animazione"
     ],
     "paesi": [
-      "Italia"
+      "Francia",
+      "Belgio"
     ],
     "anno": "2026",
-    "durata_minuti": 107,
-    "trama": "Una storia intima di perdita e disperazione che diventa riflessione sul patriarcato. Con l'interpretazione potentissima di Filippo Timi",
+    "durata_minuti": 90,
+    "trama": "Un delizioso romanzo di formazione che sovverte gli stereotipi",
     "regia": [
-      "Paola Randi"
+      "Louis Clichy"
     ],
     "cast": [
-      "Tommaso Allione",
-      "Tecla Bossi",
-      "Sabrina Martina",
-      "Filippo Timi"
+      "Alexandre Astier",
+      "Rod Paradot",
+      "Brune Moulin",
+      "Dimitris Golas"
     ],
-    "uscita": "5 novembre 2026",
-    "distribuzione": "Notorious Pictures",
+    "uscita": "10 dicembre 2026",
+    "distribuzione": "Movies Inspired",
     "vm": "N.D.",
     "consigli_visione": "N.D.",
     "cinema_orari": {
-      "CINEMA Troisi": {
+      "CINEMA Farnese": {
         "orari": [
-          "09:00"
+          "15:30"
         ],
         "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5243/"
+        "cinema_url": "https://www.mymovies.it/cinema/roma/6891/"
       }
     },
-    "film_url": "https://www.mymovies.it/film/2026/se-domani-non-torno/",
-    "poster_url": "https://pad.mymovies.it/filmclub/2025/12/133/imm.jpg"
+    "film_url": "https://www.mymovies.it/film/2026/il-corsetto/",
+    "poster_url": "https://pad.mymovies.it/filmclub/2026/04/061/imm.jpg"
   },
   {
     "scheda": 21,
@@ -2457,7 +3031,9 @@
     "cinema_orari": {
       "CINEMA Madison": {
         "orari": [
-          "15:05"
+          "17:00",
+          "19:15",
+          "21:15"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/4916/"
@@ -2506,7 +3082,7 @@
     "cinema_orari": {
       "CINEMA Mignon": {
         "orari": [
-          "17:00"
+          "17:15"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/4912/"
@@ -2557,14 +3133,16 @@
     "cinema_orari": {
       "CINEMA Intrastevere": {
         "orari": [
-          "15:30"
+          "15:30",
+          "19:45"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5245/"
       },
       "CINEMA Madison": {
         "orari": [
-          "15:30"
+          "15:15",
+          "19:30"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/4916/"
@@ -2575,6 +3153,50 @@
   },
   {
     "scheda": 24,
+    "titolo": "KIKI - CONSEGNE A DOMICILIO",
+    "valutazioni": {
+      "MYMONETRO": "3.63",
+      "MYMOVIES.IT": "3.00",
+      "CRITICA": "4.06",
+      "PUBBLICO": "3.82"
+    },
+    "consigliato": "SI",
+    "genere": [
+      "Animazione"
+    ],
+    "paesi": [
+      "Giappone"
+    ],
+    "anno": "1989",
+    "durata_minuti": 102,
+    "trama": "Da strega a ragazzina, un racconto di formazione che mostra il lato più verista del Miyazaki-pensiero",
+    "regia": [
+      "Hayao Miyazaki"
+    ],
+    "cast": [
+      "Minami Takayama",
+      "Kappei Yamaguchi",
+      "Rei Sakuma",
+      "Akio Ôtsuka"
+    ],
+    "uscita": "3 dicembre 2026",
+    "distribuzione": "Lucky Red",
+    "vm": "N.D.",
+    "consigli_visione": "Film per tutti",
+    "cinema_orari": {
+      "Nuovo Cinema Aquila": {
+        "orari": [
+          "17:30"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/20764/"
+      }
+    },
+    "film_url": "https://www.mymovies.it/film/1989/kiki-consegne-a-domicilio/",
+    "poster_url": "https://pad.mymovies.it/filmclub/2010/10/092/imm.jpg"
+  },
+  {
+    "scheda": 25,
     "titolo": "IL RE DEI RE - LA PIÙ GRANDE STORIA MAI RACCONTATA",
     "valutazioni": {
       "MYMONETRO": "N.D.",
@@ -2608,7 +3230,7 @@
     "cinema_orari": {
       "The Space Parco de Medici": {
         "orari": [
-          "11:45"
+          "11:50"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5270/"
@@ -2618,105 +3240,7 @@
     "poster_url": "https://pad.mymovies.it/filmclub/2025/04/193/imm.jpg"
   },
   {
-    "scheda": 25,
-    "titolo": "LA BOLA NEGRA",
-    "valutazioni": {
-      "MYMONETRO": "2.97",
-      "MYMOVIES.IT": "3.50",
-      "CRITICA": "2.44",
-      "PUBBLICO": "N.D."
-    },
-    "consigliato": "SI",
-    "genere": [
-      "Drammatico",
-      "Musical"
-    ],
-    "paesi": [
-      "Spagna",
-      "Francia"
-    ],
-    "anno": "2026",
-    "durata_minuti": 155,
-    "trama": "Tonante, espansivo, esorbitante, un affresco epico di quasi tre ore sull'amore e l'arte in tempo di guerra",
-    "regia": [
-      "Javier Ambrossi",
-      "Javier Calvo"
-    ],
-    "cast": [
-      "Guitarricadelafuente",
-      "Lorenzo Zurzolo",
-      "Javier Butler",
-      "Teo Lucadamo"
-    ],
-    "uscita": "14 gennaio 2027",
-    "distribuzione": "Movies Inspired",
-    "vm": "N.D.",
-    "consigli_visione": "N.D.",
-    "cinema_orari": {
-      "CINEMA Farnese": {
-        "orari": [],
-        "orari_vo": [
-          "18:15"
-        ],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/6891/"
-      },
-      "Quattro Fontane": {
-        "orari": [],
-        "orari_vo": [
-          "21:00"
-        ],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/4907/"
-      }
-    },
-    "film_url": "https://www.mymovies.it/film/2026/la-bola-negra/",
-    "poster_url": "https://pad.mymovies.it/filmclub/2026/04/051/immpg1.jpg"
-  },
-  {
     "scheda": 26,
-    "titolo": "PULP FICTION",
-    "valutazioni": {
-      "MYMONETRO": "3.97",
-      "MYMOVIES.IT": "3.75",
-      "CRITICA": "4.00",
-      "PUBBLICO": "4.16"
-    },
-    "consigliato": "ASSOLUTAMENTE SI",
-    "genere": [
-      "Hard boiled"
-    ],
-    "paesi": [
-      "USA"
-    ],
-    "anno": "1994",
-    "durata_minuti": 150,
-    "trama": "Un capolavoro pop che dà nuova vita a situazioni cinematografiche ultra-classiche",
-    "regia": [
-      "Quentin Tarantino"
-    ],
-    "cast": [
-      "John Travolta",
-      "Samuel L. Jackson",
-      "Tim Roth",
-      "Amanda Plummer"
-    ],
-    "uscita": "18 novembre 2024",
-    "distribuzione": "Lucky Red",
-    "vm": "V.M. 14",
-    "consigli_visione": "Ragazzi +16",
-    "cinema_orari": {
-      "CINEMA Troisi": {
-        "orari": [],
-        "orari_vo": [
-          "21:15"
-        ],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5243/"
-      }
-    },
-    "film_url": "https://www.mymovies.it/film/1994/pulpfiction/",
-    "poster_url": "https://pad.mymovies.it/filmclub/2006/08/102/imm.jpg"
-  },
-  {
-    "scheda": 27,
     "titolo": "WILD HORSE NINE",
     "valutazioni": {
       "MYMONETRO": "3.90",
@@ -2750,18 +3274,28 @@
     "vm": "N.D.",
     "consigli_visione": "N.D.",
     "cinema_orari": {
+      "CINEMA Farnese": {
+        "orari": [
+          "17:10"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/6891/"
+      },
       "CINEMA Greenwich": {
         "orari": [
-          "16:30"
+          "17:25",
+          "19:35"
         ],
         "orari_vo": [
-          "18:00"
+          "21:00"
         ],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5247/"
       },
       "CINEMA Madison": {
         "orari": [
-          "17:30"
+          "15:10",
+          "19:30",
+          "21:35"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/4916/"
@@ -2771,7 +3305,7 @@
     "poster_url": "https://pad.mymovies.it/filmclub/2026/04/140/imm.jpg"
   },
   {
-    "scheda": 28,
+    "scheda": 27,
     "titolo": "DIO RIDE",
     "valutazioni": {
       "MYMONETRO": "3.46",
@@ -2805,7 +3339,9 @@
     "cinema_orari": {
       "CINEMA Madison": {
         "orari": [
-          "17:30"
+          "17:20",
+          "19:30",
+          "21:35"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/4916/"
@@ -2822,97 +3358,7 @@
     "poster_url": "https://pad.mymovies.it/filmclub/2026/07/047/imm.jpg"
   },
   {
-    "scheda": 29,
-    "titolo": "THE TERMINAL",
-    "valutazioni": {
-      "MYMONETRO": "3.24",
-      "MYMOVIES.IT": "3.00",
-      "CRITICA": "N.D.",
-      "PUBBLICO": "3.48"
-    },
-    "consigliato": "SI",
-    "genere": [
-      "Commedia"
-    ],
-    "paesi": [
-      "USA"
-    ],
-    "anno": "2004",
-    "durata_minuti": 128,
-    "trama": "Tom Hanks e Steven Spielberg di nuovo in tandem",
-    "regia": [
-      "Steven Spielberg"
-    ],
-    "cast": [
-      "Tom Hanks",
-      "Catherine Zeta-Jones",
-      "Stanley Tucci",
-      "Diego Luna",
-      "Zoe Saldana"
-    ],
-    "uscita": "3 settembre 2004",
-    "distribuzione": "N.D.",
-    "vm": "N.D.",
-    "consigli_visione": "N.D.",
-    "cinema_orari": {
-      "Casa del Cinema": {
-        "orari": [
-          "18:00"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/20082/"
-      }
-    },
-    "film_url": "https://www.mymovies.it/film/2004/theterminal/",
-    "poster_url": "https://pad.mymovies.it/filmclub/2004/06/032/imm.jpg"
-  },
-  {
-    "scheda": 30,
-    "titolo": "ALTA FEDELTÀ",
-    "valutazioni": {
-      "MYMONETRO": "3.71",
-      "MYMOVIES.IT": "4.00",
-      "CRITICA": "N.D.",
-      "PUBBLICO": "3.41"
-    },
-    "consigliato": "SI",
-    "genere": [
-      "Commedia"
-    ],
-    "paesi": [
-      "USA"
-    ],
-    "anno": "2000",
-    "durata_minuti": 113,
-    "trama": "Ironia, leggerezza, umorismo, amore, umanità e lieto fine. Uso importante del testo fuori campo di Nick Hornby",
-    "regia": [
-      "Stephen Frears"
-    ],
-    "cast": [
-      "John Cusack",
-      "Iben Hjejle",
-      "Todd Louiso",
-      "Jack Black",
-      "Lisa Bonet"
-    ],
-    "uscita": "N.D.",
-    "distribuzione": "N.D.",
-    "vm": "N.D.",
-    "consigli_visione": "Ragazzi +16",
-    "cinema_orari": {
-      "CINEMA Troisi": {
-        "orari": [],
-        "orari_vo": [
-          "00:30"
-        ],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5243/"
-      }
-    },
-    "film_url": "https://www.mymovies.it/film/2000/altafedelta/",
-    "poster_url": "https://pad.mymovies.it/filmclub/2002/08/156/imm.jpg"
-  },
-  {
-    "scheda": 31,
+    "scheda": 28,
     "titolo": "LA GABBIANELLA E IL GATTO",
     "valutazioni": {
       "MYMONETRO": "3.38",
@@ -2946,7 +3392,8 @@
     "cinema_orari": {
       "CINEMA Dei Piccoli": {
         "orari": [
-          "16:00"
+          "14:50",
+          "16:20"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/4968/"
@@ -2956,7 +3403,7 @@
     "poster_url": "https://pad.mymovies.it/filmclub/2009/07/068/immpg1.jpg"
   },
   {
-    "scheda": 32,
+    "scheda": 29,
     "titolo": "IL RUMORE DELLE COSE NUOVE",
     "valutazioni": {
       "MYMONETRO": "2.57",
@@ -2988,6 +3435,13 @@
     "vm": "N.D.",
     "consigli_visione": "N.D.",
     "cinema_orari": {
+      "Teatro Don Bosco": {
+        "orari": [
+          "18:00"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5234/"
+      },
       "CINEMA Tiziano": {
         "orari": [
           "15:00"
@@ -3000,7 +3454,52 @@
     "poster_url": "https://pad.mymovies.it/filmclub/2025/11/037/imm.jpg"
   },
   {
-    "scheda": 33,
+    "scheda": 30,
+    "titolo": "LA GRANDE ABBUFFATA",
+    "valutazioni": {
+      "MYMONETRO": "3.63",
+      "MYMOVIES.IT": "3.25",
+      "CRITICA": "3.91",
+      "PUBBLICO": "3.74"
+    },
+    "consigliato": "SI",
+    "genere": [
+      "Commedia"
+    ],
+    "paesi": [
+      "Italia",
+      "Francia"
+    ],
+    "anno": "1973",
+    "durata_minuti": 125,
+    "trama": "Cibo, sesso e morte. Un film testimone di un'epoca e dell'opera di un grande regista",
+    "regia": [
+      "Marco Ferreri"
+    ],
+    "cast": [
+      "Ugo Tognazzi",
+      "Michel Piccoli",
+      "Marcello Mastroianni",
+      "Philippe Noiret"
+    ],
+    "uscita": "11 dicembre 2023",
+    "distribuzione": "Cat People",
+    "vm": "N.D.",
+    "consigli_visione": "N.D.",
+    "cinema_orari": {
+      "CINEMA Troisi": {
+        "orari": [],
+        "orari_vo": [
+          "00:30"
+        ],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5243/"
+      }
+    },
+    "film_url": "https://www.mymovies.it/film/1973/la-grande-abbuffata/",
+    "poster_url": "https://pad.mymovies.it/filmclub/2005/11/113/imm.jpg"
+  },
+  {
+    "scheda": 31,
     "titolo": "SOLDATO BLU",
     "valutazioni": {
       "MYMONETRO": "3.85",
@@ -3045,7 +3544,7 @@
     "poster_url": "https://pad.mymovies.it/filmclub/2005/10/150/imm.jpg"
   },
   {
-    "scheda": 34,
+    "scheda": 32,
     "titolo": "MINOTAUR",
     "valutazioni": {
       "MYMONETRO": "3.86",
@@ -3099,7 +3598,7 @@
     "poster_url": "https://pad.mymovies.it/filmclub/2026/04/052/imm.jpg"
   },
   {
-    "scheda": 35,
+    "scheda": 33,
     "titolo": "L'IMPERO DEI SENSI",
     "valutazioni": {
       "MYMONETRO": "3.50",
@@ -3135,7 +3634,7 @@
       "CINEMA Troisi": {
         "orari": [],
         "orari_vo": [
-          "16:30"
+          "14:00"
         ],
         "cinema_url": "https://www.mymovies.it/cinema/roma/5243/"
       }
@@ -3144,7 +3643,51 @@
     "poster_url": "https://pad.mymovies.it/filmclub/2006/03/080/imm.jpg"
   },
   {
-    "scheda": 36,
+    "scheda": 34,
+    "titolo": "SACRO GRA",
+    "valutazioni": {
+      "MYMONETRO": "3.26",
+      "MYMOVIES.IT": "4.00",
+      "CRITICA": "3.00",
+      "PUBBLICO": "2.79"
+    },
+    "consigliato": "SI",
+    "genere": [
+      "Documentario"
+    ],
+    "paesi": [
+      "Italia"
+    ],
+    "anno": "2013",
+    "durata_minuti": 93,
+    "trama": "Distruggendo ogni convenzione sul documentario, Rosi guarda e fa guardare la realtà come fosse cinema",
+    "regia": [
+      "Gianfranco Rosi"
+    ],
+    "cast": [
+      "Francesco De Santis (II)",
+      "Gaetano Finocchi",
+      "Roberto Giuliani",
+      "Daniel Ona"
+    ],
+    "uscita": "19 settembre 2013",
+    "distribuzione": "Officine Ubu",
+    "vm": "N.D.",
+    "consigli_visione": "N.D.",
+    "cinema_orari": {
+      "Casa del Cinema": {
+        "orari": [
+          "17:00"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/20082/"
+      }
+    },
+    "film_url": "https://www.mymovies.it/film/2013/sacrogra/",
+    "poster_url": "https://pad.mymovies.it/filmclub/2013/07/096/imm.jpg"
+  },
+  {
+    "scheda": 35,
     "titolo": "VOGLIAMO VIVERE!",
     "valutazioni": {
       "MYMONETRO": "4.38",
@@ -3189,7 +3732,92 @@
     "poster_url": "https://pad.mymovies.it/filmclub/2006/01/255/imm.jpg"
   },
   {
+    "scheda": 36,
+    "titolo": "MUSTANG",
+    "valutazioni": {
+      "MYMONETRO": "3.18",
+      "MYMOVIES.IT": "3.50",
+      "CRITICA": "3.29",
+      "PUBBLICO": "2.75"
+    },
+    "consigliato": "SI",
+    "genere": [
+      "Documentario"
+    ],
+    "paesi": [
+      "Italia"
+    ],
+    "anno": "2026",
+    "durata_minuti": 105,
+    "trama": "Un racconto commovente e senza filtri, in cui il ricordo non si ferma alla perdita, ma si lascia andare al flusso della vita",
+    "regia": [
+      "Kasia Smutniak"
+    ],
+    "cast": [],
+    "uscita": "23 novembre 2026",
+    "distribuzione": "Fandango",
+    "vm": "N.D.",
+    "consigli_visione": "N.D.",
+    "cinema_orari": {
+      "Azzurro Scipioni": {
+        "orari": [
+          "16:30",
+          "21:00"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5313/"
+      }
+    },
+    "film_url": "https://www.mymovies.it/film/2026/mustang/",
+    "poster_url": "https://pad.mymovies.it/filmclub/2026/07/024/imm.jpg"
+  },
+  {
     "scheda": 37,
+    "titolo": "LA GRADIVA",
+    "valutazioni": {
+      "MYMONETRO": "3.79",
+      "MYMOVIES.IT": "3.50",
+      "CRITICA": "4.20",
+      "PUBBLICO": "3.67"
+    },
+    "consigliato": "SI",
+    "genere": [
+      "Drammatico"
+    ],
+    "paesi": [
+      "Francia",
+      "Italia"
+    ],
+    "anno": "2026",
+    "durata_minuti": 145,
+    "trama": "La regista Marine Altan riesce a creare un ritratto fresco, inquieto e realistico di una generazione allo sbando",
+    "regia": [
+      "Marine Atlan"
+    ],
+    "cast": [
+      "Colas Quignard",
+      "Suzanne Gerin",
+      "Mitia Capellier",
+      "Antonia Buresi"
+    ],
+    "uscita": "12 novembre 2026",
+    "distribuzione": "Fandango",
+    "vm": "N.D.",
+    "consigli_visione": "N.D.",
+    "cinema_orari": {
+      "CINEMA Intrastevere": {
+        "orari": [],
+        "orari_vo": [
+          "22:00"
+        ],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5245/"
+      }
+    },
+    "film_url": "https://www.mymovies.it/film/2026/gradiva/",
+    "poster_url": "https://pad.mymovies.it/filmclub/2026/04/130/imm.jpg"
+  },
+  {
+    "scheda": 38,
     "titolo": "IL GATTO COL CAPPELLO",
     "valutazioni": {
       "MYMONETRO": "3.34",
@@ -3224,7 +3852,7 @@
     "cinema_orari": {
       "CINEMA Madison": {
         "orari": [
-          "15:30"
+          "15:15"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/4916/"
@@ -3234,7 +3862,52 @@
     "poster_url": "https://pad.mymovies.it/filmclub/2025/07/018/imm.jpg"
   },
   {
-    "scheda": 38,
+    "scheda": 39,
+    "titolo": "ESTATE ROMANA",
+    "valutazioni": {
+      "MYMONETRO": "2.85",
+      "MYMOVIES.IT": "2.75",
+      "CRITICA": "N.D.",
+      "PUBBLICO": "2.95"
+    },
+    "consigliato": "SI",
+    "genere": [
+      "Drammatico"
+    ],
+    "paesi": [
+      "Italia"
+    ],
+    "anno": "2000",
+    "durata_minuti": 90,
+    "trama": "Un talento in embrione che ha trovato un proprio stile, ma non sa ancora verso quale direzione condurlo",
+    "regia": [
+      "Matteo Garrone"
+    ],
+    "cast": [
+      "Rossella Or",
+      "Monica Nappo",
+      "Salvatore Sansone",
+      "Victor Cavallo",
+      "Elvira Giannini"
+    ],
+    "uscita": "N.D.",
+    "distribuzione": "N.D.",
+    "vm": "N.D.",
+    "consigli_visione": "N.D.",
+    "cinema_orari": {
+      "Casa del Cinema": {
+        "orari": [
+          "19:00"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/20082/"
+      }
+    },
+    "film_url": "https://www.mymovies.it/film/2000/estateromana/",
+    "poster_url": "https://pad.mymovies.it/filmclub/2013/04/099/imm.jpg"
+  },
+  {
+    "scheda": 40,
     "titolo": "CAMBIARE L'ACQUA AI FIORI",
     "valutazioni": {
       "MYMONETRO": "N.D.",
@@ -3267,152 +3940,113 @@
     "vm": "N.D.",
     "consigli_visione": "N.D.",
     "cinema_orari": {
-      "CINEMA Multisala Lux": {
+      "CINEMA Adriano": {
         "orari": [
-          "21:15",
-          "21:20"
+          "18:20",
+          "21:00"
         ],
         "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/4914/"
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5263/"
       },
-      "Quattro Fontane": {
-        "orari": [],
-        "orari_vo": [
-          "21:15",
-          "21:20"
+      "CINEMA Atlantic": {
+        "orari": [
+          "15:00"
         ],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/4907/"
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5261/"
+      },
+      "The Space Moderno": {
+        "orari": [
+          "19:20"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5271/"
+      },
+      "The Space Parco de Medici": {
+        "orari": [
+          "11:05",
+          "19:10"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/5270/"
+      },
+      "Uci Cinemas Parco Leonardo": {
+        "orari": [
+          "20:35"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/6882/"
+      },
+      "Uci Cinemas Porta di Roma": {
+        "orari": [
+          "15:10"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/20642/"
+      },
+      "Uci Cinemas Roma Est": {
+        "orari": [
+          "14:50",
+          "21:10"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/20401/"
+      },
+      "Uci Luce Maximo": {
+        "orari": [
+          "18:30"
+        ],
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/24052/"
       }
     },
     "film_url": "https://www.mymovies.it/film/2026/cambiare-lacqua-ai-fiori/",
     "poster_url": "https://pad.mymovies.it/filmclub/2025/01/181/imm.jpg"
   },
   {
-    "scheda": 39,
-    "titolo": "MINNIE E MOSKOWITZ",
+    "scheda": 41,
+    "titolo": "RADIO PRAGA - LE ONDE DELLA LIBERTÀ",
     "valutazioni": {
-      "MYMONETRO": "3.25",
-      "MYMOVIES.IT": "3.50",
-      "CRITICA": "N.D.",
-      "PUBBLICO": "3.00"
+      "MYMONETRO": "3.49",
+      "MYMOVIES.IT": "3.00",
+      "CRITICA": "3.13",
+      "PUBBLICO": "4.33"
     },
     "consigliato": "SI",
-    "genere": [
-      "Commedia"
-    ],
-    "paesi": [
-      "USA"
-    ],
-    "anno": "1971",
-    "durata_minuti": 114,
-    "trama": "Cassavetes firma un un esperimento personale sulla commedia romantica che coglie da vicino il disordine delle relazioni umane",
-    "regia": [
-      "John Cassavetes"
-    ],
-    "cast": [
-      "Seymour Cassel",
-      "Gena Rowlands",
-      "Val Avery",
-      "Timothy Carey"
-    ],
-    "uscita": "9 novembre 2026",
-    "distribuzione": "Cineteca di Bologna",
-    "vm": "N.D.",
-    "consigli_visione": "Ragazzi +16",
-    "cinema_orari": {
-      "CINEMA Troisi": {
-        "orari": [],
-        "orari_vo": [
-          "14:00"
-        ],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5243/"
-      }
-    },
-    "film_url": "https://www.mymovies.it/film/1971/minnie-e-moskowitz/",
-    "poster_url": "https://pad.mymovies.it/filmclub/2009/01/023/imm.jpg"
-  },
-  {
-    "scheda": 40,
-    "titolo": "DISCOVER ROME",
-    "valutazioni": {
-      "MYMONETRO": "N.D.",
-      "MYMOVIES.IT": "N.D.",
-      "CRITICA": "N.D.",
-      "PUBBLICO": "3.11"
-    },
-    "consigliato": "N.D.",
-    "genere": [
-      "Documentario"
-    ],
-    "paesi": [
-      "Italia"
-    ],
-    "anno": "2019",
-    "durata_minuti": 30,
-    "trama": "Un viaggio nel tempo",
-    "regia": [
-      "Paco Lanciano"
-    ],
-    "cast": [],
-    "uscita": "N.D.",
-    "distribuzione": "N.D.",
-    "vm": "N.D.",
-    "consigli_visione": "N.D.",
-    "cinema_orari": {
-      "Augustus - Welcome To Rome": {
-        "orari": [
-          "09:00"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/5260/"
-      }
-    },
-    "film_url": "https://www.mymovies.it/film/2019/discover-rome/",
-    "poster_url": "https://pad.mymovies.it/filmclub/2018/01/098/imm.jpg"
-  },
-  {
-    "scheda": 41,
-    "titolo": "ELSINORE",
-    "valutazioni": {
-      "MYMONETRO": "N.D.",
-      "MYMOVIES.IT": "4.00",
-      "CRITICA": "N.D.",
-      "PUBBLICO": "N.D."
-    },
-    "consigliato": "N.D.",
     "genere": [
       "Drammatico"
     ],
     "paesi": [
-      "Gran Bretagna"
+      "Repubblica Ceca",
+      "Slovacchia"
     ],
     "anno": "2026",
-    "durata_minuti": 111,
-    "trama": "Un maestoso Andrew Scott guida una sublime celebrazione del potere redentore dell'arte",
+    "durata_minuti": 131,
+    "trama": "La radio come voce della libertà, nel cuore della Primavera di Praga. L'opera giusta per un popolo che ha ancora bisogno di riconoscersi",
     "regia": [
-      "Simon Stone"
+      "Jirí Mádl"
     ],
     "cast": [
-      "Andrew Scott",
-      "Olivia Colman",
-      "Monica Dolan",
-      "David Webber"
+      "Tatiana Pauhofová",
+      "Stanislav Majer",
+      "Vojtech Kotek",
+      "Marika Soposká"
     ],
-    "uscita": "28 gennaio 2026",
-    "distribuzione": "Lucky Red",
+    "uscita": "26 novembre 2026",
+    "distribuzione": "Trent Film",
     "vm": "N.D.",
     "consigli_visione": "N.D.",
     "cinema_orari": {
-      "Quattro Fontane": {
-        "orari": [],
-        "orari_vo": [
-          "21:30"
+      "CINEMA Dei Piccoli": {
+        "orari": [
+          "19:40"
         ],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/4907/"
+        "orari_vo": [],
+        "cinema_url": "https://www.mymovies.it/cinema/roma/4968/"
       }
     },
-    "film_url": "https://www.mymovies.it/film/2026/elsinore/",
-    "poster_url": "https://pad.mymovies.it/filmclub/2025/12/087/imm.jpg"
+    "film_url": "https://www.mymovies.it/film/2026/radio-praga-le-onde-della-liberta/",
+    "poster_url": "https://pad.mymovies.it/filmclub/2026/11/092/imm.jpg"
   },
   {
     "scheda": 42,
@@ -3458,48 +4092,6 @@
   },
   {
     "scheda": 43,
-    "titolo": "PESCIOLINO E SUPERVERME",
-    "valutazioni": {
-      "MYMONETRO": "N.D.",
-      "MYMOVIES.IT": "N.D.",
-      "CRITICA": "N.D.",
-      "PUBBLICO": "N.D."
-    },
-    "consigliato": "N.D.",
-    "genere": [
-      "Animazione"
-    ],
-    "paesi": [
-      "Gran Bretagna"
-    ],
-    "anno": "2026",
-    "durata_minuti": 48,
-    "trama": "N.D.",
-    "regia": [
-      "Alex Bain",
-      "Andy Martin",
-      "Jac Hamman",
-      "Sarah Scrimgeour"
-    ],
-    "cast": [],
-    "uscita": "21 novembre 2026",
-    "distribuzione": "Cineteca di Bologna",
-    "vm": "N.D.",
-    "consigli_visione": "N.D.",
-    "cinema_orari": {
-      "CINEMA Dei Piccoli": {
-        "orari": [
-          "15:00"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/4968/"
-      }
-    },
-    "film_url": "https://www.mymovies.it/film/2026/pesciolino-e-superverme/",
-    "poster_url": "https://pad.mymovies.it/filmclub/2026/11/009/imm.jpg"
-  },
-  {
-    "scheda": 44,
     "titolo": "KING",
     "valutazioni": {
       "MYMONETRO": "N.D.",
@@ -3530,26 +4122,12 @@
     "vm": "N.D.",
     "consigli_visione": "N.D.",
     "cinema_orari": {
-      "Uci Cinemas Parco Leonardo": {
-        "orari": [
-          "12:00"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/6882/"
-      },
       "Uci Cinemas Porta di Roma": {
         "orari": [
           "11:50"
         ],
         "orari_vo": [],
         "cinema_url": "https://www.mymovies.it/cinema/roma/20642/"
-      },
-      "Uci Cinemas Roma Est": {
-        "orari": [
-          "12:00"
-        ],
-        "orari_vo": [],
-        "cinema_url": "https://www.mymovies.it/cinema/roma/20401/"
       }
     },
     "film_url": "https://www.mymovies.it/film/2026/king/"
